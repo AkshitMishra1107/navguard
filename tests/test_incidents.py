@@ -10,8 +10,15 @@ class IncidentTests(unittest.TestCase):
     def test_deduplication_verified_closure_and_exception(self):
         with tempfile.TemporaryDirectory() as root:
             db = Warehouse(Path(root) / "test.db", backend="sqlite")
-            evidence = dict(rule_id="R-VAL-01", scope="900001", dimension="validity", severity="High",
-                            status="fail", value="-1", detail="negative NAV")
+            evidence = dict(
+                rule_id="R-VAL-01",
+                scope="900001",
+                dimension="validity",
+                severity="High",
+                status="fail",
+                value="-1",
+                detail="negative NAV",
+            )
             for run in ("1", "2"):
                 update_incidents(db, [evidence], run, "2026-11-27T18:00:00+00:00")
             self.assertEqual(len(db.rows("select * from dq_incidents")), 1)

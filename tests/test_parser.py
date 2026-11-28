@@ -18,7 +18,9 @@ class ParserTests(unittest.TestCase):
         self.assertTrue(result.rows[0].typed_valid)
 
     def test_context_is_reset_between_categories(self):
-        result = parse(f"{HEADER}\n{CATEGORY}\nExample AMC\n{ROW}\nOpen Ended Schemes(Debt Scheme - Liquid Fund)\n{ROW}")
+        result = parse(
+            f"{HEADER}\n{CATEGORY}\nExample AMC\n{ROW}\nOpen Ended Schemes(Debt Scheme - Liquid Fund)\n{ROW}"
+        )
         self.assertEqual(len(result.rows), 1)
         self.assertEqual(result.rejected[0]["reason"], "R-STR-03")
         self.assertTrue(result.accounting_ok)

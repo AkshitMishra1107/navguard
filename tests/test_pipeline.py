@@ -34,7 +34,10 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.db.rows("select count(*) as n from observations")[0]["n"], 12)
         self.assertEqual(Path(metadata["raw_path"]).read_bytes(), body)
         self.assertEqual(run["status"], "success")
-        self.assertEqual(run["nonblank_lines"], run["header_lines"] + run["heading_lines"] + run["rows_loaded"] + run["rows_rejected"])
+        self.assertEqual(
+            run["nonblank_lines"],
+            run["header_lines"] + run["heading_lines"] + run["rows_loaded"] + run["rows_rejected"],
+        )
         self.assertTrue(Path(metadata["raw_path"]).with_suffix(".json").exists())
 
     def test_raw_mutation_is_detected(self):
@@ -51,7 +54,12 @@ class PipelineTests(unittest.TestCase):
         metadata = capture_bytes(b"\xff", self.root, fetched_at=self.at + timedelta(days=1))
         with self.assertRaises(UnicodeDecodeError):
             process_capture(self.db, metadata)
-        self.assertEqual(self.db.rows("select status from pipeline_runs where run_id=?", [metadata["run_id"]])[0]["status"], "failed")
+        self.assertEqual(
+            self.db.rows("select status from pipeline_runs where run_id=?", [metadata["run_id"]])[0][
+                "status"
+            ],
+            "failed",
+        )
 
     def test_revision_scd_and_three_pass_incident_closure(self):
         body = sample(self.at.date())
@@ -65,7 +73,9 @@ class PipelineTests(unittest.TestCase):
         incident = self.db.rows("select * from dq_incidents where rule_id='R-ACC-01'")[0]
         self.assertEqual(incident["status"], "open")
         for day in range(1, 4):
-            self.run_file(sample((self.at + timedelta(days=day)).date(), day).encode(), self.at + timedelta(days=day))
+            self.run_file(
+                sample((self.at + timedelta(days=day)).date(), day).encode(), self.at + timedelta(days=day)
+            )
         # New dates have no same-date reference, so R-ACC-01 is skipped and must not auto-close.
         incident = self.db.rows("select * from dq_incidents where rule_id='R-ACC-01'")[0]
         self.assertEqual(incident["pass_streak"], 0)

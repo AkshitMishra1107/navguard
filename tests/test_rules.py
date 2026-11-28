@@ -16,12 +16,20 @@ def context():
     parsed = parse(sample(at.date(), 1))
     previous = {r.scheme_code: r.record() for r in parse(sample(at.date() - timedelta(days=1))).rows}
     prior = {(r.scheme_code, r.nav_date.isoformat()): r.record() for r in parsed.rows}
-    return Context(parsed, at.date(), at, at + timedelta(seconds=1), previous=previous,
-                   prior_navs=prior, baseline_counts=[12] * 14,
-                   previous_meta={"category_fingerprint": parsed.category_fingerprint},
-                   historical={(r.scheme_code, r.nav_date.isoformat()): r.nav for r in parsed.rows},
-                   spot_checks={(r.scheme_code, r.nav_date.isoformat()): r.nav for r in parsed.rows},
-                   expected_reference_schemes={r.scheme_code for r in parsed.rows}, core_count=12)
+    return Context(
+        parsed,
+        at.date(),
+        at,
+        at + timedelta(seconds=1),
+        previous=previous,
+        prior_navs=prior,
+        baseline_counts=[12] * 14,
+        previous_meta={"category_fingerprint": parsed.category_fingerprint},
+        historical={(r.scheme_code, r.nav_date.isoformat()): r.nav for r in parsed.rows},
+        spot_checks={(r.scheme_code, r.nav_date.isoformat()): r.nav for r in parsed.rows},
+        expected_reference_schemes={r.scheme_code for r in parsed.rows},
+        core_count=12,
+    )
 
 
 class RuleTests(unittest.TestCase):
@@ -153,9 +161,11 @@ class RuleTests(unittest.TestCase):
         self.assertLess(score["rule_coverage"], 1)
 
     def test_weighted_score_renormalizes_measured_dimensions(self):
-        results = [dict(rule_id="A", scope="file", dimension="validity", status="pass"),
-                   dict(rule_id="B", scope="file", dimension="completeness", status="fail"),
-                   dict(rule_id="C", scope="file", dimension="accuracy", status="skipped")]
+        results = [
+            dict(rule_id="A", scope="file", dimension="validity", status="pass"),
+            dict(rule_id="B", scope="file", dimension="completeness", status="fail"),
+            dict(rule_id="C", scope="file", dimension="accuracy", status="skipped"),
+        ]
         score = trust_scores(results, {"1"})[0]
         self.assertEqual(score["trust_score"], 50)
         self.assertAlmostEqual(score["dimension_coverage"], 2 / 6)

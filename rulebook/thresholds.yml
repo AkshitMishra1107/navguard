@@ -1,0 +1,27 @@
+weights:
+  completeness: 0.20
+  validity: 0.20
+  uniqueness: 0.15
+  timeliness: 0.15
+  consistency: 0.15
+  accuracy: 0.15
+trust_bands: {high: 95, medium: 80}
+freshness_hours: 26
+active_nav_age_days: 4
+dormant_days: 365
+future_tolerance_days: 1
+volume_fraction: 0.15
+missing_labels_fraction: 0.75
+max_reject_fraction: 0.05
+max_return_gap_days: 4
+outlier_z: 5.0
+outlier_min_peers: 5
+mad_floor: 0.001
+zero_nav_allowlist: []
+holidays: []
+category_age_days:
+  Overnight Fund: 3
+  Liquid Fund: 3
+category_mad_floor:
+  Overnight Fund: 0.0001
+  Liquid Fund: 0.0001

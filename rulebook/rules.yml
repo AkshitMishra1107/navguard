@@ -1,0 +1,45 @@
+version: 1
+owner: Akshit Mishra (data steward)
+rules:
+  - {id: R-STR-01, dimension: validity, severity: Critical, scope: file, check: header, description: Header is a registered layout, remediation: Review layout and version contract before replay}
+  - {id: R-STR-02, dimension: validity, severity: High, scope: file, check: field_count, description: Every row has the declared field count, remediation: Inspect quarantined lines}
+  - {id: R-STR-03, dimension: completeness, severity: High, scope: file, check: heading_context, description: Every row has category and fund house context, remediation: Review section boundaries}
+  - {id: R-STR-04, dimension: completeness, severity: Critical, scope: file, check: volume, threshold: 0.15, description: Count stays within 15 percent of prior 14-day median, remediation: Check truncation and source scope}
+  - {id: R-STR-05, dimension: completeness, severity: Critical, scope: file, check: accounting, description: Nonblank lines equal headers plus headings plus loaded plus rejected, remediation: Stop publishing and inspect parser}
+  - {id: R-STR-06, dimension: validity, severity: High, scope: file, check: reject_rate, threshold: 0.05, description: Quarantine fraction is at most five percent, remediation: Inspect reject reason distribution}
+  - {id: R-CMP-01, dimension: completeness, severity: High, scope: scheme, check: required, description: Scheme code NAV and NAV date are present, remediation: Recover missing source values}
+  - {id: R-CMP-02, dimension: completeness, severity: Medium, scope: file, check: missing_labels, threshold: 0.75, description: Missing plan or option fraction stays within threshold for extended layout, remediation: Review source labels and name inference}
+  - {id: R-CMP-03, dimension: completeness, severity: Medium, scope: file, check: dropped_schemes, description: Previously listed schemes are retained or reviewed, remediation: Review removed schemes without deleting history}
+  - {id: R-CMP-04, dimension: completeness, severity: High, scope: scheme, check: name_present, description: Scheme name is populated, remediation: Restore source name}
+  - {id: R-CMP-05, dimension: completeness, severity: Critical, scope: file, check: nonempty, description: At least one scheme row is parsed, remediation: Verify response is a NAV file}
+  - {id: R-CMP-06, dimension: completeness, severity: Medium, scope: file, check: fund_house_coverage, description: Previously observed fund houses remain represented, remediation: Review missing fund houses}
+  - {id: R-VAL-01, dimension: validity, severity: High, scope: scheme, check: nav, description: NAV is a representable nonnegative decimal and zero is explicitly allowed, remediation: Quarantine invalid NAV and review zero exception}
+  - {id: R-VAL-02, dimension: validity, severity: High, scope: scheme, check: date, description: NAV date parses and respects future tolerance, remediation: Check source date and clock}
+  - {id: R-VAL-03, dimension: validity, severity: Medium, scope: scheme, check: isin_format, description: Supplied ISIN values follow the contract pattern, remediation: Inspect identifier transcription}
+  - {id: R-VAL-04, dimension: validity, severity: Medium, scope: scheme, check: isin_luhn, description: Supplied ISIN values pass Luhn check, remediation: Validate against issuer reference}
+  - {id: R-VAL-05, dimension: validity, severity: High, scope: scheme, check: scheme_code, description: Scheme natural key contains only digits, remediation: Quarantine nonnumeric scheme identifier}
+  - {id: R-VAL-06, dimension: validity, severity: Medium, scope: scheme, check: plan_label, description: Present plan labels are registered, remediation: Add reviewed synonym or correct label}
+  - {id: R-VAL-07, dimension: validity, severity: Medium, scope: scheme, check: option_label, description: Present option labels are registered, remediation: Add reviewed option synonym}
+  - {id: R-VAL-08, dimension: validity, severity: Medium, scope: scheme, check: nav_precision, description: NAV has at most four decimal places, remediation: Review precision before casting}
+  - {id: R-VAL-09, dimension: validity, severity: High, scope: scheme, check: date_floor, description: NAV date is no earlier than 1990, remediation: Inspect malformed year}
+  - {id: R-UNQ-01, dimension: uniqueness, severity: High, scope: scheme, check: nav_unique, description: One source row per scheme and NAV date within a run, remediation: Quarantine duplicates and compare values}
+  - {id: R-UNQ-02, dimension: uniqueness, severity: Medium, scope: scheme, check: isin_unique, description: Each supplied ISIN maps to one scheme code, remediation: Review identifier collision}
+  - {id: R-UNQ-03, dimension: uniqueness, severity: High, scope: file, check: lines_unique, description: No exact duplicate source rows, remediation: Investigate repeated blocks}
+  - {id: R-UNQ-04, dimension: uniqueness, severity: Medium, scope: scheme, check: isin_slots_distinct, description: Payout and reinvestment ISINs differ when both exist, remediation: Verify option identifiers}
+  - {id: R-TIM-01, dimension: timeliness, severity: High, scope: file, check: pipeline_age, description: Capture-to-processing latency is inside SLA, remediation: Check scheduler and processing backlog}
+  - {id: R-TIM-02, dimension: timeliness, severity: High, scope: scheme, check: active_freshness, description: Active scheme NAV respects category age window, remediation: Inspect late updates and holiday calendar}
+  - {id: R-TIM-03, dimension: timeliness, severity: Low, scope: scheme, check: dormant_classification, description: Old NAV rows are classified dormant without freshness alerts, remediation: Review dormant classification}
+  - {id: R-TIM-04, dimension: timeliness, severity: Medium, scope: file, check: unchanged, description: Unchanged file is reviewed only after freshness window, remediation: Compare source update time and holidays}
+  - {id: R-TIM-05, dimension: timeliness, severity: High, scope: file, check: chronological, description: Observations are not processed before capture time, remediation: Correct timezone or clock metadata}
+  - {id: R-CON-01, dimension: consistency, severity: Medium, scope: scheme, check: name_labels, description: Name-inferred classifications agree with supplied labels, remediation: Review ambiguous naming}
+  - {id: R-CON-02, dimension: consistency, severity: Medium, scope: scheme, check: classification_change, description: Fund house and category changes are reviewed, remediation: Review history and retain prior version}
+  - {id: R-CON-03, dimension: consistency, severity: Low, scope: scheme, check: canonical_whitespace, description: Name uses canonical whitespace, remediation: Normalize while retaining original}
+  - {id: R-CON-04, dimension: consistency, severity: Medium, scope: scheme, check: isin_change, description: Scheme ISIN changes are reviewed, remediation: Compare issuer identifier history}
+  - {id: R-CON-05, dimension: consistency, severity: Low, scope: file, check: category_change, description: Ordered category fingerprint remains stable, remediation: Record nonbreaking category changes}
+  - {id: R-CON-06, dimension: consistency, severity: Medium, scope: scheme, check: plan_change, description: Plan classification stays stable for a scheme code, remediation: Review scheme mapping and history}
+  - {id: R-ACC-01, dimension: accuracy, severity: High, scope: scheme, check: revision, description: Same scheme and date NAV agrees with earlier runs, remediation: Record restatement and retain both observations}
+  - {id: R-ACC-02, dimension: accuracy, severity: Medium, scope: scheme, check: outlier, threshold: 5.0, description: Eligible Growth daily return stays inside robust peer threshold, remediation: Review flagged peers and label precision sample}
+  - {id: R-ACC-03, dimension: accuracy, severity: High, scope: scheme, check: cross_source, description: Daily NAV matches available historical download, remediation: Compare capture times and revisions}
+  - {id: R-ACC-04, dimension: accuracy, severity: Low, scope: scheme, check: spot_check, description: Independent issuer sample agrees with NAV, remediation: Save source reference and reviewer evidence}
+  - {id: R-ACC-05, dimension: accuracy, severity: High, scope: file, check: core_reconciliation, description: Accepted staging count agrees with core count, remediation: Inspect deduplication and join fanout}
+  - {id: R-ACC-06, dimension: accuracy, severity: High, scope: scheme, check: reference_coverage, description: Configured historical reference universe has matching keys, remediation: Retry missing historical ranges}

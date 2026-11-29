@@ -296,7 +296,7 @@ def build(db, output):
     definition = report / "definition"
     write(
         definition / "version.json",
-        {"$schema": BASE + "versionMetadata/1.0.0/schema.json", "version": "1.0.0"},
+        {"$schema": BASE + "versionMetadata/1.0.0/schema.json", "version": "2.0.0"},
     )
     write(
         definition / "report.json",

@@ -5,6 +5,13 @@ from navguard.config import NOTICE, ROOT
 
 
 class PowerBIStructureTests(unittest.TestCase):
+    def test_report_metadata_declares_pbir_format_with_pages(self):
+        report = ROOT / "dashboard/NAVGuard.Report"
+        project_format = json.loads((report / "definition.pbir").read_text(encoding="utf-8"))
+        definition_format = json.loads((report / "definition/version.json").read_text(encoding="utf-8"))
+        self.assertEqual(project_format["version"], "4.0")
+        self.assertEqual(definition_format["version"], "2.0.0")
+
     def test_report_pages_bind_to_real_model_fields(self):
         folder = ROOT / "dashboard"
         model_path = folder / "NAVGuard.SemanticModel/model.bim"

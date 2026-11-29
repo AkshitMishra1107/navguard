@@ -1,15 +1,30 @@
 {
   "recorded_date_ist": "2026-11-30",
-  "browser": "Brave on Windows, offline generated site",
-  "desktop_render_observed": true,
-  "fund_navigation_observed": true,
-  "fund_metrics_and_chart_observed": true,
-  "assistant_rule_response_observed": true,
-  "assistant_question": "What does R-ACC-01 check?",
-  "assistant_citation_observed": "rulebook/rules.yml",
-  "localhost_access": "Timed out in this execution environment; offline file rendering succeeded",
-  "mobile_review_completed": false,
-  "native_powerbi_review_completed": false,
-  "native_powerbi_status": "Window minimized; later computer use was stopped by the user with Escape",
-  "scope": "Observed desktop interactions, not a complete accessibility or native Power BI acceptance"
+  "fixture": "Fictional demonstration data",
+  "desktop_catalog": {
+    "surface": "Brave on Windows, offline generated catalog",
+    "checks": ["Page rendering", "Fund navigation, chart and metrics", "Grounded rule answer"]
+  },
+  "published_mobile_catalog": {
+    "url": "https://akshitmishra1107.github.io/navguard/",
+    "checks": ["View navigation and heading", "No document-level horizontal overflow"],
+    "viewports": [
+      {"width_px": 390, "height_px": 844, "views_checked": 7},
+      {"width_px": 320, "height_px": 720, "views_checked": 4}
+    ],
+    "assistant_question": "What does R-ACC-01 check?",
+    "assistant_citation": "rulebook/rules.yml"
+  },
+  "powerbi_desktop": {
+    "report_definition_version": "2.0.0",
+    "relationship_refresh_observed": true,
+    "data_refresh_observed": true,
+    "pages_observed": [
+      "Data trust scorecard", "Source health", "Fund explorer", "Category leaderboard", "Incidents and controls"
+    ],
+    "scorecard": {"mean_trust": 99.9, "runs": 100, "coverage_percent": 92.6},
+    "slicer_check": "Selecting the fictional Cedar Direct scheme filtered the NAV chart and horizon table.",
+    "artifacts": {"report": "NAVGuard.pbix", "pdf": "NAVGuard_PowerBI_Report.pdf", "pdf_pages": 5}
+  },
+  "scope": "Manual checks of the catalog and native report with the demonstration fixture."
 }

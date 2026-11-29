@@ -10,11 +10,11 @@ This section supersedes older pending statements below. Historical entries are r
 - Synthetic 50,000-scheme full capture/control/history benchmark produced 1,300,016 quality results in approximately 105 seconds on the recorded machine. See `benchmark.json`.
 - Bulk native insertion is atomic and respects caller rollback. A multi-date history regression, S3 state-error handling, last-good site recovery, and actual tracked-file publication checks were hardened after independent review.
 - SHA-pinned CI, platform/Python matrices, same-commit delivery, CodeQL, OIDC environment subjects, reproducible constraints and separate SAM/dbt environments are configured. Hosted CI and repository protections are recorded only after actual GitHub verification.
-- Desktop Brave rendering, fund navigation and a grounded browser-assistant response were observed on the offline site. Localhost connectivity timed out; mobile and native Power BI acceptance remain separate. The Power BI window was minimized.
+- Desktop Brave interactions and published mobile navigation were verified. With the corrected PBIR metadata, Power BI Desktop loaded and refreshed all five pages, filtered the fund visuals and exported native PBIX and PDF artifacts. See `ui-verification.json`.
 - All 19 saved checkpoint archives passed ZIP integrity checks; 18 matched their original manifests, and M15 has a newly recorded digest without an original matching manifest. No checkpoint dates were invented.
 - Authorized elevated Git commands now work: branch `codex/portfolio-release` preserves original foundation `164c021`. The separate recovery Git bundle is retained as historical evidence.
 
-AWS/Athena isolation and parity, Gemini evaluation, native Power BI refresh/export, independent reproduction and real operating history remain explicit external acceptance. A default local release never writes demo data into shared cloud state or enables live capture.
+AWS/Athena isolation and parity, Gemini evaluation, independent reproduction and real operating history remain open. The default local release keeps fixture processing local and capture disabled.
 
 ## Historical implementation record
 

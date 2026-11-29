@@ -7,6 +7,8 @@ Built with **Python · DuckDB · dbt · SQL · AWS SAM · GitHub Actions · Powe
 [![Quality gates](https://github.com/AkshitMishra1107/navguard/actions/workflows/ci.yml/badge.svg)](https://github.com/AkshitMishra1107/navguard/actions/workflows/ci.yml)
 [![Security analysis](https://github.com/AkshitMishra1107/navguard/actions/workflows/security.yml/badge.svg)](https://github.com/AkshitMishra1107/navguard/actions/workflows/security.yml)
 
+[Live catalog](https://akshitmishra1107.github.io/navguard/) · [Power BI downloads](https://github.com/AkshitMishra1107/navguard/releases/tag/v0.1.1) · [Saved milestones](https://github.com/AkshitMishra1107/navguard/releases/tag/v0.1.0)
+
 ## Why this project
 
 A plausible NAV is not necessarily trustworthy. Source layouts change, observations are corrected, history is incomplete, and missing evidence must not count as a passing control. NAVGuard makes those decisions inspectable.
@@ -16,7 +18,7 @@ A plausible NAV is not necessarily trustworthy. Source layouts change, observati
 - Incident deduplication, steward review and closure after three measured passes.
 - **15 dbt models**, schema contracts, relationship tests and SCD snapshot history.
 - Trust-aware returns, volatility, drawdown, rankings and aligned plan comparisons.
-- Seven-view static catalog, five-page Power BI source and a guarded read-only assistant.
+- Seven-view static catalog, a five-page Power BI report and a guarded read-only assistant.
 
 ## Start locally
 
@@ -51,6 +53,7 @@ The acceptance runner uses a fresh, isolated synthetic fixture. It executes dbt 
 | [Real-source compatibility](docs/real-source-verification.json) | Official AMFI response: 14,464 parsed rows, 22 quarantined lines, complete accounting |
 | [Rule/test evidence](docs/validation.json) | Actual test outcomes and all 42 rule checks |
 | [Assistant evaluation](assistant/eval/published/local.json) | 48/48 development regression cases; these cases informed fixes |
+| [Catalog and Power BI verification](docs/ui-verification.json) | Published catalog checked at 320 and 390 pixels; all five report pages refreshed in Power BI Desktop |
 
 The real-source check reads one official response in memory and retains a hash and compatibility counts. It does **not** archive or redistribute real NAVs. The larger benchmark is explicitly synthetic. See [data use](DATA_NOTICE.md).
 
@@ -65,7 +68,7 @@ SAM lives in a separate environment because its Click pin conflicts with stable 
 .\scripts\complete.ps1 -VerifyOnly
 ```
 
-Cloud capture stays disabled. AWS deployment, Gemini evaluation and native Power BI acceptance are separate capabilities; do not infer them from local tests. The earlier AWS stack reached `CREATE_COMPLETE` with capture disabled. [Current status](docs/release-status.json) records remaining gates.
+The AWS stack reached `CREATE_COMPLETE` with live capture disabled. Athena parity, the hosted Gemini evaluation and live operating history are still open. [Release status](docs/release-status.json) records the scope of each check.
 
 ## Explore the work
 

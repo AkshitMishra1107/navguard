@@ -126,8 +126,8 @@
     },
     {
       "check": "aws_deployment",
-      "status": "pending",
-      "detail": "Use --deploy only after the toolchain checks pass; capture remains disabled"
+      "status": "partial",
+      "detail": "CloudFormation CREATE_COMPLETE and capture disabled were previously verified. Current AWS session expired before the remaining service checks."
     },
     {
       "check": "athena_parity",
@@ -136,13 +136,18 @@
     },
     {
       "check": "browser_visual_review",
-      "status": "pending",
-      "detail": "Desktop offline rendering, fund navigation and grounded assistant checked; mobile acceptance remains separate"
+      "status": "pass",
+      "detail": "Offline desktop interactions and published mobile routes verified; see ui-verification.json for route and viewport coverage."
     },
     {
       "check": "powerbi_native_review",
-      "status": "pending",
-      "detail": "Generated source bindings are tested; native open/refresh/export remains required"
+      "status": "pass",
+      "detail": "Power BI Desktop loaded all five pages, refreshed model and data, and filtered two visuals with a single fund selection. Native PBIX and five-page PDF exported."
+    },
+    {
+      "check": "gemini_evaluation",
+      "status": "partial",
+      "detail": "Guarded readiness check passed. Automatic approval review interrupted the hosted benchmark before a completed evaluation case."
     },
     {
       "check": "live_evidence",
@@ -153,5 +158,5 @@
   "implementation_checks_passed": true,
   "end_to_end_complete": false,
   "local_release_passed": true,
-  "scope": "Local release checks; optional external and elapsed-time gates remain separate"
+  "scope": "Portfolio release acceptance with remaining cloud, hosted provider and elapsed-time gates recorded explicitly."
 }

@@ -12,5 +12,8 @@ class CheckpointTests(unittest.TestCase):
         files = [p.relative_to(root).as_posix() for p in module.files()]
         self.assertIn("src/navguard/credentials.py", files)
         self.assertIn("scripts/store_gemini_key.py", files)
+        for name in module.DELIVERABLES:
+            if (root / name).exists():
+                self.assertIn(name, files)
         self.assertFalse(any(p.startswith(("data/", ".work/", ".venv/")) for p in files))
         self.assertFalse(any(p.endswith((".dpapi", ".env.local")) for p in files))

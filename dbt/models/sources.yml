@@ -1,0 +1,356 @@
+version: 2
+sources:
+- name: operations
+  schema: '{{ ''navguard_raw'' if target.type == ''athena'' else ''main'' }}'
+  tables:
+  - name: pipeline_runs
+    description: Private pipeline-managed pipeline_runs; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: fetched_at
+      description: UTC capture timestamp retained as ISO 8601 text for cross-engine portability.
+    - name: finished_at
+      description: Finished at retained in the governed data product; see docs/source-to-target.md.
+    - name: status
+      description: Status retained in the governed data product; see docs/source-to-target.md.
+    - name: source_kind
+      description: Provenance label distinguishing synthetic demonstration from live observations.
+    - name: trigger_kind
+      description: Trigger kind retained in the governed data product; see docs/source-to-target.md.
+    - name: sha256
+      description: Sha256 retained in the governed data product; see docs/source-to-target.md.
+    - name: bytes
+      description: Bytes retained in the governed data product; see docs/source-to-target.md.
+    - name: raw_path
+      description: Raw path retained in the governed data product; see docs/source-to-target.md.
+    - name: header_fingerprint
+      description: Header fingerprint retained in the governed data product; see docs/source-to-target.md.
+    - name: category_fingerprint
+      description: Category fingerprint retained in the governed data product; see docs/source-to-target.md.
+    - name: nonblank_lines
+      description: Nonblank lines retained in the governed data product; see docs/source-to-target.md.
+    - name: heading_lines
+      description: Heading lines retained in the governed data product; see docs/source-to-target.md.
+    - name: header_lines
+      description: Header lines retained in the governed data product; see docs/source-to-target.md.
+    - name: rows_loaded
+      description: Rows loaded retained in the governed data product; see docs/source-to-target.md.
+    - name: rows_rejected
+      description: Rows rejected retained in the governed data product; see docs/source-to-target.md.
+    - name: unchanged
+      description: Unchanged retained in the governed data product; see docs/source-to-target.md.
+    - name: published
+      description: Zero when a Critical control failure suppresses analytics for this capture.
+    - name: error
+      description: Error retained in the governed data product; see docs/source-to-target.md.
+  - name: observations
+    description: Private pipeline-managed observations; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: line_number
+      description: Line number retained in the governed data product; see docs/source-to-target.md.
+    - name: raw_line
+      description: Raw line retained in the governed data product; see docs/source-to-target.md.
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: isin_payout_growth
+      description: Isin payout growth retained in the governed data product; see docs/source-to-target.md.
+    - name: isin_reinvestment
+      description: Isin reinvestment retained in the governed data product; see docs/source-to-target.md.
+    - name: scheme_name_raw
+      description: Scheme name raw retained in the governed data product; see docs/source-to-target.md.
+    - name: plan_raw
+      description: Plan raw retained in the governed data product; see docs/source-to-target.md.
+    - name: option_raw
+      description: Option raw retained in the governed data product; see docs/source-to-target.md.
+    - name: nav_raw
+      description: Nav raw retained in the governed data product; see docs/source-to-target.md.
+    - name: nav_date_raw
+      description: Nav date raw retained in the governed data product; see docs/source-to-target.md.
+    - name: fund_house
+      description: Fund house retained in the governed data product; see docs/source-to-target.md.
+    - name: category_raw
+      description: Category raw retained in the governed data product; see docs/source-to-target.md.
+    - name: scheme_type
+      description: Scheme type retained in the governed data product; see docs/source-to-target.md.
+    - name: category_group
+      description: Category group retained in the governed data product; see docs/source-to-target.md.
+    - name: category
+      description: Category retained in the governed data product; see docs/source-to-target.md.
+    - name: nav
+      description: Observed NAV per unit as a four-decimal value; not an investment recommendation.
+    - name: nav_date
+      description: Valuation date stated by the source; distinct from capture time.
+    - name: plan_type
+      description: Plan type retained in the governed data product; see docs/source-to-target.md.
+    - name: option_type
+      description: Option type retained in the governed data product; see docs/source-to-target.md.
+    - name: scheme_name_clean
+      description: Scheme name clean retained in the governed data product; see docs/source-to-target.md.
+    - name: base_fund_name
+      description: Base fund name retained in the governed data product; see docs/source-to-target.md.
+    - name: typed_valid
+      description: One when the row passes type checks and is the retained unique grain; zero otherwise.
+  - name: rejected_rows
+    description: Private pipeline-managed rejected_rows; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: line_number
+      description: Line number retained in the governed data product; see docs/source-to-target.md.
+    - name: raw_line
+      description: Raw line retained in the governed data product; see docs/source-to-target.md.
+    - name: reason
+      description: Reason retained in the governed data product; see docs/source-to-target.md.
+  - name: dq_results
+    description: Private pipeline-managed dq_results; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: rule_id
+      description: Rule id retained in the governed data product; see docs/source-to-target.md.
+    - name: scope
+      description: Scope retained in the governed data product; see docs/source-to-target.md.
+    - name: status
+      description: Status retained in the governed data product; see docs/source-to-target.md.
+    - name: dimension
+      description: Dimension retained in the governed data product; see docs/source-to-target.md.
+    - name: severity
+      description: Severity retained in the governed data product; see docs/source-to-target.md.
+    - name: value
+      description: Value retained in the governed data product; see docs/source-to-target.md.
+    - name: threshold
+      description: Threshold retained in the governed data product; see docs/source-to-target.md.
+    - name: detail
+      description: Detail retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_trust
+    description: Private pipeline-managed scheme_trust; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: trust_score
+      description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+    - name: trust_band
+      description: High at 95 or above, Medium at 80 or above, Low otherwise; Unmeasured without evidence.
+    - name: rule_coverage
+      description: Share of relevant rules with measured evidence; skipped checks are excluded from passes.
+    - name: dimension_coverage
+      description: Share of the six quality dimensions with at least one measured rule.
+    - name: applicable_rules
+      description: Applicable rules retained in the governed data product; see docs/source-to-target.md.
+    - name: skipped_rules
+      description: Skipped rules retained in the governed data product; see docs/source-to-target.md.
+  - name: reconciliation_results
+    description: Private pipeline-managed reconciliation_results; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: control
+      description: Control retained in the governed data product; see docs/source-to-target.md.
+    - name: scope
+      description: Scope retained in the governed data product; see docs/source-to-target.md.
+    - name: status
+      description: Status retained in the governed data product; see docs/source-to-target.md.
+    - name: expected_count
+      description: Expected count retained in the governed data product; see docs/source-to-target.md.
+    - name: actual_count
+      description: Actual count retained in the governed data product; see docs/source-to-target.md.
+    - name: mismatch_count
+      description: Mismatch count retained in the governed data product; see docs/source-to-target.md.
+    - name: detail
+      description: Detail retained in the governed data product; see docs/source-to-target.md.
+  - name: dq_incidents
+    description: Private pipeline-managed dq_incidents; Parquet export is the Athena source.
+    columns:
+    - name: incident_key
+      description: Incident key retained in the governed data product; see docs/source-to-target.md.
+    - name: rule_id
+      description: Rule id retained in the governed data product; see docs/source-to-target.md.
+    - name: scope
+      description: Scope retained in the governed data product; see docs/source-to-target.md.
+    - name: severity
+      description: Severity retained in the governed data product; see docs/source-to-target.md.
+    - name: dimension
+      description: Dimension retained in the governed data product; see docs/source-to-target.md.
+    - name: status
+      description: Status retained in the governed data product; see docs/source-to-target.md.
+    - name: first_seen
+      description: First seen retained in the governed data product; see docs/source-to-target.md.
+    - name: last_seen
+      description: Last seen retained in the governed data product; see docs/source-to-target.md.
+    - name: resolved_at
+      description: Resolved at retained in the governed data product; see docs/source-to-target.md.
+    - name: pass_streak
+      description: Pass streak retained in the governed data product; see docs/source-to-target.md.
+    - name: occurrences
+      description: Occurrences retained in the governed data product; see docs/source-to-target.md.
+    - name: accepted
+      description: Accepted retained in the governed data product; see docs/source-to-target.md.
+    - name: root_cause
+      description: Root cause retained in the governed data product; see docs/source-to-target.md.
+    - name: issue_number
+      description: Issue number retained in the governed data product; see docs/source-to-target.md.
+    - name: issue_url
+      description: Issue url retained in the governed data product; see docs/source-to-target.md.
+    - name: evidence
+      description: Evidence retained in the governed data product; see docs/source-to-target.md.
+  - name: incident_events
+    description: Private pipeline-managed incident_events; Parquet export is the Athena source.
+    columns:
+    - name: event_id
+      description: Event id retained in the governed data product; see docs/source-to-target.md.
+    - name: incident_key
+      description: Incident key retained in the governed data product; see docs/source-to-target.md.
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: event_type
+      description: Event type retained in the governed data product; see docs/source-to-target.md.
+    - name: at
+      description: At retained in the governed data product; see docs/source-to-target.md.
+    - name: detail
+      description: Detail retained in the governed data product; see docs/source-to-target.md.
+  - name: nav_revisions
+    description: Private pipeline-managed nav_revisions; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: nav_date
+      description: Valuation date stated by the source; distinct from capture time.
+    - name: previous_nav
+      description: Previous nav retained in the governed data product; see docs/source-to-target.md.
+    - name: revised_nav
+      description: Revised nav retained in the governed data product; see docs/source-to-target.md.
+    - name: previous_run_id
+      description: Previous run id retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_history
+    description: Private pipeline-managed scheme_history; Parquet export is the Athena source.
+    columns:
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: valid_from
+      description: Valid from retained in the governed data product; see docs/source-to-target.md.
+    - name: valid_to
+      description: Valid to retained in the governed data product; see docs/source-to-target.md.
+    - name: is_current
+      description: Is current retained in the governed data product; see docs/source-to-target.md.
+    - name: attributes
+      description: Attributes retained in the governed data product; see docs/source-to-target.md.
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+  - name: historical_reference
+    description: Private pipeline-managed historical_reference; Parquet export is the Athena source.
+    columns:
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: nav_date
+      description: Valuation date stated by the source; distinct from capture time.
+    - name: nav
+      description: Observed NAV per unit as a four-decimal value; not an investment recommendation.
+    - name: source
+      description: Source retained in the governed data product; see docs/source-to-target.md.
+    - name: evidence_path
+      description: Evidence path retained in the governed data product; see docs/source-to-target.md.
+  - name: spot_checks
+    description: Private pipeline-managed spot_checks; Parquet export is the Athena source.
+    columns:
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: nav_date
+      description: Valuation date stated by the source; distinct from capture time.
+    - name: nav
+      description: Observed NAV per unit as a four-decimal value; not an investment recommendation.
+    - name: source
+      description: Source retained in the governed data product; see docs/source-to-target.md.
+    - name: checked_at
+      description: Checked at retained in the governed data product; see docs/source-to-target.md.
+    - name: reviewer
+      description: Reviewer retained in the governed data product; see docs/source-to-target.md.
+    - name: evidence_path
+      description: Evidence path retained in the governed data product; see docs/source-to-target.md.
+  - name: analytics_metrics
+    description: Private pipeline-managed analytics_metrics; Parquet export is the Athena source.
+    columns:
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: scheme_name
+      description: Scheme name retained in the governed data product; see docs/source-to-target.md.
+    - name: fund_house
+      description: Fund house retained in the governed data product; see docs/source-to-target.md.
+    - name: category
+      description: Category retained in the governed data product; see docs/source-to-target.md.
+    - name: base_fund_name
+      description: Base fund name retained in the governed data product; see docs/source-to-target.md.
+    - name: plan_type
+      description: Plan type retained in the governed data product; see docs/source-to-target.md.
+    - name: as_of
+      description: As of retained in the governed data product; see docs/source-to-target.md.
+    - name: window_start
+      description: Window start retained in the governed data product; see docs/source-to-target.md.
+    - name: window_end
+      description: Window end retained in the governed data product; see docs/source-to-target.md.
+    - name: history_fingerprint
+      description: History fingerprint retained in the governed data product; see docs/source-to-target.md.
+    - name: horizon_days
+      description: Horizon days retained in the governed data product; see docs/source-to-target.md.
+    - name: observations
+      description: Observations retained in the governed data product; see docs/source-to-target.md.
+    - name: period_return
+      description: Point-to-point NAV ratio minus one over the stated calendar-day horizon.
+    - name: cagr
+      description: Annualized NAV growth using 365 calendar days, populated only beyond one year.
+    - name: annualized_volatility
+      description: Sample standard deviation of valid daily returns multiplied by square root of 252.
+    - name: max_drawdown
+      description: Minimum ratio of NAV to its prior running peak minus one.
+    - name: rolling_1y_median
+      description: Rolling 1y median retained in the governed data product; see docs/source-to-target.md.
+    - name: rolling_1y_positive_share
+      description: Rolling 1y positive share retained in the governed data product; see docs/source-to-target.md.
+    - name: trust_score
+      description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+    - name: trust_band
+      description: High at 95 or above, Medium at 80 or above, Low otherwise; Unmeasured without evidence.
+    - name: low_trust_share
+      description: Low trust share retained in the governed data product; see docs/source-to-target.md.
+    - name: eligible
+      description: One only with complete horizon, acceptable gaps and at least Medium trust.
+    - name: confidence_note
+      description: History and trust limitations that determine ranking eligibility.
+    - name: source_kind
+      description: Provenance label distinguishing synthetic demonstration from live observations.
+    - name: notice
+      description: Informational analytics notice excluding investment advice, taxes, exit loads and benchmarks.
+  - name: assistant_audit
+    description: Private pipeline-managed assistant_audit; Parquet export is the Athena source.
+    columns:
+    - name: at
+      description: At retained in the governed data product; see docs/source-to-target.md.
+    - name: question
+      description: Question retained in the governed data product; see docs/source-to-target.md.
+    - name: sql_text
+      description: Sql text retained in the governed data product; see docs/source-to-target.md.
+    - name: row_count
+      description: Row count retained in the governed data product; see docs/source-to-target.md.
+    - name: outcome
+      description: Outcome retained in the governed data product; see docs/source-to-target.md.
+    - name: provider
+      description: Provider retained in the governed data product; see docs/source-to-target.md.
+  - name: source_changes
+    description: Private pipeline-managed source_changes; Parquet export is the Athena source.
+    columns:
+    - name: run_id
+      description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    - name: change_type
+      description: Change type retained in the governed data product; see docs/source-to-target.md.
+    - name: scheme_code
+      description: Source natural key for the scheme, retained as text without synthetic replacement.
+    - name: before_value
+      description: Before value retained in the governed data product; see docs/source-to-target.md.
+    - name: after_value
+      description: After value retained in the governed data product; see docs/source-to-target.md.

@@ -1,0 +1,19 @@
+navguard:
+  target: "{{ env_var('DBT_TARGET', 'local') }}"
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('NAVGUARD_DB', '../data/demo/navguard.duckdb') }}"
+      schema: analytics
+      threads: 2
+    athena:
+      type: athena
+      database: awsdatacatalog
+      schema: navguard_analytics
+      region_name: "{{ env_var('AWS_DEFAULT_REGION', 'ap-south-1') }}"
+      s3_staging_dir: "{{ env_var('NAVGUARD_ATHENA_RESULTS', 's3://configure-athena-results/') }}"
+      s3_data_dir: "{{ env_var('NAVGUARD_DBT_DATA', 's3://configure-curated/dbt/') }}"
+      s3_data_naming: schema_table_unique
+      work_group: navguard
+      threads: 2
+      num_retries: 2

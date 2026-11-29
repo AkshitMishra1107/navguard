@@ -1,0 +1,153 @@
+{
+  "recorded_at": "2026-11-29T14:25:19.479049+00:00",
+  "platform": "win32",
+  "backend": "sqlite",
+  "synthetic_only": true,
+  "demo": {
+    "mode": "synthetic",
+    "days": 100,
+    "runs": 100,
+    "analytics_rows": 48,
+    "drills": [
+      {
+        "date": "2026-09-15",
+        "fault": "duplicated row",
+        "rule": "R-UNQ-01"
+      },
+      {
+        "date": "2026-10-10",
+        "fault": "negative NAV",
+        "rule": "R-VAL-01"
+      },
+      {
+        "date": "2026-11-04",
+        "fault": "corrupted ISIN",
+        "rule": "R-VAL-03"
+      }
+    ],
+    "backend": "sqlite",
+    "notice": "All schemes, NAVs, references, runs and incidents are fictional test fixtures. No live operating-history claim."
+  },
+  "checks": [
+    {
+      "check": "status",
+      "passed": true
+    },
+    {
+      "check": "nav_evidence_trail",
+      "passed": true
+    },
+    {
+      "check": "analytics",
+      "passed": true
+    },
+    {
+      "check": "incidents",
+      "passed": true
+    },
+    {
+      "check": "governance",
+      "passed": true
+    },
+    {
+      "check": "approved_query",
+      "passed": true
+    },
+    {
+      "check": "write_refusal",
+      "passed": true
+    },
+    {
+      "check": "local_evaluation",
+      "passed": true
+    },
+    {
+      "check": "jsonl_export",
+      "passed": true
+    },
+    {
+      "check": "jsonl_restore",
+      "passed": true
+    },
+    {
+      "check": "powerbi_source_generation",
+      "passed": true
+    },
+    {
+      "check": "catalog_build",
+      "passed": true
+    }
+  ],
+  "latest_rows_loaded": 12,
+  "rebuild_tables": 15,
+  "logical_content_match": true,
+  "table_content": {
+    "pipeline_runs": {
+      "rows": 100,
+      "sha256": "b5c115b099a947e19de975b76ec23d642baae0312a86df6465507a6bee1106e0"
+    },
+    "observations": {
+      "rows": 1201,
+      "sha256": "ae36e1b6a52ba174813b446f67c60dedd227710a923027e27e54e87117c0bdc6"
+    },
+    "rejected_rows": {
+      "rows": 0,
+      "sha256": "2652d601ed002b0b76ab763177ac782df1e3e29badaead8fdc59d860a69efa32"
+    },
+    "dq_results": {
+      "rows": 32800,
+      "sha256": "04339be3373dbcc6a9b84c573d06937be18c861588297c19752535bf31da026a"
+    },
+    "scheme_trust": {
+      "rows": 1200,
+      "sha256": "cb10a5949c3ced0f5fbe1ef2843c3d92351fcf6444d6fb0b5dde8507d37569d2"
+    },
+    "reconciliation_results": {
+      "rows": 800,
+      "sha256": "5738e77367b935c9412adc04f16f0d8051509c68b7e1a3e14f7b04aef739a194"
+    },
+    "dq_incidents": {
+      "rows": 8,
+      "sha256": "932915a52e8ab8420a861adb8b89721d0e80a941ba3dbb0acc66ac2070ebc87f"
+    },
+    "incident_events": {
+      "rows": 33,
+      "sha256": "417a2b7c4adeff9162451347eb9744f9abcee65036ae4705a8a2032e152bbf06"
+    },
+    "nav_revisions": {
+      "rows": 0,
+      "sha256": "c6baa161319c63cf0d6a47a8bad7acb07486cf04193de53f440060bbaeedcb83"
+    },
+    "scheme_history": {
+      "rows": 14,
+      "sha256": "4e29668d98ffc7cf7356e4246ca30a6eddc45ca455c9970f9339b66edeeeee5d"
+    },
+    "historical_reference": {
+      "rows": 1200,
+      "sha256": "e049760b47aedb9d98a06d095e58773ed232ebe8d639c631a497ad4b97b90f3a"
+    },
+    "spot_checks": {
+      "rows": 0,
+      "sha256": "1846eed3756ef2a40e72e6159ca7b9855fcf0d7563ebb8a54547957be2c47ee1"
+    },
+    "analytics_metrics": {
+      "rows": 48,
+      "sha256": "78929fc2df159b396e59053bd21a1000abe6649e975df4de508c9f62d1c1cfc9"
+    },
+    "assistant_audit": {
+      "rows": 51,
+      "sha256": "9ebddb6d2015ae42f03fe13f35241d2bac3cdf5507365297f855d5f749d48aef"
+    },
+    "source_changes": {
+      "rows": 12,
+      "sha256": "d15b1f28127a9d2370a64b580431f0f606f6558b51bf6e05a346fb163076d3b7"
+    }
+  },
+  "powerbi_source_pages": 5,
+  "local_evaluation_correct": 48,
+  "local_evaluation_cases": 48,
+  "catalog_build": "passed",
+  "native_powerbi_verified": false,
+  "external_services_verified": false,
+  "end_to_end_complete": false
+}

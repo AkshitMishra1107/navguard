@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Effect": "Allow", "Action": ["s3:ListBucket", "s3:GetBucketLocation"], "Resource": ["arn:aws:s3:::REPLACE_RAW_BUCKET", "arn:aws:s3:::REPLACE_CURATED_BUCKET"]},
+    {"Effect": "Allow", "Action": ["s3:GetObject"], "Resource": ["arn:aws:s3:::REPLACE_RAW_BUCKET/raw/*", "arn:aws:s3:::REPLACE_RAW_BUCKET/state/*"]},
+    {"Effect": "Allow", "Action": ["s3:PutObject"], "Resource": ["arn:aws:s3:::REPLACE_RAW_BUCKET/state/*"]},
+    {"Effect": "Allow", "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"], "Resource": ["arn:aws:s3:::REPLACE_CURATED_BUCKET/input/*", "arn:aws:s3:::REPLACE_CURATED_BUCKET/dbt/*", "arn:aws:s3:::REPLACE_CURATED_BUCKET/athena-results/*"]},
+    {"Effect": "Allow", "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults", "athena:StopQueryExecution", "athena:GetWorkGroup"], "Resource": ["arn:aws:athena:ap-south-1:REPLACE_ACCOUNT:workgroup/navguard"]},
+    {"Effect": "Allow", "Action": ["sns:Publish"], "Resource": ["REPLACE_ALERT_TOPIC_ARN"]},
+    {"Effect": "Allow", "Action": ["glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables", "glue:GetPartitions", "glue:GetPartition", "glue:BatchGetPartition"], "Resource": ["arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:catalog", "arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:database/navguard_*", "arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:table/navguard_*/*"]},
+    {"Effect": "Allow", "Action": ["glue:CreateDatabase", "glue:CreateTable", "glue:UpdateTable", "glue:DeleteTable", "glue:BatchCreatePartition"], "Resource": ["arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:catalog", "arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:database/navguard_analytics", "arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:database/navguard_snapshots", "arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:table/navguard_analytics/*", "arn:aws:glue:ap-south-1:REPLACE_ACCOUNT:table/navguard_snapshots/*"]}
+  ]
+}

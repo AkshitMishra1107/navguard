@@ -1,0 +1,24 @@
+Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date
+
+Open Ended Schemes(Equity Scheme - Flexi Cap Fund)
+Example Cedar Asset Management (SYNTHETIC)
+900001;IN0009000012;-;Example Cedar Equity Direct Growth;Direct Plan;Growth;100.0000;28-Nov-2026
+900002;IN0009000020;-;Example Cedar Equity Regular Growth;Regular Plan;Growth;100.0000;28-Nov-2026
+Example Harbor Asset Management (SYNTHETIC)
+900003;IN0009000038;-;Example Harbor Equity Direct Growth;Direct Plan;Growth;100.2528;28-Nov-2026
+900004;IN0009000046;-;Example Harbor Equity Regular Growth;Regular Plan;Growth;100.2528;28-Nov-2026
+Example Maple Asset Management (SYNTHETIC)
+900005;IN0009000053;-;Example Maple Equity Direct Growth;Direct Plan;Growth;100.2732;28-Nov-2026
+900006;IN0009000061;-;Example Maple Equity Regular Growth;Regular Plan;Growth;100.2732;28-Nov-2026
+
+Open Ended Schemes(Debt Scheme - Liquid Fund)
+Example Cedar Asset Management (SYNTHETIC)
+900007;IN0009000079;-;Example Cedar Liquid Direct Growth;Direct Plan;Growth;100.0000;28-Nov-2026
+900008;IN0009000087;-;Example Cedar Liquid Regular Growth;Regular Plan;Growth;100.0000;28-Nov-2026
+Example Harbor Asset Management (SYNTHETIC)
+900009;IN0009000095;-;Example Harbor Liquid Direct Growth;Direct Plan;Growth;100.0017;28-Nov-2026
+900010;IN0009000103;-;Example Harbor Liquid Regular Growth;Regular Plan;Growth;100.0017;28-Nov-2026
+Example Maple Asset Management (SYNTHETIC)
+900011;IN0009000111;-;Example Maple Liquid Direct Growth;Direct Plan;Growth;100.0018;28-Nov-2026
+900012;IN0009000129;-;Example Maple Liquid Regular Growth;Regular Plan;Growth;100.0018;28-Nov-2026
+

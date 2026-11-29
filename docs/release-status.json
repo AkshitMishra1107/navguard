@@ -1,0 +1,151 @@
+{
+  "recorded_at": "2026-11-29T17:26:22.283511+00:00",
+  "report_kind": "Consolidated observed checks after installed-toolchain fixes; not a completed orchestrator run",
+  "inventory": {
+    "python": "3.12.12",
+    "packages": {
+      "navguard": "0.1.0",
+      "duckdb": "1.5.6",
+      "PyYAML": "6.0.4",
+      "markdown-it-py": "4.3.0",
+      "dbt-core": "1.11.0rc4",
+      "dbt-duckdb": "1.11.1",
+      "dbt-athena": "1.11.2",
+      "boto3": "1.44.5",
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "ruff": "0.17.6",
+      "pre-commit": "4.7.0",
+      "yamllint": "1.37.1",
+      "sqlfluff": "4.5.0",
+      "sqlfluff-templater-dbt": "4.5.0",
+      "aws-sam-cli": "1.174.1",
+      "cfn-lint": "1.58.0",
+      "reportlab": "4.5.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "checks": [
+    {
+      "check": "python_lint",
+      "status": "pass",
+      "detail": "Installed Ruff passed",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "unit_and_fault_tests",
+      "status": "pass",
+      "detail": "75 tests passed; no skips",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "metadata_reproducibility",
+      "status": "pass",
+      "detail": "LF and repeat generation from CRLF template passed",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "yaml_lint",
+      "status": "pass",
+      "detail": "Passed after generator fix",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "cloudformation_lint",
+      "status": "pass",
+      "detail": "cfn-lint passed on infra/template.yaml",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "duckdb_native_capture",
+      "status": "pass",
+      "detail": "Capture processing and partitioned Parquet sample passed",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "duckdb_native_transfer",
+      "status": "pass",
+      "detail": "All 15 tables restored by content across CSV/JSONL/Parquet; reserved audit fields retained",
+      "evidence": "docs/m21-verification.json"
+    },
+    {
+      "check": "local_assistant_development_regression",
+      "status": "pass",
+      "detail": "48/48 on the earlier complete synthetic SQLite fixture; not a native DuckDB or Gemini evaluation",
+      "evidence": "assistant/eval/published/local.json"
+    },
+    {
+      "check": "duckdb_full_fixture",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "duckdb_dbt_build",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "dbt_docs",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "sql_lint",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "gemini_evaluation",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "aws_post_deploy_verification",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "athena_parity",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "polly_completion",
+      "status": "blocked",
+      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+    },
+    {
+      "check": "sam_validation",
+      "status": "pending",
+      "detail": "CloudFormation lint passed; SAM CLI validation not completed"
+    },
+    {
+      "check": "browser_visual_review",
+      "status": "pending",
+      "detail": "Native desktop connection unavailable"
+    },
+    {
+      "check": "powerbi_native_review",
+      "status": "pending",
+      "detail": "Native open/refresh/export remains unverified"
+    },
+    {
+      "check": "live_evidence",
+      "status": "pending",
+      "detail": "Requires real source review, elapsed history, real incidents and independent reproduction"
+    },
+    {
+      "check": "github_publication",
+      "status": "pending",
+      "detail": "Deferred by user; verified portable Git history is prepared"
+    },
+    {
+      "check": "native_model_sql_components",
+      "status": "pass",
+      "detail": "15 model column/type checks, seven singular SQL controls and seven native behavior checks on small synthetic hand fixtures; dbt runner/snapshots/Athena unverified",
+      "evidence": "docs/native-model-verification.json"
+    }
+  ],
+  "implementation_checks_passed": false,
+  "end_to_end_complete": false
+}

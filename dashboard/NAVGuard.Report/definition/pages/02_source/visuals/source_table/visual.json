@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "source_table",
+  "position": {
+    "x": 30,
+    "y": 390,
+    "width": 1220,
+    "height": 250,
+    "z": 390,
+    "tabOrder": 390
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "source_counts"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "source_counts.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "source_counts"
+                    }
+                  },
+                  "Property": "fund_house"
+                }
+              },
+              "queryRef": "source_counts.fund_house",
+              "nativeQueryRef": "fund_house"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "source_counts"
+                    }
+                  },
+                  "Property": "rows"
+                }
+              },
+              "queryRef": "source_counts.rows",
+              "nativeQueryRef": "rows"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Latest source by fund house and category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

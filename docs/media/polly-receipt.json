@@ -1,0 +1,23 @@
+{
+  "provider": "aws-polly",
+  "voice": "Kajal",
+  "engine": "neural",
+  "language": "en-IN",
+  "region": "ap-south-1",
+  "sample_rate": 24000,
+  "storyboard_sha256": "899d5b6b5e1419b3e973897a200f8540e4d5a3e865375cafbef29555597c32b6",
+  "complete": false,
+  "clips": [
+    {
+      "id": 1,
+      "file": "scene-01.mp3",
+      "sha256": "4cf36585e11022b3c00a251a688693b6025e0309488d1e44178346203e94e2e5",
+      "request_characters": 302,
+      "verified_duration_seconds": 18.744,
+      "verified_sample_rate": 24000
+    }
+  ],
+  "status": "partial_then_blocked_by_automatic_approval_review",
+  "review_reported_destination": "dc.services.visualstudio.com",
+  "video_voice_swap_completed": false
+}

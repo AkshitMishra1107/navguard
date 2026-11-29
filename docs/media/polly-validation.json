@@ -1,0 +1,19 @@
+{
+  "recorded_date_ist": "2026-11-29",
+  "unit_tests_passed": 4,
+  "full_tests_run": 51,
+  "full_tests_passed": 50,
+  "full_tests_skipped": 1,
+  "ruff": "passed",
+  "partial_polly_rejected": true,
+  "previous_video_preserved_on_rejection": true,
+  "windows_video_rebuild": "passed",
+  "duration_seconds": 180,
+  "resolution": [
+    1280,
+    720
+  ],
+  "full_video_decode": "passed",
+  "first_polly_mp3_decode": "passed",
+  "polly_voice_swap_completed": false
+}

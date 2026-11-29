@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "metrics_table",
+  "position": {
+    "x": 30,
+    "y": 460,
+    "width": 1220,
+    "height": 190,
+    "z": 460,
+    "tabOrder": 460
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "metrics"
+                    }
+                  },
+                  "Property": "horizon_days"
+                }
+              },
+              "queryRef": "metrics.horizon_days",
+              "nativeQueryRef": "horizon_days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "metrics"
+                    }
+                  },
+                  "Property": "period_return"
+                }
+              },
+              "queryRef": "metrics.period_return",
+              "nativeQueryRef": "period_return"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "metrics"
+                    }
+                  },
+                  "Property": "annualized_volatility"
+                }
+              },
+              "queryRef": "metrics.annualized_volatility",
+              "nativeQueryRef": "annualized_volatility"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "metrics"
+                    }
+                  },
+                  "Property": "max_drawdown"
+                }
+              },
+              "queryRef": "metrics.max_drawdown",
+              "nativeQueryRef": "max_drawdown"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "metrics"
+                    }
+                  },
+                  "Property": "trust_band"
+                }
+              },
+              "queryRef": "metrics.trust_band",
+              "nativeQueryRef": "trust_band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "metrics"
+                    }
+                  },
+                  "Property": "confidence_note"
+                }
+              },
+              "queryRef": "metrics.confidence_note",
+              "nativeQueryRef": "confidence_note"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'History and trust overlay'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

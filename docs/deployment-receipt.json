@@ -1,0 +1,23 @@
+{
+  "observed_date_ist": "2026-11-29",
+  "region": "ap-south-1",
+  "stack_name": "navguard",
+  "cloudformation_status": "CREATE_COMPLETE",
+  "reviewed_additions": 36,
+  "packaging": "SAM InlineCode; canonical Python source; no dependency installation",
+  "template_sha256": "ee9554966c9478c6a73b5463d65a26b78767c271a8b2de62a14a34421c72191b",
+  "lambda_source_sha256": "82d204df84641023c788f0eec262a242aaaaed1c32b1a186ba98019303bacaed",
+  "parameters": {
+    "EnableCapture": "false",
+    "ReserveCaptureConcurrency": "false",
+    "DataUseAcknowledged": "false",
+    "MonthlyBudgetUSD": "5"
+  },
+  "post_deployment_service_verification": "partial_automatic_review_blocked",
+  "scope": "Stack creation is confirmed by the AWS CLI response. This is not live-source, dbt, data-parity or operating-history evidence.",
+  "verified_service_checks": [
+    "stack_complete",
+    "live_capture_disabled",
+    "RawBucket_private"
+  ]
+}

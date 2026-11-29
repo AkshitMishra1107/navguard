@@ -1,0 +1,17 @@
+name: navguard
+version: 0.1.0
+config-version: 2
+profile: navguard
+model-paths: [models]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+macro-paths: [macros]
+clean-targets: [target, dbt_packages]
+models:
+  navguard:
+    +materialized: table
+    +contract:
+      enforced: true
+    +meta:
+      owner: Akshit Mishra
+      notice: For information only; not investment advice. Excludes taxes, exit loads and benchmarks.

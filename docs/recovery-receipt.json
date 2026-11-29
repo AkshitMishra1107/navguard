@@ -1,0 +1,14 @@
+{
+  "recovered_at": "2026-11-29T12:58:29.129606+00:00",
+  "source_milestone": "M14-powerbi-model-fix",
+  "source_sha256": "301e9a61fbfc01ca63786bfdfb2d17e1e7240e45e9fa45bbd0507d2fb97e7588",
+  "source_digest_verified": true,
+  "workspace_platform": "linux",
+  "windows_computer_accessible": false,
+  "private_credentials_copied": false,
+  "git_history": "New recovery root; original Windows commit objects unavailable",
+  "external_publication": false,
+  "pypi_dns": "Temporary failure in name resolution",
+  "guarded_dependency_install": "No packages installed",
+  "end_to_end_complete": false
+}

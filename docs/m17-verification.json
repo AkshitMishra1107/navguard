@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-29T13:48:54.496343+00:00",
+  "gemini_structured_readiness": "passed",
+  "gemini_model": "gemini-3.8-flash",
+  "google_only_policy_tests": "passed",
+  "gemini_full_evaluation": "interrupted_by_automatic_approval_review",
+  "completed_gemini_case_results": 0,
+  "gemini_accuracy": null,
+  "private_synthetic_evaluation_snapshot_runs": 100,
+  "per_case_result_and_response_checkpoints": "implemented_and_interruption_tested",
+  "tests_run": 61,
+  "tests_passed": 60,
+  "tests_skipped": 1,
+  "native_powerbi_api": "authentication_failed_before_metadata",
+  "desktop_control": "native_pipe_unavailable",
+  "end_to_end_complete": false
+}

@@ -1,0 +1,157 @@
+{
+  "archives": [
+    {
+      "milestone": "M2-core",
+      "sha256": "63603797f9c56e67234aa743238670a4355f28e31974a399499ab38ef6393414",
+      "bytes": 92651,
+      "manifest_verified": true,
+      "summary": "Capture, stateful parser, 42 controls, reconciliation, incidents, tested SQLite local path",
+      "saved_at": "2026-11-28T20:07:50.479664+00:00"
+    },
+    {
+      "milestone": "M5-local-handover",
+      "sha256": "4bf1074be6506bc5b0e320321efc69196257b9723f79f5309764ad7f42e8e75e",
+      "bytes": 196476,
+      "manifest_verified": true,
+      "summary": "Local implementation reverified after reconnect; 29 tests passed, 1 DuckDB test skipped; cloud, model API, visual acceptance and elapsed-time gates remain pending",
+      "saved_at": "2026-11-28T20:55:46.433239+00:00"
+    },
+    {
+      "milestone": "M6-local-release",
+      "sha256": "ac93206612ab192fbe8498161d2145f07f09a058b5571c83678074365eccbf92",
+      "bytes": 232201,
+      "manifest_verified": true,
+      "summary": "39 tests executed: 38 passed, DuckDB integration skipped; hardened rule engine, incident review, source-file faults, SQL and Power BI structure, release runner, private Gemini setup; external access gates remain pending",
+      "saved_at": "2026-11-28T21:19:41.229713+00:00"
+    },
+    {
+      "milestone": "M7-private-gemini",
+      "sha256": "c0ffd33678156e50c0ee14c87aba1c9bf0854799a04bb08a21411435fe457539",
+      "bytes": 247676,
+      "manifest_verified": true,
+      "summary": "Encrypted Windows credential storage, bounded Gemini retries, model discovery, redirect protection and transparent external gates; 43 passing tests, one dependency skip.",
+      "saved_at": "2026-11-29T07:14:33.918193+00:00"
+    },
+    {
+      "milestone": "M8-source-complete",
+      "sha256": "22e8dd4f831f7bb32a1acfd189f68915e488cbab45678f17e854a9cbb74f8ff8",
+      "bytes": 260878,
+      "manifest_verified": true,
+      "summary": "Complete source checkpoint including encrypted credential handler; 44 passing tests and one DuckDB dependency skip. GitHub publication deferred; external gates recorded.",
+      "saved_at": "2026-11-29T07:16:11.739886+00:00"
+    },
+    {
+      "milestone": "M9-aws-login",
+      "sha256": "97628505d94e174495306847319385424f44d1ca0e0a03b10cfef7a6a1be87b5",
+      "bytes": 272897,
+      "manifest_verified": true,
+      "summary": "Named AWS profile support and browser-login instructions; external retries rejected despite explicit user approval. No deployment or GitHub publication.",
+      "saved_at": "2026-11-29T07:21:12.065315+00:00"
+    },
+    {
+      "milestone": "M10-aws-deployed",
+      "sha256": "d8ff7839b4175dc0ea77a90ad301590b9db1a5e18422e89905d26f992644bc23",
+      "bytes": 295531,
+      "manifest_verified": true,
+      "summary": "AWS stack CREATE_COMPLETE with 36 reviewed additions; capture disabled; quota-compatible Lambda; inline SAM packaging and native health verifier. 46 passing local tests, one dependency skip; final cloud checks await cache refresh.",
+      "saved_at": "2026-11-29T07:38:01.599139+00:00"
+    },
+    {
+      "milestone": "M11-aws-partial-verification",
+      "sha256": "1798ed50972258a27e46984814c3a219935ad73aa53ed80cab248e9c005969d0",
+      "bytes": 308344,
+      "manifest_verified": true,
+      "summary": "AWS authentication refreshed; complete 36-resource stack, disabled capture and raw bucket public-access blocks verified. Remaining service checks blocked by automatic review; local test evidence and private credentials preserved.",
+      "saved_at": "2026-11-29T07:44:16.940423+00:00"
+    },
+    {
+      "milestone": "M12-demo-and-review",
+      "sha256": "b1ddab9a2843b54fd5ff9ed98e9496e8d17b7027afa793715aca959df928fa23",
+      "bytes": 3426081,
+      "manifest_verified": true,
+      "summary": "Three-minute narrated CLI video, nine-page reviewed PDF and recorded command evidence; all 15 JSONL rebuild tables match logical content; 49 tests pass, one dependency skip. External and native-app acceptance remain explicit.",
+      "saved_at": "2026-11-29T09:10:35.666859+00:00"
+    },
+    {
+      "milestone": "M13-polly-integration",
+      "sha256": "4f92c1093518d91c83aaddc8d5cd18250c71ba07f2c8bd751adf8e95da78a4bb",
+      "bytes": 3444564,
+      "manifest_verified": true,
+      "summary": "AWS Polly Kajal integration with resumable clips, storyboard/hash checks and validated video replacement; one speech clip verified before automatic review blocked the remainder; 50 local tests passed, one skipped; Power BI native inspection awaiting restored window.",
+      "saved_at": "2026-11-29T09:34:01.907352+00:00"
+    },
+    {
+      "milestone": "M14-powerbi-model-fix",
+      "sha256": "301e9a61fbfc01ca63786bfdfb2d17e1e7240e45e9fa45bbd0507d2fb97e7588",
+      "bytes": 3458917,
+      "manifest_verified": true,
+      "summary": "Fixed the native-observed NAV/nav case-insensitive measure-column collision, regenerated the five-page Power BI project and verified bindings; 50 tests passed and one DuckDB test skipped; native reopening/refresh/export pending desktop capture failure.",
+      "saved_at": "2026-11-29T12:15:24.612016+00:00"
+    },
+    {
+      "milestone": "M15-portable-nav-audit",
+      "sha256": "de651d0e33fe1ac1bc81aa2735cd2ffde951869f0fcdef7892a6528674988a33",
+      "bytes": 6898954,
+      "manifest_verified": false,
+      "summary": "Recovered checkpoint; no matching original manifest",
+      "saved_at": null
+    },
+    {
+      "milestone": "M16-windows-return",
+      "sha256": "04d37a9542d257fa69fc3b730d5acfd7059c68adc7b22d77e916f70c09dbf085",
+      "bytes": 6915589,
+      "manifest_verified": true,
+      "summary": "M15 synchronized back to Windows with 24 backed-up changes and no conflicts; 57 tests passed, one DuckDB test skipped; fresh pipeline, catalog, 15-table content rebuild and NAV audit demo passed; proxy-aware PyPI policy tested and HTTPS confirmed; dependency installation stopped by automatic review and native desktop pipe unavailable.",
+      "saved_at": "2026-11-29T13:15:26.802726+00:00"
+    },
+    {
+      "milestone": "M17-gemini-readiness",
+      "sha256": "b8788bf2d87e72062eac84b0c66019af48306ee7654db0e83fa541bfefa7418e",
+      "bytes": 6938255,
+      "manifest_verified": true,
+      "summary": "Google-only isolated structured generation passed on gemini-3.8-flash; 144-case evaluation interrupted by automatic review before a completed case result; per-case result/raw-response journaling and interruption tests passed; 60 local tests passed, one DuckDB skip; Power BI API authentication and native control remain blocked.",
+      "saved_at": "2026-11-29T13:48:56.032250+00:00"
+    },
+    {
+      "milestone": "M18-publication-history",
+      "sha256": "08d4917aa9f5b1a5b733608b1c63a037aec6f85bb6af7338f62097e898b82106",
+      "bytes": 7006931,
+      "manifest_verified": true,
+      "summary": "Continue M15 recovery Git history with current Windows and Gemini work; fresh clone, object integrity and all 252 public file contents verified; native and external checks remain blocked",
+      "saved_at": "2026-11-29T14:03:14.685565+00:00"
+    },
+    {
+      "milestone": "M19-assistant-acceptance",
+      "sha256": "08263e657a6626c45a75ce862f36d297bb47728ccab0cdbf04c6bc965e4a2581",
+      "bytes": 7040460,
+      "manifest_verified": true,
+      "summary": "Fix five local assistant wording failures, retain strict query filters and refusals, handle transient Windows checkpoint locks, verify 70 passing tests and fresh 48-case local acceptance",
+      "saved_at": "2026-11-29T14:28:05.681801+00:00"
+    },
+    {
+      "milestone": "M20-install-command",
+      "sha256": "7343dc4923efb89abf1715076acbc0a60b8309e59db97fe66bbdab3deda2dba6",
+      "bytes": 7064975,
+      "manifest_verified": true,
+      "summary": "Provide install-only setup for every project extra, dependency consistency checks and installed-version receipts; PowerShell and embedded Python syntax passed; actual installation remains pending",
+      "saved_at": "2026-11-29T15:11:42.148036+00:00"
+    },
+    {
+      "milestone": "M21-native-duckdb",
+      "sha256": "5fea83c8bf0e78f3b375aade0d9727d95cd6293693d099ffaf4ba1d2870b19f2",
+      "bytes": 7106131,
+      "manifest_verified": true,
+      "summary": "Verify installed toolchain; fix native DuckDB reserved audit identifiers, Windows metadata newlines and generated source filtering; 74 tests pass with no skips; dbt/cloud/native UI acceptance remains blocked",
+      "saved_at": "2026-11-29T15:42:10.221539+00:00"
+    },
+    {
+      "milestone": "M22-native-model-sql",
+      "sha256": "9ad832fb73c8f1025893da89e7dc320f6ccb2198f88a7b1a33a9a2ac6b48090b",
+      "bytes": 7157156,
+      "manifest_verified": true,
+      "summary": "Execute fifteen native model SQL column/type checks, seven singular SQL controls and seven native behavior checks; all 75 tests pass; preserve remaining acceptance and connection recovery handoff",
+      "saved_at": "2026-11-29T17:27:38.156315+00:00"
+    }
+  ],
+  "dates_backfilled": false
+}

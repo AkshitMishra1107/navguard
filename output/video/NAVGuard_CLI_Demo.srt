@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:18,000
+NAVGuard preserves source evidence, measures trust and explains what its analytics can support.
+
+2
+00:00:18,000 --> 00:00:35,000
+Every nonblank source line has an explicit outcome. The latest fictional file reconciles exactly.
+
+3
+00:00:35,000 --> 00:00:56,000
+Trust and evidence coverage are separate measures. Missing reference evidence remains visible.
+
+4
+00:00:56,000 --> 00:01:17,000
+Three deliberate fault drills produced 8 incident records, with recovery verified by consecutive passes.
+
+5
+00:01:17,000 --> 00:01:38,000
+Short histories support short windows. One-year and three-year results remain unavailable in this fixture.
+
+6
+00:01:38,000 --> 00:02:00,000
+The local assistant queries an isolated approved mart and refuses a request to delete operational data.
+
+7
+00:02:00,000 --> 00:02:22,000
+The measured local baseline passes 43 of 48 cases. 5 misses remain visible; Gemini is unverified.
+
+8
+00:02:22,000 --> 00:02:42,000
+A fresh JSONL rebuild preserves the logical content of all fifteen exported tables.
+
+9
+00:02:42,000 --> 00:03:00,000
+The AWS stack is deployed. Service acceptance, native Power BI review and live operating history remain open.

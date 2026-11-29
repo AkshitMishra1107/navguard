@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-11-29T17:26:22.283511+00:00",
+  "tests_run": 75,
+  "tests_passed": 75,
+  "tests_skipped": 0,
+  "native_model_column_and_type_checks": 15,
+  "native_singular_sql_checks": 7,
+  "native_behavior_checks": 7,
+  "native_evidence_passed": true,
+  "dbt_runner_executed": false,
+  "dbt_snapshots_executed": false,
+  "athena_executed": false,
+  "blocked_operations_retried": false,
+  "desktop_project_service": "application_error",
+  "end_to_end_complete": false
+}

@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-29T18:07:10.711919+00:00",
+  "source": "https://portal.amfiindia.com/spages/NAVAll.txt",
+  "http_status": 200,
+  "source_sha256": "595707af4f4c400d7a58e63ba2ade02e58f541d745064db6b56f48df69c5f43a",
+  "bytes": 1534110,
+  "parsed_rows": 14464,
+  "rejected_rows": 22,
+  "nonblank_lines": 15796,
+  "accounting_ok": true,
+  "header_fingerprint": "8e64e4cfdb8d9b90f405bfa21e862034279fd79f6b61346120713c93c19be8e2",
+  "duration_seconds": 4.183,
+  "raw_data_retained": false,
+  "nav_values_published": false,
+  "scope": "Single-response parser compatibility only; not live pipeline, accuracy, or historical evidence",
+  "terms": "https://www.amfiindia.com/terms-of-use",
+  "passed": true
+}

@@ -1,0 +1,84 @@
+{
+  "recorded_at": "2026-11-29T18:31:30.982672+00:00",
+  "scope": "Local synthetic end-to-end acceptance",
+  "checks": [
+    {
+      "name": "native_fixture",
+      "passed": true,
+      "captures": 100,
+      "observations": 1201,
+      "duration_seconds": 43.142,
+      "reused": false
+    },
+    {
+      "name": "dbt_build",
+      "passed": true,
+      "nodes": 53
+    },
+    {
+      "name": "source_core_reconciliation",
+      "passed": true
+    },
+    {
+      "name": "dbt_repeat_build",
+      "passed": true,
+      "nodes": 53
+    },
+    {
+      "name": "repeat_build_content",
+      "passed": true,
+      "models": 15
+    },
+    {
+      "name": "snapshot_unchanged",
+      "passed": true
+    },
+    {
+      "name": "dbt_docs",
+      "passed": true
+    },
+    {
+      "name": "snapshot_change_build",
+      "passed": true,
+      "nodes": 53
+    },
+    {
+      "name": "snapshot_change_history",
+      "passed": true
+    },
+    {
+      "name": "csv_restore",
+      "passed": true,
+      "tables": 15
+    },
+    {
+      "name": "jsonl_restore",
+      "passed": true,
+      "tables": 15
+    },
+    {
+      "name": "parquet_restore",
+      "passed": true,
+      "tables": 15
+    },
+    {
+      "name": "partitioned_parquet",
+      "passed": true,
+      "tables": 15
+    },
+    {
+      "name": "assistant_development_regression",
+      "passed": true,
+      "correct": 48,
+      "cases": 48,
+      "unseen_accuracy_claim": false
+    },
+    {
+      "name": "catalog_build",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "external_services_verified": false,
+  "finished_at": "2026-11-29T18:33:52.832113+00:00"
+}

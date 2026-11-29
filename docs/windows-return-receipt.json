@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-11-29T13:14:43.543231+00:00",
+  "platform": "win32",
+  "source_milestone": "M15-portable-nav-audit",
+  "archive_sha256": "de651d0e33fe1ac1bc81aa2735cd2ffde951869f0fcdef7892a6528674988a33",
+  "updated_files": 24,
+  "conflicts": 0,
+  "backup_saved": true,
+  "private_data_preserved": true,
+  "tests_run": 58,
+  "tests_passed": 57,
+  "tests_skipped": 1,
+  "rule_checks_passed": 42,
+  "fresh_synthetic_captures": 100,
+  "logical_content_rebuild_tables": 15,
+  "catalog_build": "passed",
+  "pypi_https": "200_with_guarded_configured_proxy",
+  "dependency_install": "interrupted_by_automatic_approval_review",
+  "native_desktop_control": "native_pipe_unavailable",
+  "github_published": false,
+  "end_to_end_complete": false
+}

@@ -38,6 +38,11 @@ tag. It does not reconstruct the original Windows Git objects or backdate
 commits. Publication remains deferred. The self-contained bundle is included
 under `output/release/NAVGuard_Git_History.bundle` in M15.
 
+Generated evidence and Power BI files preserve their exact bytes across Git
+checkouts. Automatic CRLF conversion initially changed their recorded hashes;
+path-specific Git attributes fix that. The bundle is verified through a fresh
+clone, including the saved evidence and model digests.
+
 To inspect the recovered history without overwriting the original project:
 
 ```powershell

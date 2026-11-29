@@ -1,3 +1,4 @@
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,8 +9,15 @@ from navguard.warehouse import Warehouse
 
 class IncidentTests(unittest.TestCase):
     def test_deduplication_verified_closure_and_exception(self):
+        backends = ["sqlite"] + (["duckdb"] if importlib.util.find_spec("duckdb") else [])
+        for backend in backends:
+            with self.subTest(backend=backend,
+                              native_behavior="incident_verified_recovery" if backend == "duckdb" else None):
+                self.exercise(backend)
+
+    def exercise(self, backend):
         with tempfile.TemporaryDirectory() as root:
-            db = Warehouse(Path(root) / "test.db", backend="sqlite")
+            db = Warehouse(Path(root) / "test.db", backend=backend)
             evidence = dict(
                 rule_id="R-VAL-01",
                 scope="900001",

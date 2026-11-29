@@ -1,0 +1,892 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: NAVGuard private capture, Athena catalog, heartbeat, alerts and cost controls
+Parameters:
+  EnableCapture:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  DataUseAcknowledged:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  ReserveCaptureConcurrency:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+  AlertEmail:
+    Type: String
+    Default: ''
+  MonthlyBudgetUSD:
+    Type: Number
+    Default: 5
+  MainSchedule:
+    Type: String
+    Default: cron(30 23 * * ? *)
+  LateSchedule:
+    Type: String
+    Default: cron(30 2 * * ? *)
+Conditions:
+  CaptureEnabled: !And [!Equals [!Ref EnableCapture, 'true'], !Equals [!Ref DataUseAcknowledged, 'true']]
+  HasEmail: !Not [!Equals [!Ref AlertEmail, '']]
+  ReserveConcurrency: !Equals [!Ref ReserveCaptureConcurrency, 'true']
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    Timeout: 120
+    MemorySize: 256
+    LoggingConfig:
+      LogFormat: JSON
+Resources:
+  RawBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      LifecycleConfiguration:
+        Rules:
+          - {Id: NoncurrentVersions, Status: Enabled, NoncurrentVersionExpiration: {NoncurrentDays: 30}}
+          - {Id: AbortUploads, Status: Enabled, AbortIncompleteMultipartUpload: {DaysAfterInitiation: 7}}
+  CuratedBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      LifecycleConfiguration:
+        Rules:
+          - {Id: NoncurrentVersions, Status: Enabled, NoncurrentVersionExpiration: {NoncurrentDays: 14}}
+          - {Id: QueryResults, Prefix: athena-results/, Status: Enabled, ExpirationInDays: 7}
+  RawTLSOnly:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref RawBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!GetAtt RawBucket.Arn, !Sub '${RawBucket.Arn}/*']
+            Condition: {Bool: {'aws:SecureTransport': 'false'}}
+  CuratedTLSOnly:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref CuratedBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!GetAtt CuratedBucket.Arn, !Sub '${CuratedBucket.Arn}/*']
+            Condition: {Bool: {'aws:SecureTransport': 'false'}}
+  Alerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: NAVGuard operational alerts
+  AlertSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasEmail
+    Properties: {Protocol: email, Endpoint: !Ref AlertEmail, TopicArn: !Ref Alerts}
+  AlertsPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref Alerts]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: [budgets.amazonaws.com, cloudwatch.amazonaws.com]}
+            Action: sns:Publish
+            Resource: !Ref Alerts
+            Condition: {StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}}
+  Budget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub '${AWS::StackName}-monthly'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: {Amount: !Ref MonthlyBudgetUSD, Unit: USD}
+      NotificationsWithSubscribers:
+        - Notification: {NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80, ThresholdType: PERCENTAGE}
+          Subscribers: [{SubscriptionType: SNS, Address: !Ref Alerts}]
+  SourceParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub '/${AWS::StackName}/source-url'
+      Type: String
+      Value: https://portal.amfiindia.com/spages/NAVAll.txt
+  CaptureFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../ingestion/
+      Handler: lambda_handler.handler
+      ReservedConcurrentExecutions: !If [ReserveConcurrency, 1, !Ref 'AWS::NoValue']
+      Environment:
+        Variables:
+          RAW_BUCKET: !Ref RawBucket
+          ALERT_TOPIC: !Ref Alerts
+          SOURCE_PARAMETER: !Ref SourceParameter
+          DATA_USE_ACKNOWLEDGED: !Ref DataUseAcknowledged
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: [s3:PutObject]
+              Resource: !Sub '${RawBucket.Arn}/raw/amfi/navall/*'
+            - Effect: Allow
+              Action: [s3:GetObject]
+              Resource: !Sub '${RawBucket.Arn}/state/heartbeat.json'
+            - Effect: Allow
+              Action: [ssm:GetParameter]
+              Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/source-url'
+            - Effect: Allow
+              Action: [sns:Publish]
+              Resource: !Ref Alerts
+  CaptureLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub '/aws/lambda/${CaptureFunction}', RetentionInDays: 14}
+  CaptureErrors:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref CaptureFunction}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alerts]
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+      Policies:
+        - PolicyName: InvokeCaptureOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - {Effect: Allow, Action: 'lambda:InvokeFunction', Resource: !GetAtt CaptureFunction.Arn}
+              - {Effect: Allow, Action: 'sqs:SendMessage', Resource: !GetAtt ScheduleDLQ.Arn}
+  ScheduleDLQ:
+    Type: AWS::SQS::Queue
+    Properties: {MessageRetentionPeriod: 1209600, SqsManagedSseEnabled: true}
+  ScheduleFailures:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{Name: QueueName, Value: !GetAtt ScheduleDLQ.QueueName}]
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alerts]
+  MainScheduleResource:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      State: !If [CaptureEnabled, ENABLED, DISABLED]
+      ScheduleExpression: !Ref MainSchedule
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt CaptureFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: '{"scheduled":true}'
+        RetryPolicy: {MaximumRetryAttempts: 2, MaximumEventAgeInSeconds: 3600}
+        DeadLetterConfig: {Arn: !GetAtt ScheduleDLQ.Arn}
+  LateScheduleResource:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      State: !If [CaptureEnabled, ENABLED, DISABLED]
+      ScheduleExpression: !Ref LateSchedule
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt CaptureFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: '{"scheduled":true}'
+        RetryPolicy: {MaximumRetryAttempts: 2, MaximumEventAgeInSeconds: 3600}
+        DeadLetterConfig: {Arn: !GetAtt ScheduleDLQ.Arn}
+  HeartbeatSchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      State: !If [CaptureEnabled, ENABLED, DISABLED]
+      ScheduleExpression: rate(1 hour)
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt CaptureFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: '{"job":"heartbeat"}'
+        DeadLetterConfig: {Arn: !GetAtt ScheduleDLQ.Arn}
+  AthenaWorkgroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: navguard
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        BytesScannedCutoffPerQuery: 1000000000
+        PublishCloudWatchMetricsEnabled: true
+        EngineVersion: {SelectedEngineVersion: Athena engine version 3}
+        ResultConfiguration:
+          OutputLocation: !Sub 's3://${CuratedBucket}/athena-results/'
+          EncryptionConfiguration: {EncryptionOption: SSE_S3}
+  RawDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput: {Name: navguard_raw, Description: Private pipeline-owned Parquet inputs}
+  AnalyticsDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput: {Name: navguard_analytics, Description: Governed dbt marts}
+# BEGIN GENERATED GLUE TABLES
+  GluePipelineRuns:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: pipeline_runs
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: fetched_at
+            Type: string
+          - Name: finished_at
+            Type: string
+          - Name: status
+            Type: string
+          - Name: source_kind
+            Type: string
+          - Name: trigger_kind
+            Type: string
+          - Name: sha256
+            Type: string
+          - Name: bytes
+            Type: bigint
+          - Name: raw_path
+            Type: string
+          - Name: header_fingerprint
+            Type: string
+          - Name: category_fingerprint
+            Type: string
+          - Name: nonblank_lines
+            Type: bigint
+          - Name: heading_lines
+            Type: bigint
+          - Name: header_lines
+            Type: bigint
+          - Name: rows_loaded
+            Type: bigint
+          - Name: rows_rejected
+            Type: bigint
+          - Name: unchanged
+            Type: int
+          - Name: published
+            Type: int
+          - Name: error
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/pipeline_runs/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueObservations:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: observations
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+          projection.enabled: 'true'
+          projection.dt.type: date
+          projection.dt.range: 2020-01-01,NOW
+          projection.dt.format: yyyy-MM-dd
+          projection.dt.interval: '1'
+          projection.dt.interval.unit: DAYS
+          storage.location.template:
+            Fn::Sub: s3://${CuratedBucket}/input/observations/dt=${!dt}/
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: line_number
+            Type: bigint
+          - Name: raw_line
+            Type: string
+          - Name: scheme_code
+            Type: string
+          - Name: isin_payout_growth
+            Type: string
+          - Name: isin_reinvestment
+            Type: string
+          - Name: scheme_name_raw
+            Type: string
+          - Name: plan_raw
+            Type: string
+          - Name: option_raw
+            Type: string
+          - Name: nav_raw
+            Type: string
+          - Name: nav_date_raw
+            Type: string
+          - Name: fund_house
+            Type: string
+          - Name: category_raw
+            Type: string
+          - Name: scheme_type
+            Type: string
+          - Name: category_group
+            Type: string
+          - Name: category
+            Type: string
+          - Name: nav
+            Type: string
+          - Name: nav_date
+            Type: string
+          - Name: plan_type
+            Type: string
+          - Name: option_type
+            Type: string
+          - Name: scheme_name_clean
+            Type: string
+          - Name: base_fund_name
+            Type: string
+          - Name: typed_valid
+            Type: int
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/observations/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+        PartitionKeys:
+        - Name: dt
+          Type: string
+  GlueRejectedRows:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: rejected_rows
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: line_number
+            Type: bigint
+          - Name: raw_line
+            Type: string
+          - Name: reason
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/rejected_rows/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueDqResults:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: dq_results
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: rule_id
+            Type: string
+          - Name: scope
+            Type: string
+          - Name: status
+            Type: string
+          - Name: dimension
+            Type: string
+          - Name: severity
+            Type: string
+          - Name: value
+            Type: string
+          - Name: threshold
+            Type: string
+          - Name: detail
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/dq_results/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueSchemeTrust:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: scheme_trust
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: scheme_code
+            Type: string
+          - Name: trust_score
+            Type: double
+          - Name: trust_band
+            Type: string
+          - Name: rule_coverage
+            Type: double
+          - Name: dimension_coverage
+            Type: double
+          - Name: applicable_rules
+            Type: bigint
+          - Name: skipped_rules
+            Type: bigint
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/scheme_trust/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueReconciliationResults:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: reconciliation_results
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: control
+            Type: string
+          - Name: scope
+            Type: string
+          - Name: status
+            Type: string
+          - Name: expected_count
+            Type: bigint
+          - Name: actual_count
+            Type: bigint
+          - Name: mismatch_count
+            Type: bigint
+          - Name: detail
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/reconciliation_results/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueDqIncidents:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: dq_incidents
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: incident_key
+            Type: string
+          - Name: rule_id
+            Type: string
+          - Name: scope
+            Type: string
+          - Name: severity
+            Type: string
+          - Name: dimension
+            Type: string
+          - Name: status
+            Type: string
+          - Name: first_seen
+            Type: string
+          - Name: last_seen
+            Type: string
+          - Name: resolved_at
+            Type: string
+          - Name: pass_streak
+            Type: bigint
+          - Name: occurrences
+            Type: bigint
+          - Name: accepted
+            Type: int
+          - Name: root_cause
+            Type: string
+          - Name: issue_number
+            Type: bigint
+          - Name: issue_url
+            Type: string
+          - Name: evidence
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/dq_incidents/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueIncidentEvents:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: incident_events
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: event_id
+            Type: string
+          - Name: incident_key
+            Type: string
+          - Name: run_id
+            Type: string
+          - Name: event_type
+            Type: string
+          - Name: at
+            Type: string
+          - Name: detail
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/incident_events/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueNavRevisions:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: nav_revisions
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: scheme_code
+            Type: string
+          - Name: nav_date
+            Type: string
+          - Name: previous_nav
+            Type: string
+          - Name: revised_nav
+            Type: string
+          - Name: previous_run_id
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/nav_revisions/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueSchemeHistory:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: scheme_history
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: scheme_code
+            Type: string
+          - Name: valid_from
+            Type: string
+          - Name: valid_to
+            Type: string
+          - Name: is_current
+            Type: int
+          - Name: attributes
+            Type: string
+          - Name: run_id
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/scheme_history/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueHistoricalReference:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: historical_reference
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: scheme_code
+            Type: string
+          - Name: nav_date
+            Type: string
+          - Name: nav
+            Type: string
+          - Name: source
+            Type: string
+          - Name: evidence_path
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/historical_reference/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueSpotChecks:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: spot_checks
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: scheme_code
+            Type: string
+          - Name: nav_date
+            Type: string
+          - Name: nav
+            Type: string
+          - Name: source
+            Type: string
+          - Name: checked_at
+            Type: string
+          - Name: reviewer
+            Type: string
+          - Name: evidence_path
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/spot_checks/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueAnalyticsMetrics:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: analytics_metrics
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: scheme_code
+            Type: string
+          - Name: scheme_name
+            Type: string
+          - Name: fund_house
+            Type: string
+          - Name: category
+            Type: string
+          - Name: base_fund_name
+            Type: string
+          - Name: plan_type
+            Type: string
+          - Name: as_of
+            Type: string
+          - Name: window_start
+            Type: string
+          - Name: window_end
+            Type: string
+          - Name: history_fingerprint
+            Type: string
+          - Name: horizon_days
+            Type: bigint
+          - Name: observations
+            Type: bigint
+          - Name: period_return
+            Type: double
+          - Name: cagr
+            Type: double
+          - Name: annualized_volatility
+            Type: double
+          - Name: max_drawdown
+            Type: double
+          - Name: rolling_1y_median
+            Type: double
+          - Name: rolling_1y_positive_share
+            Type: double
+          - Name: trust_score
+            Type: double
+          - Name: trust_band
+            Type: string
+          - Name: low_trust_share
+            Type: double
+          - Name: eligible
+            Type: int
+          - Name: confidence_note
+            Type: string
+          - Name: source_kind
+            Type: string
+          - Name: notice
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/analytics_metrics/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueAssistantAudit:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: assistant_audit
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: at
+            Type: string
+          - Name: question
+            Type: string
+          - Name: sql_text
+            Type: string
+          - Name: row_count
+            Type: bigint
+          - Name: outcome
+            Type: string
+          - Name: provider
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/assistant_audit/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+  GlueSourceChanges:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId:
+        Ref: AWS::AccountId
+      DatabaseName:
+        Ref: RawDatabase
+      TableInput:
+        Name: source_changes
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+        StorageDescriptor:
+          Columns:
+          - Name: run_id
+            Type: string
+          - Name: change_type
+            Type: string
+          - Name: scheme_code
+            Type: string
+          - Name: before_value
+            Type: string
+          - Name: after_value
+            Type: string
+          Location:
+            Fn::Sub: s3://${CuratedBucket}/input/source_changes/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+# END GENERATED GLUE TABLES
+Outputs:
+  RawBucket: {Value: !Ref RawBucket}
+  CuratedBucket: {Value: !Ref CuratedBucket}
+  AlertTopic: {Value: !Ref Alerts}
+  CaptureFunction: {Value: !Ref CaptureFunction}
+  AthenaWorkgroup: {Value: !Ref AthenaWorkgroup}
+  SourceParameter: {Value: !Ref SourceParameter}

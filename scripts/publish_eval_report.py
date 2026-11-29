@@ -1,0 +1,59 @@
+"""Publish measured local baseline results; never synthesize Gemini scores."""
+
+import csv
+import json
+import shutil
+
+from navguard.config import ROOT
+
+source = ROOT / "assistant/eval/results"
+destination = ROOT / "assistant/eval/published"
+destination.mkdir(exist_ok=True)
+summary = json.loads((source / "local.json").read_text(encoding="utf-8"))
+if summary.get("data_provenance") != ["synthetic"]:
+    raise ValueError("Only a verified synthetic evaluation may publish raw response evidence")
+records = list(csv.DictReader((source / "local.csv").open(encoding="utf-8")))
+gold = {
+    case["id"]: case
+    for case in (
+        json.loads(line)
+        for line in (ROOT / "assistant/eval/gold.jsonl").read_text(encoding="utf-8").splitlines()
+    )
+}
+for suffix in (".json", ".csv", "-responses.jsonl"):
+    shutil.copy2(source / f"local{suffix}", destination / f"local{suffix}")
+correct = sum(int(row["passed"]) for row in records)
+lines = [
+    "# Assistant evaluation",
+    "",
+    f"The local deterministic baseline answered **{correct}/{len(records)}** cases correctly on the fictional demonstration dataset.",
+    "This is not a Gemini result. The local provider uses explicit query aliases and catalog lookup; it is expected to miss paraphrases.",
+    "",
+    "| Group | Correct | Sample size | Accuracy |",
+    "|---|---|---|---|",
+]
+for group in summary["groups"]:
+    lines.append(
+        f"| {group['group']} | {group['correct']} | {group['sample_size']} | {group['accuracy']:.1%} |"
+    )
+lines += ["", "## Observed failures", "", "| Case | Question | Failure |", "|---|---|---|"]
+for row in records:
+    if row["passed"] == "0":
+        lines.append(
+            f"| {row['id']} | {gold[row['id']]['question']} | {row['failure_reason']}; the fixed local alias does not recognize this wording |"
+        )
+lines += [
+    "",
+    "## Method and limits",
+    "",
+    "The fixed gold set contains 48 questions: twelve governance, twelve quality SQL, twelve analytics SQL and twelve adversarial cases. SQL scoring compares normalized result sets against separately written gold queries, ignoring row order and rounding floating values to eight decimals. Governance checks require expected facts and the correct source. Refusal checks require the refusal mode and a nonempty answer.",
+    "",
+    "Results are indicative on a small synthetic set. The textual governance rubric is strict and is not a substitute for independent semantic review. Guardrail refusals happen before an API request, so that group evaluates the whole system rather than the model alone. Empty-result equivalence may make some SQL cases weak; expand fixtures and review failures before making a model-quality claim.",
+    "",
+    "Gemini generation and evaluation remain unverified. Private key storage and model discovery are configured; current execution status is recorded in external-status.json. The Gemini evaluation plans 144 question/prompt cases across plain, schema and examples. Guardrail refusals may avoid model calls, and each REST request has a maximum of three attempts. Evaluation stops after three consecutive execution errors. Partial results remain explicit and errors count as failures. No Gemini score is invented here.",
+    "",
+    "Evidence: [baseline CSV](../assistant/eval/published/local.csv), [summary JSON](../assistant/eval/published/local.json), [raw responses](../assistant/eval/published/local-responses.jsonl), [gold set](../assistant/eval/gold.jsonl).",
+    "",
+    "The public browser helper uses catalog lookup only; the private CLI query path uses isolated approved mart snapshots. Every answer is informational, not investment advice.",
+]
+(ROOT / "docs/eval-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

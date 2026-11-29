@@ -1,0 +1,18 @@
+extends: default
+ignore: |
+  .venv/
+  .venv-release/
+  .work/
+  data/
+  exports/
+  site/public/
+  dbt/target/
+  dbt/logs/
+  .git/
+rules:
+  document-start: disable
+  line-length: disable
+  truthy: disable
+  comments-indentation: disable
+  indentation: disable
+  braces: {min-spaces-inside: 0, max-spaces-inside: 1}

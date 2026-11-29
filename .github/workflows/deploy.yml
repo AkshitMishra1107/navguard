@@ -1,0 +1,29 @@
+name: Deploy reviewed infrastructure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [infra/**, ingestion/**, .github/workflows/deploy.yml]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    if: vars.NAVGUARD_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: aws-actions/setup-sam@v2
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.NAVGUARD_DEPLOY_ROLE }}
+          aws-region: ap-south-1
+      - run: sam validate --template-file infra/template.yaml --lint
+      - run: sam build --template-file infra/template.yaml
+      - name: Deploy with capture disabled by default
+        run: sam deploy --stack-name navguard --region ap-south-1 --resolve-s3 --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset --parameter-overrides EnableCapture=false DataUseAcknowledged=false ReserveCaptureConcurrency=false
+      - name: Verify private stack and non-capture healthcheck
+        run: python -I -S scripts/verify_aws.py --profile '' --region ap-south-1

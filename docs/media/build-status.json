@@ -1,0 +1,31 @@
+{
+  "pdf_pages": 9,
+  "pdf_sha256": "2554f59d51df6863725c5a1f898932487eab84e6d174da29fc27b18e7ef310f1",
+  "evidence_sha256": "cd85258117d674411c12419f9f792ff9178444a91f694a9265a44c278d94febd",
+  "frame_sha256": [
+    "1f31db135eb3eee5e97a00dece709611c06b743e8fa00087f49571118cf27918",
+    "02a419be37530fc22c6119c12e820c270b1ef1a0d8e9c3540e52b93edde65bde",
+    "59169b1dfd7497dd20bf12cf977daa4beacbb6aed6759df6d481d2a1ff2cb201",
+    "f5930ef0f0a505330cfb62476a391afd44ea13acf2363530ef6caba914c89269",
+    "abf8cc573dde8b50fa869398f1f96081920e0202caa203679c0487876aeabd2b",
+    "a5ab5fbe06cc01b6fef51da9a5ac1266e3bc4a3ccdf11e8eaa4784fa320d4bc5",
+    "b4c86786a79fe5d1f9299d4efb9425fdd38a0bd182dcfe94562613076d72804b",
+    "337641ff7559a02ce7349252c673ca9f514c37adea5ef0eb0bf396e81adb11b0",
+    "6b21decfc25665f194599ba47135ba6f3cd6dd2ea842f484d9c4cb9d42cbe763"
+  ],
+  "video_created": true,
+  "visual_review": "operator_confirmed_rendered_pdf_pages",
+  "synthetic_only": true,
+  "format": "Rendered recorded-CLI walkthrough; no native UI or Power BI screen recording",
+  "video_duration_seconds": 180,
+  "video_resolution": [
+    1280,
+    720
+  ],
+  "video_sha256": "e816605d6c74d2e07263b668ad1f5f382c709543cd0b562aa48e6565be8dcb3f",
+  "video_decode_verified": true,
+  "audio": "Offline Windows synthesized narration",
+  "narration": {
+    "provider": "windows-system-speech"
+  }
+}

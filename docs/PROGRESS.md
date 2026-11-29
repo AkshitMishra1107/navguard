@@ -1,0 +1,139 @@
+# Progress and release gates
+
+This file records implementation milestones. The initial Git commit and later
+immutable source archives with checksum manifests preserve the checkpoints.
+Synthetic demonstrations never count as operational evidence.
+
+| Milestone | Scope | State |
+|---|---|---|
+| M1 | Repository, contract, 42-rule catalog, data notice | Complete; commit 164c021 |
+| M2 | Immutable capture, stateful parser, local warehouse, replay | Implemented and tested on SQLite; M2-core source checkpoint saved |
+| M3 | Quality controls, reconciliation, incidents, dbt models | 42 rule checks verified; dbt contracts/models prepared; engine execution pending dependencies |
+| M4 | Analytics, catalog, guarded assistant and evaluation | Functional synthetic catalog; metric fixtures pass; local assistant 43/48; Gemini pending |
+| M5 | AWS infrastructure, CI, documentation and release checks | SAM/OIDC/workflows and five-page PBIP prepared; local checks run; external acceptance pending |
+| M6 | Hardened release runner, incident review, source faults, pair safeguards, SQL/report checks and private Gemini setup | Locally verified; source checkpoint M6-local-release; external access still required |
+| M7 | Encrypted Windows credential store, terminal entry, Gemini model discovery, bounded retries and redirect protection | 43 tests passed, one DuckDB test skipped; external execution blocked by approval review |
+| M8 | Credential-source inclusion in Git and source archives | Corrects the broad credential filename exclusion; private data remains excluded |
+| M9 | Named AWS profile support and browser-login handoff | Completion script parses; external status records the explicit approval and repeat automatic-review rejection |
+| M10 | Actual private AWS deployment, inline SAM packaging and non-capture health checks | CloudFormation CREATE_COMPLETE; 36 reviewed additions; live capture disabled; service verification pending cache refresh |
+| M11 | Refreshed AWS authentication and recorded partial service verification | Stack complete, capture disabled and raw bucket public-access blocks verified; remaining checks interrupted by automatic review |
+| M12 | Recorded CLI demonstration, review PDF, offline narration and logical-content rebuild checks | Nine recorded commands; all 15 tables rebuild identically; three-minute narrated video and nine-page reviewed PDF generated |
+| M13 | Resumable AWS Polly narration, clip provenance checks and safe video replacement | Kajal neural voice confirmed; one clip generated; remaining clips blocked by automatic review; Power BI window visible but control approval timed out |
+| M14 | Native-discovered Power BI model naming fix | Reproduced case-insensitive NAV/nav collision; renamed measure and chart binding to Selected NAV; regenerated project and regression check pass; corrected native opening remains pending |
+| M15 | Portable recovery, Git bundle and per-NAV evidence trails | M14 source hash verified; 100 fresh synthetic captures and 15-table rebuild pass; correction/as-of audit feature tested; missing Linux dependencies and native/cloud gates remain explicit |
+
+Git writes became restricted after the initial foundation commit. The remaining
+milestones are preserved as source archives under `.milestones/` and file/hash
+manifests under `milestones/`. Nothing was pushed. Do not interpret a source
+checkpoint as an AWS deployment or external acceptance result.
+
+## Evidence that requires elapsed time or external access
+
+Last Windows verification (29 November 2026 IST): 51 tests executed, 50 passed and one
+DuckDB integration test explicitly skipped. All 42 rule subtests passed; eight
+source-file fault cases were also exercised. Ruff, JavaScript syntax, Python
+compilation and PowerShell parsing passed. Interrupted implementation work has
+been completed and tested. Source snapshots M2-core, M5-local-handover and
+M6-local-release preserve progress without inventing Git commits. The new
+credential tests exercise real Windows DPAPI round trips with dummy values;
+HTTP tests simulate transient and authentication failures without network I/O.
+The checkpoint test verifies that the credential-handling source module is
+retained while encrypted keys and other private data are excluded. M8 fixes
+the generic filename exclusion that omitted this new module from M7; use M8
+as the source restore point for that fix. M9 adds the AWS authentication handoff.
+
+The fresh release run also built 100 synthetic captures, round-tripped the CSV
+export, generated the catalog and Power BI project, and reran the 48-question
+local evaluation. `docs/release-status.json` records actual passed, blocked and
+pending steps. These are not DuckDB/Athena or live-operating evidence.
+
+The network update made PyPI and AWS reachable. The old default profile returned
+`InvalidClientTokenId`. The new `navguard` browser-login profile passed STS and
+enabled deployment in ap-south-1. CloudFormation accepted the inline canonical
+Lambda template and completed the 36-resource stack. Capture and data-use
+parameters remain false, and optional concurrency reservation was omitted for
+the account's quota of 10. No AWS identifiers are reproduced in this report.
+Gemini credentials are now stored with Windows user encryption and a stable
+Flash model was discovered. Generation and evaluation remain unverified.
+
+Automatic approval review stopped the dependency installer, graphical entry
+window and Gemini generation check because it reported an unidentified Visual
+Studio telemetry request with an unknown payload. Telemetry opt-out variables
+did not prevent the installer rejection. No rejected command was repeated
+unchanged. The replacement terminal credential store uses native Windows APIs
+and makes no network requests; its save and decrypt checks passed. The external
+checks were retried after the user explicitly approved the reported disclosure;
+automatic approval review rejected both generation and package installation
+again. No further unchanged retries are scheduled. A named AWS browser-login
+profile is documented so that old default-profile keys do not override it.
+The private stack is now deployed; GitHub remains unpublished. The combined
+Python service verifier and a minimal isolated Gemini connectivity test also
+encountered the same automatic-review rejection. A subsequent native AWS CLI
+read failed because session credentials needed refresh and this environment
+cannot write `.aws/login/cache`. Native and Python CLI verifiers are prepared;
+post-deploy checks are not reported as passed before their actual completion.
+The user's subsequent cache refresh succeeded. The native verifier completed
+three checks: the 36-resource stack is complete, both capture parameters are
+false, and the raw bucket's four public-access blocks are enabled. Automatic
+approval review stopped the verifier again, so its report remains incomplete.
+No further credentials or repeated login steps are requested for that block.
+
+The offline presentation build now records nine actual CLI commands, including
+a new JSONL export/rebuild. All 15 tables match by logical row content and row
+count. The comparator has a regression test for columns appended by older
+schema migrations; no restored data values were lost. The local assistant
+evaluation was rerun and remains 43/48. The rendered, narrated CLI video is
+exactly three minutes at 1280x720 with captions, an SRT and narration text. Its
+matching nine-page PDF was rendered with Poppler and visually inspected. This
+is a recorded-output presentation, not native browser or Power BI footage.
+No new external retry was made to bypass the unresolved approval rejection.
+
+At the user's request, Polly narration was added as a new integration. AWS
+confirmed the neural Indian English voice Kajal and generated one 18.744-second
+24 kHz MP3 for 302 characters. Automatic review stopped the script after that
+first clip, reporting unrelated traffic to dc.services.visualstudio.com with
+an unknown payload. The remaining clips were not retried. Video encoding now
+rejects incomplete or changed Polly clips and checks a temporary output before
+replacing the working Windows-narrated video. Regression checks cover partial,
+stale, modified and unexpected-path audio manifests. The Power BI application
+is now listed; its first control approval timed out. The next attempt reported
+a minimized window, which the user was asked to restore before inspection.
+
+The restored Power BI window exposed a real model error: its case-insensitive
+name rules reject a `NAV` measure beside the `nav` column. The new regression
+assertion failed on that model and passed after the measure and visual binding
+were renamed `Selected NAV`. The generator also rejects future collisions.
+The corrected five-page source has been regenerated. Subsequent native
+inspection encountered a monitor-capture failure (0x80070057), so corrected
+opening, refresh, PBIX saving and native PDF export remain unverified.
+
+- Three-day update-time study and historical comparison: not collected.
+- Seven consecutive live capture days: not collected.
+- AWS stack creation: verified CREATE_COMPLETE with capture disabled.
+- Post-deploy health/configuration checks: three verified; remainder blocked by automatic review.
+- DuckDB/Athena data parity: not verified.
+- Sixty consecutive unattended days: not collected.
+- Three independently reviewed real incidents: not collected.
+- Gemini evaluation for three prompt versions: not run against the API.
+- Power BI source project generated; native open/refresh/PDF validation pending.
+- Rendered narrated CLI video and review PDF: generated and verified.
+- Browser visual verification, native screen recording and independent stranger test: pending.
+- GitHub publication: deferred at the user's request.
+
+Do not fill resume placeholders until the evidence ledger supports them.
+
+## Recovery verification
+
+The source was recovered into a Linux workspace from the hash-verified M14
+archive. A fresh fixture processed 100 synthetic captures, exercised the CLI,
+rebuilt all 15 tables with matching content and generated five-page Power BI
+source. The local assistant remains 43/48. The new NAV audit trail passed five
+tests and an actual original/correction/invalid-update scenario. Historical
+views exclude captures whose processing completed after the selected cutoff.
+
+The Linux suite records 57 tests: 53 passed, three skipped and one missing
+Markdown dependency error. All 42 rule subtests passed. PyPI DNS is unavailable;
+the constrained installer did not install packages. Windows DPAPI, DuckDB and
+Jinja2-dependent tests stay explicit. The earlier Windows receipt is retained.
+The available desktop still shows Linux, so the user's Power BI window and
+AWS login on the PC cannot be accessed from this workspace.

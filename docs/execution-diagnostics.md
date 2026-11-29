@@ -1,0 +1,71 @@
+# Execution diagnostics
+
+This records observations from 29 November 2026, without identifying a cause
+that was not observed.
+
+- Automatic approval review reported unidentified Visual Studio telemetry
+  during package installation, Gemini requests, AWS verification and the local
+  server. It did not provide the exact destination, payload or originating
+  process. The user's informed approval did not clear the rejection.
+- Telemetry opt-out variables and a Python runtime with site initialization
+  disabled did not resolve that review rejection. No unchanged retries are
+  scheduled. Certificate validation, proxy configuration, firewall protection
+  and managed filesystem permissions have not been weakened.
+- Relevant local sandbox logs did not identify the reported destination.
+  Process tracing through CIM and some application registry reads were denied.
+  There is insufficient evidence to attribute the request to project code or
+  to an unrelated background application.
+- Both available Python runtimes were inspected without installing packages.
+  Neither has installed DuckDB, dbt adapters, boto3 or PyArrow distributions.
+  A `dbt` namespace found from the working directory is not an installed dbt
+  runtime. The bundled dependency-location service returned an application
+  error; its installed PDF tools were located from their registered commands.
+- Power BI Desktop initially was not exposed in the app inventory or standard
+  install locations. After the user opened it, the native window was visible.
+  Permission to control it timed out before the project could be opened.
+  A subsequent control attempt reached the desktop API but reported that the
+  window was minimized. Launching the observed app did not restore it. The
+  user was asked to restore the window. Native project opening, refresh and
+  export cannot be marked complete.
+- Installed ReportLab, Pillow, Poppler, FFmpeg and the Windows speech engine
+  supported an offline presentation build. No external API was used for its
+  narration. Its PDF was rendered and inspected; the MP4 was fully decoded.
+
+The remaining external runs need review details or a permitted execution
+environment. Another API key or repeated AWS sign-in does not diagnose the
+unidentified telemetry request.
+
+## Polly request
+
+The user's refreshed AWS session successfully listed Kajal's neural en-IN
+voice in ap-south-1. One synthesis request returned a valid 24 kHz MP3 for the
+first fictional scene. Automatic approval review then stopped the narration
+script, naming `dc.services.visualstudio.com` as the unrelated destination.
+The reported payload and originating process remain unknown. That endpoint
+name is new review evidence; it does not establish that NAVGuard sent it or
+that it was harmless. The remaining eight speech requests were not retried.
+The existing fully verified video has been retained with its Windows voice.
+
+## Export/rebuild investigation
+
+The stronger content comparison initially flagged `analytics_metrics` even
+though its 48 named rows were identical. The original database had migration
+columns appended in a different physical order. The comparator now selects
+columns canonically by name and preserves duplicate row counts. A regression
+test reproduces that layout difference. The recorded JSONL rebuild then
+matched all 15 tables, including 32,800 quality-result rows.
+
+## Native Power BI model investigation
+
+After the window was restored, native Power BI opening reported:
+"The 'NAV' measure cannot be created because a column with the same name
+already exists." The generated `nav_history` table had a `nav` column and a
+`NAV` measure. A case-insensitive name assertion reproduced the failure.
+Renaming the measure and its chart binding to `Selected NAV` made the check
+pass; the generator now rejects future collisions before writing that table.
+
+The next native inspection was blocked by the desktop capture API:
+`IGraphicsCaptureItemInterop.CreateForMonitor` failed with `0x80070057`.
+Maximizing the window did not resolve it, and accessibility text was also
+unavailable. The corrected source was generated and tested, but native
+refresh, PBIX saving and PDF export are not inferred from those checks.

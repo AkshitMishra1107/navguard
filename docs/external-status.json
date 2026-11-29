@@ -1,0 +1,69 @@
+{
+  "recorded_date_ist": "2026-11-29",
+  "gemini": {
+    "key_stored": true,
+    "storage": "Windows DPAPI CurrentUser; Git-ignored private data directory",
+    "model_discovery": "passed",
+    "generation": "blocked_by_automatic_approval_review",
+    "evaluation": "not_completed"
+  },
+  "aws": {
+    "region": "ap-south-1",
+    "profile": "navguard",
+    "sts_result": "success",
+    "deployed": true,
+    "stack_status": "CREATE_COMPLETE",
+    "resource_changes_reviewed": 36,
+    "live_capture_enabled": false,
+    "post_deployment_verification": "partial_three_checks_completed_then_automatic_review_rejected",
+    "credential_cache": "read_only_in_this_execution_session",
+    "credential_refresh": "completed_by_user_and_confirmed_by_service_calls",
+    "verified_checks": [
+      "stack_complete",
+      "live_capture_disabled",
+      "RawBucket_private"
+    ],
+    "polly": {
+      "voice_list_verified": true,
+      "voice": "Kajal",
+      "engine": "neural",
+      "language": "en-IN",
+      "completed_clips": 1,
+      "required_clips": 9,
+      "generation": "partial_then_blocked_by_automatic_approval_review",
+      "video_voice_swap_completed": false
+    }
+  },
+  "dependencies": {
+    "pypi_reachable": true,
+    "release_toolchain_install": "blocked_by_automatic_approval_review"
+  },
+  "automatic_approval_review": {
+    "reported_destination": "dc.services.visualstudio.com (named during the Polly attempt); earlier reports did not name the endpoint",
+    "reported_risk": "Unknown payload could disclose project or environment metadata",
+    "informed_user_approval": true,
+    "external_retries": "retried_after_user_approval_and_rejected_again_by_automatic_review"
+  },
+  "github": {
+    "published": false,
+    "publication": "deferred_by_user"
+  },
+  "presentation": {
+    "recorded_local_commands": 9,
+    "logical_content_rebuild_tables_matched": 15,
+    "video": "three_minute_narrated_rendered_cli_walkthrough",
+    "review_pdf_pages": 9,
+    "native_powerbi_or_browser_recording": false,
+    "power_bi_window_visible": true,
+    "power_bi_control": "monitor_capture_failed_0x80070057; accessibility_unavailable",
+    "power_bi_model_fix": "NAV/nav case-insensitive collision fixed and regression-checked; native acceptance still pending"
+  },
+  "notice": "Records observed outcomes only; no credentials or generated acceptance claims.",
+  "current_execution": {
+    "platform": "linux",
+    "windows_desktop_connected": false,
+    "aws_credentials_available_here": false,
+    "gemini_credentials_available_here": false,
+    "pypi_dns": "unavailable"
+  }
+}

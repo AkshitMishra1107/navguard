@@ -1,0 +1,27 @@
+name: Synchronize governed incidents
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+concurrency:
+  group: navguard-private-state
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: vars.NAVGUARD_ISSUES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -e '.[dbt]'
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: {role-to-assume: '${{ vars.NAVGUARD_RUNTIME_ROLE }}', aws-region: ap-south-1}
+      - run: mkdir -p data/live
+      - run: aws s3 cp 's3://${{ vars.NAVGUARD_RAW_BUCKET }}/state/navguard.duckdb' data/live/navguard.duckdb
+      - run: python -m navguard --data-dir data/live sync-issues --apply
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+      - run: aws s3 cp data/live/navguard.duckdb 's3://${{ vars.NAVGUARD_RAW_BUCKET }}/state/navguard.duckdb'

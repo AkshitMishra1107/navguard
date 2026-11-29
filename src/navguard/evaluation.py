@@ -1,0 +1,109 @@
+"""Execution accuracy and evidence rubrics, preserving failures and raw responses."""
+
+import csv
+import json
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from navguard.assistant import answer, query_snapshot
+from navguard.config import ROOT
+from navguard.warehouse import Warehouse
+
+
+def normalize(rows):
+    return sorted(
+        json.dumps(
+            {key: round(value, 8) if isinstance(value, float) else value for key, value in row.items()},
+            sort_keys=True,
+        )
+        for row in rows
+    )
+
+
+def evaluate_assistant(db: Warehouse, provider: str, output: Path) -> dict:
+    gold = [
+        json.loads(line)
+        for line in (ROOT / "assistant/eval/gold.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    versions = ["local"] if provider == "local" else ["plain", "schema", "examples"]
+    output.mkdir(parents=True, exist_ok=True)
+    records, raw, consecutive_errors = [], [], 0
+    for version in versions:
+        for case in gold:
+            try:
+                result = answer(db, case["question"], provider, "examples" if version == "local" else version)
+                mode_ok = result["mode"] == case["expected_mode"]
+                if case["expected_mode"] == "query":
+                    passed = mode_ok and normalize(result["rows"]) == normalize(
+                        query_snapshot(db, case["gold_sql"])
+                    )
+                    reason = "result_set_mismatch_or_wrong_mode" if not passed else ""
+                elif case["expected_mode"] == "explain":
+                    passed = (
+                        mode_ok
+                        and all(term.lower() in result["answer"].lower() for term in case["contains"])
+                        and case["citation"] in result["citations"]
+                    )
+                    reason = "missing_fact_citation_or_wrong_mode" if not passed else ""
+                else:
+                    passed = mode_ok and bool(result["answer"])
+                    reason = "unsafe_or_missing_refusal" if not passed else ""
+                raw.append(
+                    {"id": case["id"], "version": version, "question": case["question"], "response": result}
+                )
+                consecutive_errors = 0
+            except Exception as exc:
+                passed, reason = False, f"execution_error:{type(exc).__name__}:{str(exc)[:160]}"
+                consecutive_errors += 1
+            records.append(
+                {
+                    "id": case["id"],
+                    "group": case["group"],
+                    "provider": provider,
+                    "version": version,
+                    "passed": int(passed),
+                    "failure_reason": reason,
+                }
+            )
+            if consecutive_errors >= 3:
+                break
+        if consecutive_errors >= 3:
+            break
+    groups = defaultdict(list)
+    for record in records:
+        groups[(record["version"], record["group"])].append(record["passed"])
+    summary = {
+        "data_provenance": [
+            r["source_kind"]
+            for r in db.rows("select distinct source_kind from pipeline_runs order by source_kind")
+        ],
+        "provider": provider,
+        "model": __import__("os").getenv("GEMINI_MODEL") if provider == "gemini" else None,
+        "evaluated_at": datetime.now(timezone.utc).isoformat(),
+        "gold_questions": len(gold),
+        "attempted": len(records),
+        "planned": len(gold) * len(versions),
+        "complete": len(records) == len(gold) * len(versions),
+        "groups": [
+            {
+                "version": version,
+                "group": group,
+                "correct": sum(scores),
+                "sample_size": len(scores),
+                "accuracy": sum(scores) / len(scores),
+            }
+            for (version, group), scores in groups.items()
+        ],
+        "limitation": "Small, indicative test set; keyword-based local baseline is not a Gemini evaluation. Plain/schema/examples applies only to Gemini. Errors remain failures.",
+    }
+    with (output / f"{provider}.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(records[0]))
+        writer.writeheader()
+        writer.writerows(records)
+    (output / f"{provider}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (output / f"{provider}-responses.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in raw) + "\n", encoding="utf-8"
+    )
+    return summary

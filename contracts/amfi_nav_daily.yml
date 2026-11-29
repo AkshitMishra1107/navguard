@@ -1,0 +1,43 @@
+dataset: amfi_nav_daily
+version: 0.1.0
+owner: Akshit Mishra (data owner)
+steward: Akshit Mishra (data steward)
+source: https://portal.amfiindia.com/spages/NAVAll.txt
+delimiter: ";"
+encoding: utf-8-sig
+layouts:
+  legacy_v1:
+    - Scheme Code
+    - ISIN Div Payout/ ISIN Growth
+    - ISIN Div Reinvestment
+    - Scheme Name
+    - Net Asset Value
+    - Date
+  extended_v2:
+    - Scheme Code
+    - ISIN Div Payout/ ISIN Growth
+    - ISIN Div Reinvestment
+    - Scheme Name
+    - Plan
+    - Option
+    - Net Asset Value
+    - Date
+freshness_sla_hours: 26
+volume:
+  median_days: 14
+  allowed_change_fraction: 0.15
+columns:
+  scheme_code: {type: string, nullable: false, pattern: '^[0-9]+$'}
+  isin_payout_growth: {type: string, nullable: true, pattern: '^[A-Z]{2}[A-Z0-9]{9}[0-9]$'}
+  isin_reinvestment: {type: string, nullable: true, pattern: '^[A-Z]{2}[A-Z0-9]{9}[0-9]$'}
+  scheme_name: {type: string, nullable: false}
+  plan: {type: string, nullable: true, allowed: [Direct Plan, Regular Plan]}
+  option: {type: string, nullable: true, allowed: [Growth, IDCW Payout, IDCW Reinvestment, Bonus]}
+  nav: {type: 'decimal(18,4)', nullable: false, min: 0}
+  nav_date: {type: date, nullable: false, format: dd-Mon-yyyy}
+  fund_house: {type: string, nullable: false}
+  category_raw: {type: string, nullable: false}
+change_policy:
+  breaking: [unknown_header, field_count_change, incompatible_type]
+  non_breaking: [new_scheme, new_fund_house, category_list_change]
+  response: quarantine unknown layouts and suppress analytics on critical failures

@@ -1,0 +1,60 @@
+# NAVGuard: purpose and current state
+
+NAVGuard is a governed data platform for Indian mutual fund net asset values.
+It makes the reliability and limitations of source data visible before that
+data is used for returns, risk measures or fund comparisons.
+
+For example, a duplicate row, late valuation date or revised NAV can distort a
+comparison. NAVGuard retains the source, checks its quality, records the
+problem, and explains which observations can contribute to analytics.
+
+The implementation captures immutable bytes and provenance; parses known AMFI
+layouts; retains accepted and rejected rows; runs 42 controls across six quality
+dimensions; calculates weighted trust with separate evidence coverage;
+reconciles layers; tracks corrections and scheme changes; and manages incident
+recovery. Analytics include Growth-plan returns, risk, eligible rankings and
+aligned Direct/Regular comparisons. The local assistant explains controls and
+queries approved marts through a restricted read-only snapshot.
+
+The new NAV audit trail connects those components. A user can inspect one
+scheme/date, review its source fingerprints and quality outcomes, and query a
+historical cutoff. Its recorded correction demo retains 101 after a later
+invalid -10 update, while the earlier view still returns the original 100.
+
+The project includes a seven-view browser catalog, five-page Power BI source,
+15 dbt models, AWS infrastructure, GitHub workflows, technical documentation,
+a three-minute narrated command walkthrough and a nine-page review PDF.
+
+## What has actually run
+
+- A fresh SQLite run processed 100 synthetic captures for 12 fictional schemes.
+- All 42 quality rules have fixture evidence.
+- JSONL export and fresh-database rebuild matched all 15 tables by row count
+  and logical content, including duplicates and nulls.
+- The local assistant completed 48 fixed cases, passing 43.
+- Power BI source generation produced five pages; a native-discovered NAV/nav
+  name collision was fixed and regression-tested.
+- The private AWS stack reached CREATE_COMPLETE in Mumbai with 36 resources.
+  Three service checks were recorded; live capture remains disabled.
+- A three-minute Windows-narrated video and a nine-page rendered review PDF
+  were generated and checked. They are recorded-command presentation assets.
+- Polly confirmed Kajal's neural voice and generated one of nine audio clips.
+- M1 through M14 preserve the earlier progress; M15 records this recovery,
+  portable verification and the new audit feature.
+
+The synthetic captures are test fixtures, not 100 live operating days.
+The SQLite results do not establish DuckDB/dbt execution or Athena parity.
+
+## Remaining acceptance
+
+Native Power BI refresh/export and browser visual checks remain unverified.
+DuckDB/dbt and the complete dependency/toolchain checks still need execution.
+Gemini generation and its three-prompt evaluation remain incomplete. Polly's
+remaining eight clips and the rest of the AWS service checks remain pending.
+Approved real-source collection, unattended operating history, reviewed real
+incidents and independent reproduction require actual observations.
+
+The current chat still exposes a Linux desktop rather than the user's Windows
+computer. This runtime lacks several packages and cannot resolve PyPI.
+Earlier Windows automatic-review rejections also remain recorded. GitHub
+publishing is deferred as requested; no live production claim is made.

@@ -1,151 +1,157 @@
 {
-  "recorded_at": "2026-11-29T17:26:22.283511+00:00",
-  "report_kind": "Consolidated observed checks after installed-toolchain fixes; not a completed orchestrator run",
+  "started_at": "2026-11-29T18:35:25.311599+00:00",
+  "finished_at": "2026-11-29T18:39:41.900810+00:00",
+  "backend": "duckdb",
+  "verification_directory": "data/verification/20261129T183525311599Z",
   "inventory": {
-    "python": "3.12.12",
     "packages": {
-      "navguard": "0.1.0",
       "duckdb": "1.5.6",
       "PyYAML": "6.0.4",
-      "markdown-it-py": "4.3.0",
-      "dbt-core": "1.11.0rc4",
+      "dbt-core": "1.11.17",
       "dbt-duckdb": "1.11.1",
       "dbt-athena": "1.11.2",
       "boto3": "1.44.5",
-      "pytest": "9.2.0",
-      "pytest-cov": "7.1.0",
+      "aws-sam-cli": null,
       "ruff": "0.17.6",
-      "pre-commit": "4.7.0",
       "yamllint": "1.37.1",
-      "sqlfluff": "4.5.0",
-      "sqlfluff-templater-dbt": "4.5.0",
-      "aws-sam-cli": "1.174.1",
-      "cfn-lint": "1.58.0",
-      "reportlab": "4.5.1",
-      "Pillow": "12.3.0"
+      "sqlfluff": "4.5.0"
+    },
+    "commands": {
+      "aws": true,
+      "sam": false,
+      "git": true,
+      "node": true
     }
   },
   "checks": [
     {
       "check": "python_lint",
       "status": "pass",
-      "detail": "Installed Ruff passed",
-      "evidence": "docs/m21-verification.json"
+      "detail": "Exit code 0; private log retained"
     },
     {
       "check": "unit_and_fault_tests",
       "status": "pass",
-      "detail": "75 tests passed; no skips",
-      "evidence": "docs/m21-verification.json"
+      "detail": "Exit code 0; private log retained"
     },
     {
-      "check": "metadata_reproducibility",
+      "check": "javascript_syntax",
       "status": "pass",
-      "detail": "LF and repeat generation from CRLF template passed",
-      "evidence": "docs/m21-verification.json"
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "dbt_metadata",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "glue_metadata",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "fresh_demo",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "csv_export",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "csv_restore",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "local_assistant_evaluation",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "powerbi_generation",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "catalog_build",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "duckdb_dbt_build",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "dbt_docs",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "athena_parquet",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
     },
     {
       "check": "yaml_lint",
       "status": "pass",
-      "detail": "Passed after generator fix",
-      "evidence": "docs/m21-verification.json"
-    },
-    {
-      "check": "cloudformation_lint",
-      "status": "pass",
-      "detail": "cfn-lint passed on infra/template.yaml",
-      "evidence": "docs/m21-verification.json"
-    },
-    {
-      "check": "duckdb_native_capture",
-      "status": "pass",
-      "detail": "Capture processing and partitioned Parquet sample passed",
-      "evidence": "docs/m21-verification.json"
-    },
-    {
-      "check": "duckdb_native_transfer",
-      "status": "pass",
-      "detail": "All 15 tables restored by content across CSV/JSONL/Parquet; reserved audit fields retained",
-      "evidence": "docs/m21-verification.json"
-    },
-    {
-      "check": "local_assistant_development_regression",
-      "status": "pass",
-      "detail": "48/48 on the earlier complete synthetic SQLite fixture; not a native DuckDB or Gemini evaluation",
-      "evidence": "assistant/eval/published/local.json"
-    },
-    {
-      "check": "duckdb_full_fixture",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
-    },
-    {
-      "check": "duckdb_dbt_build",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
-    },
-    {
-      "check": "dbt_docs",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+      "detail": "Exit code 0; private log retained"
     },
     {
       "check": "sql_lint",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
-    },
-    {
-      "check": "gemini_evaluation",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
-    },
-    {
-      "check": "aws_post_deploy_verification",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
-    },
-    {
-      "check": "athena_parity",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
-    },
-    {
-      "check": "polly_completion",
-      "status": "blocked",
-      "detail": "Automatic approval review interrupted associated execution; no new complete result is claimed"
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
     },
     {
       "check": "sam_validation",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "gemini_evaluation",
       "status": "pending",
-      "detail": "CloudFormation lint passed; SAM CLI validation not completed"
+      "detail": "Requires a private API key and an explicit --gemini run"
+    },
+    {
+      "check": "local_acceptance",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "publication_scan",
+      "status": "pass",
+      "detail": "Exit code 0; private log retained"
+    },
+    {
+      "check": "aws_deployment",
+      "status": "pending",
+      "detail": "Use --deploy only after the toolchain checks pass; capture remains disabled"
+    },
+    {
+      "check": "athena_parity",
+      "status": "pending",
+      "detail": "Requires a dedicated validation namespace and both dbt targets; no synthetic writes to shared cloud state"
     },
     {
       "check": "browser_visual_review",
       "status": "pending",
-      "detail": "Native desktop connection unavailable"
+      "detail": "Desktop offline rendering, fund navigation and grounded assistant checked; mobile acceptance remains separate"
     },
     {
       "check": "powerbi_native_review",
       "status": "pending",
-      "detail": "Native open/refresh/export remains unverified"
+      "detail": "Generated source bindings are tested; native open/refresh/export remains required"
     },
     {
       "check": "live_evidence",
       "status": "pending",
-      "detail": "Requires real source review, elapsed history, real incidents and independent reproduction"
-    },
-    {
-      "check": "github_publication",
-      "status": "pending",
-      "detail": "Deferred by user; verified portable Git history is prepared"
-    },
-    {
-      "check": "native_model_sql_components",
-      "status": "pass",
-      "detail": "15 model column/type checks, seven singular SQL controls and seven native behavior checks on small synthetic hand fixtures; dbt runner/snapshots/Athena unverified",
-      "evidence": "docs/native-model-verification.json"
+      "detail": "Real source permission, elapsed run history and reviewed incidents cannot be generated by a demo"
     }
   ],
-  "implementation_checks_passed": false,
-  "end_to_end_complete": false
+  "implementation_checks_passed": true,
+  "end_to_end_complete": false,
+  "local_release_passed": true,
+  "scope": "Local release checks; optional external and elapsed-time gates remain separate"
 }

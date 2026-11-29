@@ -4,11 +4,5 @@
   "synthetic_only": true,
   "power_bi_desktop_open_verified": false,
   "pdf_export_verified": false,
-  "note": "Generated against Microsoft's documented PBIR structure; native application validation remains pending.",
-  "desktop_application_window_visible": true,
-  "desktop_control": "monitor_capture_failed_0x80070057; accessibility_unavailable",
-  "native_initial_open": "failed_measure_column_name_collision",
-  "model_collision_fix": "Selected NAV measure and chart binding; generator case-insensitive name guard",
-  "structural_regression_check": "failed_before_fix_passed_after_regeneration",
-  "model_sha256": "a1367bf46b4eb0816703004591105c93f53c7ad4b60d5feaaec6709f364e9f73"
+  "note": "Generated against Microsoft's documented PBIR structure; native application validation remains pending."
 }

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-29T18:31:30.982672+00:00",
+  "recorded_at": "2026-11-29T18:38:00.281580+00:00",
   "scope": "Local synthetic end-to-end acceptance",
   "checks": [
     {
@@ -7,8 +7,8 @@
       "passed": true,
       "captures": 100,
       "observations": 1201,
-      "duration_seconds": 43.142,
-      "reused": false
+      "duration_seconds": 0.102,
+      "reused": true
     },
     {
       "name": "dbt_build",
@@ -80,5 +80,5 @@
   ],
   "passed": true,
   "external_services_verified": false,
-  "finished_at": "2026-11-29T18:33:52.832113+00:00"
+  "finished_at": "2026-11-29T18:39:40.646919+00:00"
 }

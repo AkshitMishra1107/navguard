@@ -16,7 +16,7 @@ class CatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             db = Warehouse(root / 'fixture.sqlite', backend='sqlite')
-            output = root / 'public'
+            output = (root / 'public').resolve()
             try:
                 build_site(db, output)
                 original = (output / 'index.html').read_bytes()

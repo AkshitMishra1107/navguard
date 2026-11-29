@@ -25,10 +25,12 @@ def candidates(root):
 
 def remove(root, paths):
     root = root.resolve()
-    allowed = {path.absolute() for path in candidates(root)}
+    allowed = {path.resolve() for path in candidates(root)}
     for path in paths:
-        path = path.absolute()
-        if path not in allowed or path.is_symlink() or not path.resolve().is_relative_to(root):
+        if path.is_symlink() or getattr(path, 'is_junction', lambda: False)():
+            raise ValueError(f'Not an owned disposable path: {path.name}')
+        path = path.resolve()
+        if path not in allowed or not path.is_relative_to(root):
             raise ValueError(f'Not an owned disposable path: {path.name}')
         if getattr(path, 'is_junction', lambda: False)():
             raise ValueError('Refusing a junction')

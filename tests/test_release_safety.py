@@ -41,6 +41,7 @@ class ReleaseSafetyTests(unittest.TestCase):
             (data / 'important.txt').write_text('keep', encoding='utf-8')
             with self.assertRaises(ValueError):
                 module.remove(root, [data])
-            module.remove(root, list(module.candidates(root)))
+            (root / 'alias').mkdir()
+            module.remove(root, [root / 'alias/../.pytest_cache'])
             self.assertFalse(cache.exists())
             self.assertTrue((data / 'important.txt').is_file())

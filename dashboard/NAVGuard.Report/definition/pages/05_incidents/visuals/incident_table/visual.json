@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "incident_table",
+  "position": {
+    "x": 30,
+    "y": 100,
+    "width": 1220,
+    "height": 240,
+    "z": 100,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "rule_id"
+                }
+              },
+              "queryRef": "incidents.rule_id",
+              "nativeQueryRef": "rule_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "scope"
+                }
+              },
+              "queryRef": "incidents.scope",
+              "nativeQueryRef": "scope"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "incidents.severity",
+              "nativeQueryRef": "severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "incidents.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "occurrences"
+                }
+              },
+              "queryRef": "incidents.occurrences",
+              "nativeQueryRef": "occurrences"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detected and verified incidents'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

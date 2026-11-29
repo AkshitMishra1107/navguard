@@ -1,0 +1,13 @@
+{
+  "checked_date_ist": "2026-11-29",
+  "read_only_probe": true,
+  "workspace_port_candidate_listening": true,
+  "registered_msolap_provider_available": false,
+  "installed_office_adomd_client_loaded": true,
+  "local_api_connection": "authentication_failed",
+  "model_metadata_read": false,
+  "model_refresh_performed": false,
+  "native_visuals_verified": false,
+  "pdf_export_verified": false,
+  "passed": false
+}

@@ -11,6 +11,9 @@ class PowerBIStructureTests(unittest.TestCase):
         if not model_path.exists():
             self.skipTest("Generate the Power BI source project before checking its bindings")
         model = json.loads(model_path.read_text(encoding="utf-8"))["model"]
+        for table in model["tables"]:
+            names = [item["name"].casefold() for item in table["columns"] + table.get("measures", [])]
+            self.assertEqual(len(names), len(set(names)), f"Case-insensitive model name collision in {table['name']}")
         entities = {
             table["name"]: {column["name"] for column in table["columns"]}
             | {measure["name"] for measure in table.get("measures", [])}

@@ -17,3 +17,7 @@ class CheckpointTests(unittest.TestCase):
                 self.assertIn(name, files)
         self.assertFalse(any(p.startswith(("data/", ".work/", ".venv/")) for p in files))
         self.assertFalse(any(p.endswith((".dpapi", ".env.local")) for p in files))
+        self.assertFalse(any(
+            any(part.endswith((".egg-info", ".dist-info")) for part in Path(p).parts)
+            for p in files
+        ))

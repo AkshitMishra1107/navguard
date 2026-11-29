@@ -1,13 +1,50 @@
+import hashlib
+import json
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
-from navguard.presentation import content_digests, require_synthetic
+from navguard.presentation import content_digests, require_synthetic, verified_polly_audio
 from navguard.warehouse import Warehouse
 
 
 class PresentationSafetyTests(unittest.TestCase):
+    def test_polly_audio_rejects_partial_stale_changed_and_unsafe_clips(self):
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            storyboard = directory / "storyboard.json"
+            storyboard.write_text("reviewed storyboard", encoding="utf-8")
+            clips = []
+            for index in range(1, 10):
+                path = directory / f"scene-{index:02d}.mp3"
+                path.write_bytes(f"audio-{index}".encode())
+                clips.append({"id": index, "file": path.name,
+                              "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+            manifest = {"provider": "aws-polly", "complete": True, "clips": clips,
+                        "storyboard_sha256": hashlib.sha256(storyboard.read_bytes()).hexdigest(),
+                        "voice": "Kajal", "engine": "neural", "language": "en-IN", "region": "ap-south-1"}
+
+            def save(value):
+                (directory / "manifest.json").write_text(json.dumps(value), encoding="utf-8")
+
+            save(manifest)
+            paths, metadata = verified_polly_audio(storyboard, directory)
+            self.assertEqual(len(paths), 9)
+            self.assertEqual(metadata["voice"], "Kajal")
+            for changed in ({**manifest, "complete": False},
+                            {**manifest, "storyboard_sha256": "stale"},
+                            {**manifest, "clips": clips[:-1]},
+                            {**manifest, "clips": [{**clips[0], "file": "../outside.mp3"}, *clips[1:]]}):
+                with self.subTest(changed=changed):
+                    save(changed)
+                    with self.assertRaises(ValueError):
+                        verified_polly_audio(storyboard, directory)
+            save(manifest)
+            paths[0].write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "changed after synthesis"):
+                verified_polly_audio(storyboard, directory)
+
     def test_content_comparison_uses_column_names_across_schema_migrations(self):
         with tempfile.TemporaryDirectory() as directory:
             legacy_path = Path(directory) / "legacy.sqlite"

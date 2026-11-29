@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from navguard.evaluation import evaluate_assistant
+from navguard.evaluation import evaluate_assistant, replace_progress
 from navguard.warehouse import Warehouse
 
 
@@ -56,3 +56,49 @@ class EvaluationProgressTests(unittest.TestCase):
 
     def test_complete_run_journal_matches_summary_and_progress_callbacks(self):
         self.exercise(interrupt=False)
+
+    def test_transient_windows_sharing_lock_keeps_atomic_replacement(self):
+        with tempfile.TemporaryDirectory() as folder:
+            temporary, destination = Path(folder) / "pending", Path(folder) / "progress"
+            temporary.write_text("new")
+            destination.write_text("old")
+            locked = PermissionError("Simulated sharing lock")
+            locked.winerror = 32
+            original = Path.replace
+            attempts = []
+
+            def replace(path, target):
+                attempts.append(path)
+                if len(attempts) < 3:
+                    raise locked
+                return original(path, target)
+
+            with patch.object(Path, "replace", replace), patch("navguard.evaluation.time.sleep") as wait:
+                replace_progress(temporary, destination)
+            self.assertEqual(len(attempts), 3)
+            self.assertEqual(wait.call_count, 2)
+            self.assertEqual(destination.read_text(), "new")
+            self.assertFalse(temporary.exists())
+
+    def test_persistent_denial_stops_without_changing_original_checkpoint(self):
+        with tempfile.TemporaryDirectory() as folder:
+            temporary, destination = Path(folder) / "pending", Path(folder) / "progress"
+            temporary.write_text("new")
+            destination.write_text("old")
+            denied = PermissionError("Simulated Windows denial")
+            denied.winerror = 5
+            with patch.object(Path, "replace", side_effect=denied) as replace, \
+                    patch("navguard.evaluation.time.sleep") as wait:
+                with self.assertRaises(PermissionError):
+                    replace_progress(temporary, destination)
+            self.assertEqual(replace.call_count, 4)
+            self.assertEqual(wait.call_count, 3)
+            self.assertEqual(destination.read_text(), "old")
+
+    def test_other_permission_denials_are_not_retried(self):
+        with patch.object(Path, "replace", side_effect=PermissionError("Denied")) as replace, \
+                patch("navguard.evaluation.time.sleep") as wait:
+            with self.assertRaises(PermissionError):
+                replace_progress(Path("pending"), Path("progress"))
+        self.assertEqual(replace.call_count, 1)
+        wait.assert_not_called()

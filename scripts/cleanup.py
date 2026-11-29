@@ -10,7 +10,8 @@ from navguard.config import ROOT
 
 def candidates(root):
     for relative in ('.pytest_cache', '.ruff_cache', '.coverage', 'coverage.xml', 'test-results.xml',
-                     'htmlcov', 'artifacts', '.work/acceptance', '.work/benchmarks', '.work/install-temp'):
+                     'htmlcov', 'artifacts', 'logs', 'dbt/logs', '.work/acceptance', '.work/benchmarks',
+                     '.work/install-temp'):
         path = root / relative
         if path.exists():
             yield path

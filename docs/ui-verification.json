@@ -1,0 +1,15 @@
+{
+  "recorded_date_ist": "2026-11-30",
+  "browser": "Brave on Windows, offline generated site",
+  "desktop_render_observed": true,
+  "fund_navigation_observed": true,
+  "fund_metrics_and_chart_observed": true,
+  "assistant_rule_response_observed": true,
+  "assistant_question": "What does R-ACC-01 check?",
+  "assistant_citation_observed": "rulebook/rules.yml",
+  "localhost_access": "Timed out in this execution environment; offline file rendering succeeded",
+  "mobile_review_completed": false,
+  "native_powerbi_review_completed": false,
+  "native_powerbi_status": "Window minimized; later computer use was stopped by the user with Escape",
+  "scope": "Observed desktop interactions, not a complete accessibility or native Power BI acceptance"
+}

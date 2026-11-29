@@ -4,6 +4,9 @@ A data governance platform for Indian mutual fund NAVs. NAVGuard captures source
 
 Built with **Python · DuckDB · dbt · SQL · AWS SAM · GitHub Actions · Power BI**.
 
+[![Quality gates](https://github.com/AkshitMishra1107/navguard/actions/workflows/ci.yml/badge.svg)](https://github.com/AkshitMishra1107/navguard/actions/workflows/ci.yml)
+[![Security analysis](https://github.com/AkshitMishra1107/navguard/actions/workflows/security.yml/badge.svg)](https://github.com/AkshitMishra1107/navguard/actions/workflows/security.yml)
+
 ## Why this project
 
 A plausible NAV is not necessarily trustworthy. Source layouts change, observations are corrected, history is incomplete, and missing evidence must not count as a passing control. NAVGuard makes those decisions inspectable.
@@ -69,10 +72,10 @@ Cloud capture stays disabled. AWS deployment, Gemini evaluation and native Power
 - [Architecture and boundaries](docs/architecture.md) · [Data dictionary](docs/data-dictionary.md) · [Runbook](docs/runbook.md)
 - [Portfolio review and tradeoffs](docs/portfolio-review.md) · [Resume and interview notes](docs/resume.md)
 - [Saved milestone provenance](docs/milestones.md) · [Contribution guide](CONTRIBUTING.md) · [Security](SECURITY.md)
-- [Three-minute narrated demo](output/video/NAVGuard_CLI_Demo.mp4) · [Demonstration review](output/pdf/NAVGuard_Demonstration_Review.pdf)
+- [Three-minute narrated demo, M12 recorded edition](output/video/NAVGuard_CLI_Demo.mp4) · [Demonstration review](output/pdf/NAVGuard_Demonstration_Review.pdf)
 - [Power BI project](dashboard/NAVGuard.pbip) · [NAV audit trail](docs/nav-audit-trail.md)
 
-Original checkpoint archives remain private in `.milestones/`; their verified manifests are included in source. The portable Git bundle preserves actual recovery history. Checkpoints are not fabricated commits or backdated development.
+Original checkpoint archives remain in ignored `.milestones/`; their verified manifests are included in source, and a checksummed checkpoint package ships with the release. The portable Git bundle preserves actual recovery history. Checkpoints are not fabricated commits or backdated development.
 
 ## Cleanup
 

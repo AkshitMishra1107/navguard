@@ -24,3 +24,4 @@ Manifests are source checkpoints, not retroactively invented Git commits. The po
 | M20-install-command | Yes | `7343dc4923efb89abf1715076acbc0a60b8309e59db97fe66bbdab3deda2dba6` |
 | M21-native-duckdb | Yes | `5fea83c8bf0e78f3b375aade0d9727d95cd6293693d099ffaf4ba1d2870b19f2` |
 | M22-native-model-sql | Yes | `9ad832fb73c8f1025893da89e7dc320f6ccb2198f88a7b1a33a9a2ac6b48090b` |
+| M23-portfolio-release | Yes | `9f25108c3c32ff1776eb0bdab7131957771f005a51fb63131299c2bc719d94b3` |

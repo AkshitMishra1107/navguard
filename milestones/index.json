@@ -151,6 +151,14 @@
       "manifest_verified": true,
       "summary": "Execute fifteen native model SQL column/type checks, seven singular SQL controls and seven native behavior checks; all 75 tests pass; preserve remaining acceptance and connection recovery handoff",
       "saved_at": "2026-11-29T17:27:38.156315+00:00"
+    },
+    {
+      "milestone": "M23-portfolio-release",
+      "sha256": "9f25108c3c32ff1776eb0bdab7131957771f005a51fb63131299c2bc719d94b3",
+      "bytes": 7203464,
+      "manifest_verified": true,
+      "summary": "Complete native local release, real-source compatibility, 50000-scheme benchmark, reviewed integrity fixes, secure delivery and milestone provenance",
+      "saved_at": "2026-11-29T18:45:30.286148+00:00"
     }
   ],
   "dates_backfilled": false

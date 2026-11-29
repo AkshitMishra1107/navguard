@@ -222,3 +222,18 @@ Power BI source, built the catalog and passed all 48 local development cases.
 The native desktop-control connection remains unavailable. Existing external
 review blocks and elapsed-time evidence gates are still open; no rejected
 service operation was retried.
+
+## M20 complete toolchain installation command
+
+`scripts/complete.ps1 -InstallOnly` installs all declared project extras,
+including the presentation dependencies that the original completion command
+omitted. It runs `pip check`, verifies installed distribution versions and
+writes a toolchain receipt only after those operations succeed. The switch
+cannot be combined with offline, Gemini or deployment mode; it returns before
+release checks and service calls. The existing Python, AWS CLI, Git, Node and
+Power BI installations do not need to be repeated.
+
+The PowerShell file was syntax-checked with the installed parser, and its
+embedded receipt Python was compiled without execution. The actual package
+installation remains unverified because the prior automatic-review rejection
+still applies. No new installed-package receipt or external success is claimed.

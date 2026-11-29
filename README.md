@@ -10,6 +10,19 @@ derived outputs require a data-use review; see [DATA_NOTICE.md](DATA_NOTICE.md).
 
 ## Start on Windows
 
+To install all project tools without running APIs or deployment:
+
+```powershell
+.\scripts\complete.ps1 -InstallOnly
+```
+
+This uses the project's `.venv-release` environment, includes presentation
+dependencies, runs `pip check`, and writes an actual installed-version receipt
+only after installation and consistency checks succeed. Python, Git, Node,
+AWS CLI and Power BI are already present on the original PC. Installation
+through this chat remains blocked by automatic approval review; see
+[execution diagnostics](docs/execution-diagnostics.md).
+
 For the remaining access setup, see [access-setup.md](docs/access-setup.md).
 The complete verification workflow is `./scripts/complete.ps1`; it installs an
 isolated toolchain and records each passed, failed or blocked gate in

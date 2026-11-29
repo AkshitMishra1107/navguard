@@ -88,6 +88,16 @@ class PipelineTests(unittest.TestCase):
         self.run_file(sample(self.at.date()).encode())
         self.assertFalse(heartbeat(self.db, self.at)["healthy"])
 
+    def test_history_selects_latest_date_once_per_scheme_in_a_capture(self):
+        body = sample(self.at.date())
+        row = next(line for line in body.splitlines() if line.startswith('900012;'))
+        extra = row.replace(self.at.strftime('%d-%b-%Y'),
+                            (self.at - timedelta(days=1)).strftime('%d-%b-%Y'))
+        self.run_file((body + extra + '\n').encode())
+        history = self.db.rows("select * from scheme_history where scheme_code='900012' and is_current=1")
+        self.assertEqual(len(history), 1)
+        self.assertEqual(len(self.db.rows('select * from scheme_history where is_current=1')), 12)
+
 
 if __name__ == "__main__":
     unittest.main()

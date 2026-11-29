@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "rule_table",
+  "position": {
+    "x": 30,
+    "y": 380,
+    "width": 1220,
+    "height": 260,
+    "z": 380,
+    "tabOrder": 380
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rulebook"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "rulebook.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rulebook"
+                    }
+                  },
+                  "Property": "dimension"
+                }
+              },
+              "queryRef": "rulebook.dimension",
+              "nativeQueryRef": "dimension"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rulebook"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "rulebook.description",
+              "nativeQueryRef": "description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rulebook"
+                    }
+                  },
+                  "Property": "remediation"
+                }
+              },
+              "queryRef": "rulebook.remediation",
+              "nativeQueryRef": "remediation"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Control library'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

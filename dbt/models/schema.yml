@@ -1,0 +1,592 @@
+version: 2
+models:
+- name: mart_direct_regular_gap
+  description: Governed mart direct regular gap. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: base_fund_name
+    data_type: varchar
+    description: Base fund name retained in the governed data product; see docs/source-to-target.md.
+  - name: fund_house
+    data_type: varchar
+    description: Fund house retained in the governed data product; see docs/source-to-target.md.
+  - name: category
+    data_type: varchar
+    description: Category retained in the governed data product; see docs/source-to-target.md.
+  - name: as_of
+    data_type: date
+    description: As of retained in the governed data product; see docs/source-to-target.md.
+  - name: horizon_days
+    data_type: bigint
+    description: Horizon days retained in the governed data product; see docs/source-to-target.md.
+  - name: direct_code
+    data_type: varchar
+    description: Direct code retained in the governed data product; see docs/source-to-target.md.
+  - name: regular_code
+    data_type: varchar
+    description: Regular code retained in the governed data product; see docs/source-to-target.md.
+  - name: period_return_gap
+    data_type: double
+    description: Period return gap retained in the governed data product; see docs/source-to-target.md.
+  - name: cagr_gap
+    data_type: double
+    description: Cagr gap retained in the governed data product; see docs/source-to-target.md.
+  - name: trust_score
+    data_type: double
+    description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+  - name: notice
+    data_type: varchar
+    description: Informational analytics notice excluding investment advice, taxes, exit loads and benchmarks.
+- name: stg_amfi_nav
+  description: Governed stg amfi nav. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: run_id
+    data_type: varchar
+    description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    data_tests:
+    - not_null
+  - name: line_number
+    data_type: bigint
+    description: Line number retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: scheme_name_raw
+    data_type: varchar
+    description: Scheme name raw retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_name_clean
+    data_type: varchar
+    description: Scheme name clean retained in the governed data product; see docs/source-to-target.md.
+  - name: base_fund_name
+    data_type: varchar
+    description: Base fund name retained in the governed data product; see docs/source-to-target.md.
+  - name: fund_house
+    data_type: varchar
+    description: Fund house retained in the governed data product; see docs/source-to-target.md.
+  - name: category_raw
+    data_type: varchar
+    description: Category raw retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_type
+    data_type: varchar
+    description: Scheme type retained in the governed data product; see docs/source-to-target.md.
+  - name: category_group
+    data_type: varchar
+    description: Category group retained in the governed data product; see docs/source-to-target.md.
+  - name: category
+    data_type: varchar
+    description: Category retained in the governed data product; see docs/source-to-target.md.
+  - name: plan_type
+    data_type: varchar
+    description: Plan type retained in the governed data product; see docs/source-to-target.md.
+  - name: option_type
+    data_type: varchar
+    description: Option type retained in the governed data product; see docs/source-to-target.md.
+  - name: isin_payout_growth
+    data_type: varchar
+    description: Isin payout growth retained in the governed data product; see docs/source-to-target.md.
+  - name: isin_reinvestment
+    data_type: varchar
+    description: Isin reinvestment retained in the governed data product; see docs/source-to-target.md.
+  - name: nav_raw
+    data_type: varchar
+    description: Nav raw retained in the governed data product; see docs/source-to-target.md.
+  - name: nav_date_raw
+    data_type: varchar
+    description: Nav date raw retained in the governed data product; see docs/source-to-target.md.
+  - name: nav
+    data_type: decimal(18,4)
+    description: Observed NAV per unit as a four-decimal value; not an investment recommendation.
+  - name: nav_date
+    data_type: date
+    description: Valuation date stated by the source; distinct from capture time.
+  - name: typed_valid
+    data_type: integer
+    description: One when the row passes type checks and is the retained unique grain; zero otherwise.
+  - name: fetched_at
+    data_type: varchar
+    description: UTC capture timestamp retained as ISO 8601 text for cross-engine portability.
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+  - name: published
+    data_type: integer
+    description: Zero when a Critical control failure suppresses analytics for this capture.
+- name: dim_fund_house
+  description: Governed dim fund house. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: fund_house
+    data_type: varchar
+    description: Fund house retained in the governed data product; see docs/source-to-target.md.
+    data_tests:
+    - unique
+- name: dim_category
+  description: Governed dim category. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: category_raw
+    data_type: varchar
+    description: Category raw retained in the governed data product; see docs/source-to-target.md.
+    data_tests:
+    - unique
+  - name: scheme_type
+    data_type: varchar
+    description: Scheme type retained in the governed data product; see docs/source-to-target.md.
+  - name: category_group
+    data_type: varchar
+    description: Category group retained in the governed data product; see docs/source-to-target.md.
+  - name: category
+    data_type: varchar
+    description: Category retained in the governed data product; see docs/source-to-target.md.
+- name: dim_date
+  description: Governed dim date. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: nav_date
+    data_type: date
+    description: Valuation date stated by the source; distinct from capture time.
+    data_tests:
+    - unique
+  - name: year_number
+    data_type: bigint
+    description: Year number retained in the governed data product; see docs/source-to-target.md.
+  - name: month_number
+    data_type: bigint
+    description: Month number retained in the governed data product; see docs/source-to-target.md.
+  - name: day_number
+    data_type: bigint
+    description: Day number retained in the governed data product; see docs/source-to-target.md.
+- name: dim_scheme
+  description: Governed dim scheme. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+    - unique
+  - name: scheme_name_raw
+    data_type: varchar
+    description: Scheme name raw retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_name_clean
+    data_type: varchar
+    description: Scheme name clean retained in the governed data product; see docs/source-to-target.md.
+  - name: base_fund_name
+    data_type: varchar
+    description: Base fund name retained in the governed data product; see docs/source-to-target.md.
+  - name: fund_house
+    data_type: varchar
+    description: Fund house retained in the governed data product; see docs/source-to-target.md.
+  - name: category_raw
+    data_type: varchar
+    description: Category raw retained in the governed data product; see docs/source-to-target.md.
+  - name: category
+    data_type: varchar
+    description: Category retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_type
+    data_type: varchar
+    description: Scheme type retained in the governed data product; see docs/source-to-target.md.
+  - name: plan_type
+    data_type: varchar
+    description: Plan type retained in the governed data product; see docs/source-to-target.md.
+  - name: option_type
+    data_type: varchar
+    description: Option type retained in the governed data product; see docs/source-to-target.md.
+  - name: isin_payout_growth
+    data_type: varchar
+    description: Isin payout growth retained in the governed data product; see docs/source-to-target.md.
+  - name: isin_reinvestment
+    data_type: varchar
+    description: Isin reinvestment retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_status
+    data_type: varchar
+    description: Scheme status retained in the governed data product; see docs/source-to-target.md.
+- name: fct_nav_snapshot
+  description: Governed fct nav snapshot. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: fact_key
+    data_type: varchar
+    description: Fact key retained in the governed data product; see docs/source-to-target.md.
+    data_tests:
+    - not_null
+    - unique
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_scheme')
+          field: scheme_code
+  - name: nav_date
+    data_type: date
+    description: Valuation date stated by the source; distinct from capture time.
+  - name: run_id
+    data_type: varchar
+    description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    data_tests:
+    - not_null
+  - name: nav
+    data_type: decimal(18,4)
+    description: Observed NAV per unit as a four-decimal value; not an investment recommendation.
+  - name: fetched_at
+    data_type: varchar
+    description: UTC capture timestamp retained as ISO 8601 text for cross-engine portability.
+  - name: fund_house
+    data_type: varchar
+    description: Fund house retained in the governed data product; see docs/source-to-target.md.
+  - name: category_raw
+    data_type: varchar
+    description: Category raw retained in the governed data product; see docs/source-to-target.md.
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+  - name: published
+    data_type: integer
+    description: Zero when a Critical control failure suppresses analytics for this capture.
+  - name: first_seen_at
+    data_type: varchar
+    description: First seen at retained in the governed data product; see docs/source-to-target.md.
+  - name: latest_seen_at
+    data_type: varchar
+    description: Latest seen at retained in the governed data product; see docs/source-to-target.md.
+- name: fct_nav_revision
+  description: Governed fct nav revision. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: run_id
+    data_type: varchar
+    description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    data_tests:
+    - not_null
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: nav_date
+    data_type: date
+    description: Valuation date stated by the source; distinct from capture time.
+  - name: previous_nav
+    data_type: decimal(18,4)
+    description: Previous nav retained in the governed data product; see docs/source-to-target.md.
+  - name: revised_nav
+    data_type: decimal(18,4)
+    description: Revised nav retained in the governed data product; see docs/source-to-target.md.
+  - name: previous_run_id
+    data_type: varchar
+    description: Previous run id retained in the governed data product; see docs/source-to-target.md.
+- name: mart_dq_scheme_trust
+  description: Governed mart dq scheme trust. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: run_id
+    data_type: varchar
+    description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    data_tests:
+    - not_null
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: trust_score
+    data_type: double
+    description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+  - name: trust_band
+    data_type: varchar
+    description: High at 95 or above, Medium at 80 or above, Low otherwise; Unmeasured without evidence.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - High
+          - Medium
+          - Low
+          - Unmeasured
+  - name: rule_coverage
+    data_type: double
+    description: Share of relevant rules with measured evidence; skipped checks are excluded from passes.
+  - name: dimension_coverage
+    data_type: double
+    description: Share of the six quality dimensions with at least one measured rule.
+  - name: applicable_rules
+    data_type: bigint
+    description: Applicable rules retained in the governed data product; see docs/source-to-target.md.
+  - name: skipped_rules
+    data_type: bigint
+    description: Skipped rules retained in the governed data product; see docs/source-to-target.md.
+  - name: fetched_at
+    data_type: varchar
+    description: UTC capture timestamp retained as ISO 8601 text for cross-engine portability.
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+- name: mart_dq_scorecard_daily
+  description: Governed mart dq scorecard daily. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: run_id
+    data_type: varchar
+    description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    data_tests:
+    - not_null
+    - unique
+  - name: fetched_at
+    data_type: varchar
+    description: UTC capture timestamp retained as ISO 8601 text for cross-engine portability.
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+  - name: status
+    data_type: varchar
+    description: Status retained in the governed data product; see docs/source-to-target.md.
+  - name: rows_loaded
+    data_type: bigint
+    description: Rows loaded retained in the governed data product; see docs/source-to-target.md.
+  - name: rows_rejected
+    data_type: bigint
+    description: Rows rejected retained in the governed data product; see docs/source-to-target.md.
+  - name: published
+    data_type: integer
+    description: Zero when a Critical control failure suppresses analytics for this capture.
+  - name: passed_checks
+    data_type: bigint
+    description: Passed checks retained in the governed data product; see docs/source-to-target.md.
+  - name: failed_checks
+    data_type: bigint
+    description: Failed checks retained in the governed data product; see docs/source-to-target.md.
+  - name: skipped_checks
+    data_type: bigint
+    description: Skipped checks retained in the governed data product; see docs/source-to-target.md.
+  - name: trust_score
+    data_type: double
+    description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+  - name: rule_coverage
+    data_type: double
+    description: Share of relevant rules with measured evidence; skipped checks are excluded from passes.
+- name: mart_source_change_log
+  description: Governed mart source change log. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: run_id
+    data_type: varchar
+    description: Immutable capture identifier linking rows to raw file and pipeline evidence.
+    data_tests:
+    - not_null
+  - name: change_type
+    data_type: varchar
+    description: Change type retained in the governed data product; see docs/source-to-target.md.
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: before_value
+    data_type: varchar
+    description: Before value retained in the governed data product; see docs/source-to-target.md.
+  - name: after_value
+    data_type: varchar
+    description: After value retained in the governed data product; see docs/source-to-target.md.
+- name: mart_fund_returns
+  description: Governed mart fund returns. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: scheme_name
+    data_type: varchar
+    description: Scheme name retained in the governed data product; see docs/source-to-target.md.
+  - name: fund_house
+    data_type: varchar
+    description: Fund house retained in the governed data product; see docs/source-to-target.md.
+  - name: category
+    data_type: varchar
+    description: Category retained in the governed data product; see docs/source-to-target.md.
+  - name: base_fund_name
+    data_type: varchar
+    description: Base fund name retained in the governed data product; see docs/source-to-target.md.
+  - name: plan_type
+    data_type: varchar
+    description: Plan type retained in the governed data product; see docs/source-to-target.md.
+  - name: as_of
+    data_type: date
+    description: As of retained in the governed data product; see docs/source-to-target.md.
+  - name: horizon_days
+    data_type: bigint
+    description: Horizon days retained in the governed data product; see docs/source-to-target.md.
+  - name: observations
+    data_type: bigint
+    description: Observations retained in the governed data product; see docs/source-to-target.md.
+  - name: period_return
+    data_type: double
+    description: Point-to-point NAV ratio minus one over the stated calendar-day horizon.
+  - name: cagr
+    data_type: double
+    description: Annualized NAV growth using 365 calendar days, populated only beyond one year.
+  - name: rolling_1y_median
+    data_type: double
+    description: Rolling 1y median retained in the governed data product; see docs/source-to-target.md.
+  - name: rolling_1y_positive_share
+    data_type: double
+    description: Rolling 1y positive share retained in the governed data product; see docs/source-to-target.md.
+  - name: trust_score
+    data_type: double
+    description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+  - name: trust_band
+    data_type: varchar
+    description: High at 95 or above, Medium at 80 or above, Low otherwise; Unmeasured without evidence.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - High
+          - Medium
+          - Low
+          - Unmeasured
+  - name: low_trust_share
+    data_type: double
+    description: Low trust share retained in the governed data product; see docs/source-to-target.md.
+  - name: eligible
+    data_type: integer
+    description: One only with complete horizon, acceptable gaps and at least Medium trust.
+  - name: confidence_note
+    data_type: varchar
+    description: History and trust limitations that determine ranking eligibility.
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+  - name: notice
+    data_type: varchar
+    description: Informational analytics notice excluding investment advice, taxes, exit loads and benchmarks.
+- name: mart_fund_risk
+  description: Governed mart fund risk. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: as_of
+    data_type: date
+    description: As of retained in the governed data product; see docs/source-to-target.md.
+  - name: horizon_days
+    data_type: bigint
+    description: Horizon days retained in the governed data product; see docs/source-to-target.md.
+  - name: annualized_volatility
+    data_type: double
+    description: Sample standard deviation of valid daily returns multiplied by square root of 252.
+  - name: max_drawdown
+    data_type: double
+    description: Minimum ratio of NAV to its prior running peak minus one.
+  - name: trust_score
+    data_type: double
+    description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+  - name: trust_band
+    data_type: varchar
+    description: High at 95 or above, Medium at 80 or above, Low otherwise; Unmeasured without evidence.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - High
+          - Medium
+          - Low
+          - Unmeasured
+  - name: eligible
+    data_type: integer
+    description: One only with complete horizon, acceptable gaps and at least Medium trust.
+  - name: confidence_note
+    data_type: varchar
+    description: History and trust limitations that determine ranking eligibility.
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+  - name: notice
+    data_type: varchar
+    description: Informational analytics notice excluding investment advice, taxes, exit loads and benchmarks.
+- name: mart_category_leaderboard
+  description: Governed mart category leaderboard. Owned by Akshit Mishra. For information only, not investment
+    advice.
+  columns:
+  - name: scheme_code
+    data_type: varchar
+    description: Source natural key for the scheme, retained as text without synthetic replacement.
+    data_tests:
+    - not_null
+  - name: scheme_name
+    data_type: varchar
+    description: Scheme name retained in the governed data product; see docs/source-to-target.md.
+  - name: category
+    data_type: varchar
+    description: Category retained in the governed data product; see docs/source-to-target.md.
+  - name: as_of
+    data_type: date
+    description: As of retained in the governed data product; see docs/source-to-target.md.
+  - name: horizon_days
+    data_type: bigint
+    description: Horizon days retained in the governed data product; see docs/source-to-target.md.
+  - name: period_return
+    data_type: double
+    description: Point-to-point NAV ratio minus one over the stated calendar-day horizon.
+  - name: cagr
+    data_type: double
+    description: Annualized NAV growth using 365 calendar days, populated only beyond one year.
+  - name: trust_score
+    data_type: double
+    description: Weighted pass share of applicable quality controls on a 0 to 100 scale.
+  - name: trust_band
+    data_type: varchar
+    description: High at 95 or above, Medium at 80 or above, Low otherwise; Unmeasured without evidence.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - High
+          - Medium
+          - Low
+          - Unmeasured
+  - name: source_kind
+    data_type: varchar
+    description: Provenance label distinguishing synthetic demonstration from live observations.
+  - name: notice
+    data_type: varchar
+    description: Informational analytics notice excluding investment advice, taxes, exit loads and benchmarks.
+  - name: category_percentile
+    data_type: double
+    description: Category percentile retained in the governed data product; see docs/source-to-target.md.
+- name: mart_incidents
+  description: Governed mart incidents. Owned by Akshit Mishra. For information only, not investment advice.
+  columns:
+  - name: incident_key
+    data_type: varchar
+    description: Incident key retained in the governed data product; see docs/source-to-target.md.
+    data_tests:
+    - unique
+  - name: rule_id
+    data_type: varchar
+    description: Rule id retained in the governed data product; see docs/source-to-target.md.
+  - name: scope
+    data_type: varchar
+    description: Scope retained in the governed data product; see docs/source-to-target.md.
+  - name: severity
+    data_type: varchar
+    description: Severity retained in the governed data product; see docs/source-to-target.md.
+  - name: dimension
+    data_type: varchar
+    description: Dimension retained in the governed data product; see docs/source-to-target.md.
+  - name: status
+    data_type: varchar
+    description: Status retained in the governed data product; see docs/source-to-target.md.
+  - name: first_seen
+    data_type: varchar
+    description: First seen retained in the governed data product; see docs/source-to-target.md.
+  - name: last_seen
+    data_type: varchar
+    description: Last seen retained in the governed data product; see docs/source-to-target.md.
+  - name: resolved_at
+    data_type: varchar
+    description: Resolved at retained in the governed data product; see docs/source-to-target.md.
+  - name: occurrences
+    data_type: bigint
+    description: Occurrences retained in the governed data product; see docs/source-to-target.md.
+  - name: root_cause
+    data_type: varchar
+    description: Root cause retained in the governed data product; see docs/source-to-target.md.

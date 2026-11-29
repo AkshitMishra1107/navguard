@@ -1,0 +1,22 @@
+version: 2
+exposures:
+  - name: navguard_catalog
+    type: dashboard
+    maturity: medium
+    description: Static trust scorecard and public governance catalog; live NAV series excluded.
+    owner: {name: Akshit Mishra, email: akshitmishra117@gmail.com}
+    depends_on:
+      - ref('mart_dq_scorecard_daily')
+      - ref('mart_dq_scheme_trust')
+      - ref('mart_incidents')
+      - ref('mart_category_leaderboard')
+  - name: steward_assistant
+    type: application
+    maturity: low
+    description: Private read-only steward assistant; Gemini evaluation is pending API configuration.
+    owner: {name: Akshit Mishra, email: akshitmishra117@gmail.com}
+    depends_on:
+      - ref('mart_dq_scorecard_daily')
+      - ref('mart_fund_returns')
+      - ref('mart_fund_risk')
+      - ref('mart_incidents')

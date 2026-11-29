@@ -1,9 +1,19 @@
 .venv/
+.venv-release/
+.venv-deploy/
+.venv-ci/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
+test-results.xml
+artifacts/
+docs/RESUME_NAVGUARD.md
+/assistant/eval/results/
+/logs/
 htmlcov/
 .env
 .env.*
@@ -27,3 +37,7 @@ build/
 node_modules/
 *.tfstate*
 credentials*
+!src/navguard/credentials.py
+.milestones/
+output/release/
+.superpowers/

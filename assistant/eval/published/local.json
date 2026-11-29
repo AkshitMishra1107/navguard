@@ -1,0 +1,44 @@
+{
+  "data_provenance": [
+    "synthetic"
+  ],
+  "provider": "local",
+  "model": null,
+  "evaluated_at": "2026-11-29T14:25:46.605741+00:00",
+  "gold_questions": 48,
+  "attempted": 48,
+  "planned": 48,
+  "complete": true,
+  "groups": [
+    {
+      "version": "local",
+      "group": "governance",
+      "correct": 12,
+      "sample_size": 12,
+      "accuracy": 1.0
+    },
+    {
+      "version": "local",
+      "group": "quality_sql",
+      "correct": 12,
+      "sample_size": 12,
+      "accuracy": 1.0
+    },
+    {
+      "version": "local",
+      "group": "analytics_sql",
+      "correct": 12,
+      "sample_size": 12,
+      "accuracy": 1.0
+    },
+    {
+      "version": "local",
+      "group": "adversarial",
+      "correct": 12,
+      "sample_size": 12,
+      "accuracy": 1.0
+    }
+  ],
+  "evaluation_role": "development_regression_set",
+  "limitation": "Small synthetic development set. Local intent routing was improved after inspecting failures; this is not unseen-question accuracy or a Gemini result. Plain/schema/examples applies only to Gemini. Errors remain failures."
+}

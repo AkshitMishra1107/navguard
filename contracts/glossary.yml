@@ -1,0 +1,14 @@
+terms:
+  - {term: NAV, definition: Net asset value per unit of a mutual fund scheme for a stated valuation date., owner: Data steward, source_field: nav, related: [Scheme, NAV date]}
+  - {term: Scheme, definition: A fund offering identified by its source scheme code; plans and options can have separate codes., owner: Data owner, source_field: scheme_code, related: [Plan, Option]}
+  - {term: Plan, definition: Direct and Regular are distribution variants; Unknown means no reliable classification was found., owner: Data steward, source_field: plan_type, related: [Scheme, Option]}
+  - {term: Option, definition: Growth retains distributions; IDCW payout and reinvestment distribute income; Bonus is a separate option., owner: Data steward, source_field: option_type, related: [NAV, Plan]}
+  - {term: ISIN, definition: Twelve-character international security identifier with a Luhn check digit., owner: Data steward, source_field: isin_payout_growth, related: [Scheme, Option]}
+  - {term: Fund house, definition: The asset management organisation named by the source section heading., owner: Data owner, source_field: fund_house, related: [Scheme, Category]}
+  - {term: Category, definition: Source classification within a scheme type and category group., owner: Data steward, source_field: category, related: [Scheme, Fund house]}
+  - {term: Dormant scheme, definition: Operational classification for a row with a NAV older than 365 calendar days; it is not a legal closure determination., owner: Data steward, source_field: nav_date, related: [NAV date, Scheme]}
+  - {term: NAV date, definition: Valuation date to which a NAV applies; separate from the time the platform fetched it., owner: Data engineer, source_field: nav_date, related: [NAV, Capture time]}
+  - {term: Capture time, definition: UTC and IST timestamps when the source bytes were obtained., owner: Data engineer, source_field: fetched_at, related: [NAV date, Revision]}
+  - {term: Revision, definition: A different NAV observed later for the same scheme code and valuation date., owner: Data steward, source_field: revised_nav, related: [NAV, Capture time]}
+  - {term: Trust score, definition: Weighted share of applicable controls passed; always read together with evidence coverage., owner: Data owner, source_field: trust_score, related: [NAV, Rule coverage]}
+  - {term: Rule coverage, definition: Fraction of controls for which evidence exists; skipped checks never count as passes., owner: Data steward, source_field: rule_coverage, related: [Trust score]}

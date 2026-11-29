@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-11-29T15:39:57.377067+00:00",
+  "installed_toolchain_verified": true,
+  "pip_check_passed": true,
+  "tests_run": 74,
+  "tests_passed": 74,
+  "tests_skipped": 0,
+  "quality_rule_checks_passed": 42,
+  "native_duckdb_tests": 3,
+  "native_duckdb_capture_and_partitioned_parquet": "passed",
+  "native_csv_jsonl_parquet_restore_tables": 15,
+  "legacy_reserved_column_migration": "passed",
+  "metadata_lf_reproducibility": "passed",
+  "python_lint": "passed",
+  "yaml_lint": "passed",
+  "cloudformation_lint": "passed",
+  "full_local_acceptance": "interrupted_by_automatic_review_before_dbt",
+  "dbt_execution_verified": false,
+  "duckdb_full_fixture_verified": false,
+  "cloud_verification_completed": false,
+  "desktop_control": "native_pipe_unavailable",
+  "end_to_end_complete": false
+}

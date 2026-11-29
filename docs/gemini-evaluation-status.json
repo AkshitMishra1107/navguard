@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-29T13:36:34.461515+00:00",
+  "completed": false,
+  "isolated_runtime": true,
+  "destination_policy": "Google Gemini HTTPS only",
+  "evaluation_complete": false,
+  "blocked_by_automatic_approval_review": true,
+  "completed_case_results": 0,
+  "planned_cases": 144,
+  "accuracy": null,
+  "interrupted_at": "2026-11-29T13:44:22.132824+00:00",
+  "interruption_reason": "Automatic review reported unrelated Visual Studio telemetry with an unknown payload"
+}

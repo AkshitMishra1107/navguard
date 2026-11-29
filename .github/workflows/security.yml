@@ -1,0 +1,19 @@
+name: Security analysis
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+permissions: {contents: read}
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: read, security-events: write}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with: {persist-credentials: false}
+      - uses: github/codeql-action/init@945b7d9e1ef2ede408e4a42d45f0579c33fc53ec  # v3
+        with: {languages: python, queries: security-extended}
+      - uses: github/codeql-action/analyze@945b7d9e1ef2ede408e4a42d45f0579c33fc53ec  # v3

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "leaders",
+  "position": {
+    "x": 30,
+    "y": 110,
+    "width": 1220,
+    "height": 520,
+    "z": 110,
+    "tabOrder": 110
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leaderboard"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "leaderboard.scheme_name",
+              "nativeQueryRef": "scheme_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leaderboard"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "leaderboard.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leaderboard"
+                    }
+                  },
+                  "Property": "period_return"
+                }
+              },
+              "queryRef": "leaderboard.period_return",
+              "nativeQueryRef": "period_return"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leaderboard"
+                    }
+                  },
+                  "Property": "trust_score"
+                }
+              },
+              "queryRef": "leaderboard.trust_score",
+              "nativeQueryRef": "trust_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leaderboard"
+                    }
+                  },
+                  "Property": "trust_band"
+                }
+              },
+              "queryRef": "leaderboard.trust_band",
+              "nativeQueryRef": "trust_band"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eligible 30-day comparisons; no investment recommendation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

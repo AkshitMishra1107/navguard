@@ -1,0 +1,14 @@
+version: 1
+owner: Akshit Mishra (data steward)
+plan_patterns:
+  Direct: '\bdirect\b'
+  Regular: '\bregular\b'
+option_patterns:
+  Growth: '\bgrowth\b'
+  IDCW Reinvestment: reinvest
+  IDCW Payout: '\b(?:idcw|dividend|payout)\b'
+  Bonus: '\bbonus\b'
+base_name_remove_tokens: [direct, regular, plan, growth, option, idcw, payout, reinvestment, bonus]
+base_name_remove_notes: '\([^)]*segregated[^)]*\)'
+unclassified: Unknown
+change_policy: Review mappings and replay from preserved raw fields; retain metadata history.

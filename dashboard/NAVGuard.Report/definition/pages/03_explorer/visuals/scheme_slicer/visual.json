@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "scheme_slicer",
+  "position": {
+    "x": 30,
+    "y": 95,
+    "width": 1220,
+    "height": 70,
+    "z": 95,
+    "tabOrder": 95
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "schemes"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "schemes.scheme_name",
+              "nativeQueryRef": "scheme_name"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Choose a fictional scheme'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

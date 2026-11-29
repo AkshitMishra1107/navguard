@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-11-29T18:08:10.242444+00:00",
+  "python": "3.12.12",
+  "platform": "Windows",
+  "mode": "synthetic",
+  "measurements": [
+    {
+      "schemes": 1000,
+      "rows": 1000,
+      "quality_results": 26016,
+      "seconds": 0.818,
+      "rows_per_second": 1222.3,
+      "input_bytes": 101206,
+      "database_bytes": 12288,
+      "idempotent_replay": true,
+      "pipeline_status": "success",
+      "passed": true
+    },
+    {
+      "schemes": 15000,
+      "rows": 15000,
+      "quality_results": 390016,
+      "seconds": 32.076,
+      "rows_per_second": 467.6,
+      "input_bytes": 1515206,
+      "database_bytes": 3420160,
+      "idempotent_replay": true,
+      "pipeline_status": "success",
+      "passed": true
+    },
+    {
+      "schemes": 50000,
+      "rows": 50000,
+      "quality_results": 1300016,
+      "seconds": 104.935,
+      "rows_per_second": 476.5,
+      "input_bytes": 5050206,
+      "database_bytes": 20983808,
+      "idempotent_replay": true,
+      "pipeline_status": "success",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Single-machine full capture/control/incident/history persistence; not distributed scale"
+}

@@ -1,0 +1,222 @@
+{
+  "recorded_at": "2026-11-29T13:05:24.300652+00:00",
+  "synthetic_only": true,
+  "scenario": "100 original, 101 correction, -10 invalid later update",
+  "before_correction": {
+    "scheme_code": "900001",
+    "valuation_date": "2026-11-28",
+    "as_of": "2026-11-28T18:30:00+00:00",
+    "as_of_basis": "Both capture and processing must have completed by the cutoff",
+    "found": true,
+    "capture_rows": 1,
+    "history_truncated": false,
+    "latest_published_history": {
+      "run_id": "cc1a378560e9410283861c6cfe1ead5d",
+      "source_line": 5,
+      "captured_at": "2026-11-28T18:00:00+00:00",
+      "source_kind": "synthetic",
+      "recorded_source_sha256": "4c63c6131c33a9dbf93fdc8e3e7529e56aeb829296d88eb94cc2338bb3d1a183",
+      "nav": "100.0000",
+      "source_nav": "100.0000",
+      "row_accepted": true,
+      "capture_published": true,
+      "history_eligible": true,
+      "exclusion_reasons": [],
+      "trust_score": 100.0,
+      "rule_coverage": 0.6666666666666666,
+      "control_counts": {
+        "skipped": 14,
+        "pass": 28
+      },
+      "failed_controls": [],
+      "delta_from_previous_published": null
+    },
+    "versions": [
+      {
+        "run_id": "cc1a378560e9410283861c6cfe1ead5d",
+        "source_line": 5,
+        "captured_at": "2026-11-28T18:00:00+00:00",
+        "source_kind": "synthetic",
+        "recorded_source_sha256": "4c63c6131c33a9dbf93fdc8e3e7529e56aeb829296d88eb94cc2338bb3d1a183",
+        "nav": "100.0000",
+        "source_nav": "100.0000",
+        "row_accepted": true,
+        "capture_published": true,
+        "history_eligible": true,
+        "exclusion_reasons": [],
+        "trust_score": 100.0,
+        "rule_coverage": 0.6666666666666666,
+        "control_counts": {
+          "skipped": 14,
+          "pass": 28
+        },
+        "failed_controls": [],
+        "delta_from_previous_published": null
+      }
+    ],
+    "revisions": [],
+    "latest_file_publication": {
+      "run_id": "cc1a378560e9410283861c6cfe1ead5d",
+      "fetched_at": "2026-11-28T18:00:00+00:00",
+      "finished_at": "2026-11-28T18:00:01+00:00",
+      "published": 1,
+      "status": "success"
+    },
+    "explanation": "Latest accepted, published open-ended Growth observation is retained. Invalid or unpublished corrections remain visible. Current analytics can still be withheld by the latest file gate, history requirements or window trust.",
+    "integrity_note": "The recorded source digest is shown; raw bytes are not rehashed by this read-only trace.",
+    "notice": "For information only; not investment advice. Excludes taxes, exit loads and benchmarks."
+  },
+  "after_invalid_update": {
+    "scheme_code": "900001",
+    "valuation_date": "2026-11-28",
+    "as_of": null,
+    "as_of_basis": "Both capture and processing must have completed by the cutoff",
+    "found": true,
+    "capture_rows": 3,
+    "history_truncated": false,
+    "latest_published_history": {
+      "run_id": "745c2b6e3e6a47b1bbe7334c758f6038",
+      "source_line": 5,
+      "captured_at": "2026-11-28T19:00:00+00:00",
+      "source_kind": "synthetic",
+      "recorded_source_sha256": "41c1f0e18177f8b2475b191ad52f99d4d10ef909c01b345572fbc400dfe3e4c9",
+      "nav": "101.0000",
+      "source_nav": "101.0000",
+      "row_accepted": true,
+      "capture_published": true,
+      "history_eligible": true,
+      "exclusion_reasons": [],
+      "trust_score": 92.5,
+      "rule_coverage": 0.8571428571428571,
+      "control_counts": {
+        "fail": 1,
+        "skipped": 6,
+        "pass": 35
+      },
+      "failed_controls": [
+        {
+          "rule_id": "R-ACC-01",
+          "scope": "900001",
+          "status": "fail",
+          "dimension": "accuracy",
+          "severity": "High",
+          "detail": "Previous NAV: 100.0000"
+        }
+      ],
+      "delta_from_previous_published": "1.0000"
+    },
+    "versions": [
+      {
+        "run_id": "cc1a378560e9410283861c6cfe1ead5d",
+        "source_line": 5,
+        "captured_at": "2026-11-28T18:00:00+00:00",
+        "source_kind": "synthetic",
+        "recorded_source_sha256": "4c63c6131c33a9dbf93fdc8e3e7529e56aeb829296d88eb94cc2338bb3d1a183",
+        "nav": "100.0000",
+        "source_nav": "100.0000",
+        "row_accepted": true,
+        "capture_published": true,
+        "history_eligible": true,
+        "exclusion_reasons": [],
+        "trust_score": 100.0,
+        "rule_coverage": 0.6666666666666666,
+        "control_counts": {
+          "skipped": 14,
+          "pass": 28
+        },
+        "failed_controls": [],
+        "delta_from_previous_published": null
+      },
+      {
+        "run_id": "745c2b6e3e6a47b1bbe7334c758f6038",
+        "source_line": 5,
+        "captured_at": "2026-11-28T19:00:00+00:00",
+        "source_kind": "synthetic",
+        "recorded_source_sha256": "41c1f0e18177f8b2475b191ad52f99d4d10ef909c01b345572fbc400dfe3e4c9",
+        "nav": "101.0000",
+        "source_nav": "101.0000",
+        "row_accepted": true,
+        "capture_published": true,
+        "history_eligible": true,
+        "exclusion_reasons": [],
+        "trust_score": 92.5,
+        "rule_coverage": 0.8571428571428571,
+        "control_counts": {
+          "fail": 1,
+          "skipped": 6,
+          "pass": 35
+        },
+        "failed_controls": [
+          {
+            "rule_id": "R-ACC-01",
+            "scope": "900001",
+            "status": "fail",
+            "dimension": "accuracy",
+            "severity": "High",
+            "detail": "Previous NAV: 100.0000"
+          }
+        ],
+        "delta_from_previous_published": "1.0000"
+      },
+      {
+        "run_id": "4b249aeeebe24f68ab459b3e135666b4",
+        "source_line": 5,
+        "captured_at": "2026-11-28T20:00:00+00:00",
+        "source_kind": "synthetic",
+        "recorded_source_sha256": "65a90f26899589cfa36e86a22e5602e4152a8f8951df3b0174b144341714f8e3",
+        "nav": "-10.0000",
+        "source_nav": "-10.0000",
+        "row_accepted": false,
+        "capture_published": true,
+        "history_eligible": false,
+        "exclusion_reasons": [
+          "Row failed type or uniqueness acceptance"
+        ],
+        "trust_score": 90.83,
+        "rule_coverage": 0.8571428571428571,
+        "control_counts": {
+          "fail": 2,
+          "skipped": 6,
+          "pass": 34
+        },
+        "failed_controls": [
+          {
+            "rule_id": "R-ACC-01",
+            "scope": "900001",
+            "status": "fail",
+            "dimension": "accuracy",
+            "severity": "High",
+            "detail": "Previous NAV: 101.0000"
+          },
+          {
+            "rule_id": "R-VAL-01",
+            "scope": "900001",
+            "status": "fail",
+            "dimension": "validity",
+            "severity": "High",
+            "detail": "Zero requires explicit scheme allow-list; negative and nonfinite values fail"
+          }
+        ],
+        "delta_from_previous_published": null
+      }
+    ],
+    "revisions": [
+      {
+        "run_id": "745c2b6e3e6a47b1bbe7334c758f6038",
+        "previous_run_id": "cc1a378560e9410283861c6cfe1ead5d",
+        "previous_nav": "100.0000",
+        "revised_nav": "101.0000"
+      }
+    ],
+    "latest_file_publication": {
+      "run_id": "4b249aeeebe24f68ab459b3e135666b4",
+      "fetched_at": "2026-11-28T20:00:00+00:00",
+      "finished_at": "2026-11-28T20:00:01+00:00",
+      "published": 1,
+      "status": "success"
+    },
+    "explanation": "Latest accepted, published open-ended Growth observation is retained. Invalid or unpublished corrections remain visible. Current analytics can still be withheld by the latest file gate, history requirements or window trust.",
+    "integrity_note": "The recorded source digest is shown; raw bytes are not rehashed by this read-only trace.",
+    "notice": "For information only; not investment advice. Excludes taxes, exit loads and benchmarks."
+  }
+}

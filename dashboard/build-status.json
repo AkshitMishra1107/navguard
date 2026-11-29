@@ -1,0 +1,8 @@
+{
+  "format": "PBIP/PBIR with TMSL",
+  "pages": 5,
+  "synthetic_only": true,
+  "power_bi_desktop_open_verified": false,
+  "pdf_export_verified": false,
+  "note": "Generated against Microsoft's documented PBIR structure; native application validation remains pending."
+}

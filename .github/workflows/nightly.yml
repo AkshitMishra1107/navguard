@@ -1,0 +1,62 @@
+name: Nightly governed processing
+on:
+  schedule:
+    - cron: '35 18 * * *'
+    - cron: '5 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+concurrency:
+  group: navguard-private-state
+  cancel-in-progress: false
+jobs:
+  process:
+    if: vars.NAVGUARD_LIVE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_DEFAULT_REGION: ap-south-1
+      RAW_BUCKET: ${{ vars.NAVGUARD_RAW_BUCKET }}
+      CURATED_BUCKET: ${{ vars.NAVGUARD_CURATED_BUCKET }}
+      NAVGUARD_DB: ${{ github.workspace }}/data/live/navguard.duckdb
+      NAVGUARD_ATHENA_RESULTS: s3://${{ vars.NAVGUARD_CURATED_BUCKET }}/athena-results/
+      NAVGUARD_DBT_DATA: s3://${{ vars.NAVGUARD_CURATED_BUCKET }}/dbt/
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with: {ref: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: {python-version: '3.12', cache: pip}
+      - run: python -m pip install -c requirements/constraints.txt -e '.[dbt,aws]'
+      - uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c  # v4
+        with:
+          role-to-assume: ${{ vars.NAVGUARD_RUNTIME_ROLE }}
+          aws-region: ap-south-1
+      - name: Download private state and captures
+        shell: bash
+        run: |
+          mkdir -p data/live
+          python scripts/download_state.py
+          aws s3 sync "s3://$RAW_BUCKET/raw/" data/live/raw/ --only-show-errors
+      - run: python scripts/process_cloud.py
+      - run: python -m navguard --data-dir data/live --backend duckdb cloud-export --output exports/input
+      - run: aws s3 sync exports/input/ "s3://$CURATED_BUCKET/input/" --only-show-errors
+      - run: dbt build --project-dir dbt --profiles-dir dbt --target local
+      - run: dbt build --project-dir dbt --profiles-dir dbt --target athena
+      - run: python scripts/check_parity.py --db "$NAVGUARD_DB"
+      - name: Synchronize incident tickets
+        if: vars.NAVGUARD_ISSUES_ENABLED == 'true'
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: python -m navguard --data-dir data/live sync-issues --apply
+      - name: Save verified private state and heartbeat
+        run: |
+          aws s3 cp data/live/navguard.duckdb "s3://$RAW_BUCKET/state/navguard.duckdb" --only-show-errors
+          if [ -f data/live/heartbeat.json ]; then
+            aws s3 cp data/live/heartbeat.json "s3://$RAW_BUCKET/state/heartbeat.json" --only-show-errors
+          fi
+      - name: Enforce live freshness
+        run: python -m navguard --data-dir data/live heartbeat
+      - name: Notify failure
+        if: failure()
+        run: aws sns publish --topic-arn '${{ vars.NAVGUARD_ALERT_TOPIC }}' --subject 'NAVGuard nightly failed' --message 'Inspect the private workflow logs. Heartbeat was not advanced.'

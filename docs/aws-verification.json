@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-29T07:42:05.8305599Z",
+  "region": "ap-south-1",
+  "checks": {
+    "stack_complete": true,
+    "live_capture_disabled": true,
+    "RawBucket_private": true
+  },
+  "passed": false,
+  "completed": false,
+  "scope": "Disabled-capture infrastructure and connectivity only; no live ingestion, dbt execution or data parity is inferred.",
+  "stack_status": "CREATE_COMPLETE",
+  "stack_resource_count": 36,
+  "execution_blocked_by_automatic_review": true,
+  "interruption_reason": "Automatic review reported unidentified Visual Studio telemetry with an unknown payload"
+}

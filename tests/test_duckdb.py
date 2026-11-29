@@ -17,6 +17,29 @@ from navguard.warehouse import Warehouse
     importlib.util.find_spec("duckdb"), "DuckDB not installed; network package installation unavailable"
 )
 class DuckDBTests(unittest.TestCase):
+    def test_bulk_insert_is_atomic_on_duplicate_and_preserves_values(self):
+        import duckdb
+
+        with tempfile.TemporaryDirectory() as folder:
+            db = Warehouse(Path(folder) / 'bulk.duckdb', backend='duckdb')
+            try:
+                with self.assertRaises(duckdb.ConstraintException):
+                    db.insert('incident_events', [{'event_id': 'duplicate'}, {'event_id': 'duplicate'}])
+                self.assertEqual(db.rows('select count(*) as n from incident_events')[0]['n'], 0)
+                records = [{'event_id': str(i), 'detail': '₹ Unicode "quotes" \\path\nnext',
+                            'at': None, 'event_type': {'sequence': i}} for i in range(1200)]
+                db.execute('begin transaction')
+                db.insert('incident_events', records)
+                self.assertEqual(db.rows('select count(*) as n from incident_events')[0]['n'], 1200)
+                first = db.rows('select detail, "at", event_type from incident_events where event_id=?', ['0'])[0]
+                self.assertEqual(first['detail'], records[0]['detail'])
+                self.assertIsNone(first['at'])
+                self.assertEqual(first['event_type'], '{"sequence": 0}')
+                db.connection.rollback()
+                self.assertEqual(db.rows('select count(*) as n from incident_events')[0]['n'], 0)
+            finally:
+                db.close()
+
     def test_duckdb_pipeline_and_partitioned_parquet_roundtrip(self):
         with tempfile.TemporaryDirectory() as root:
             db = Warehouse(Path(root) / "test.duckdb", backend="duckdb")

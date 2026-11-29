@@ -268,3 +268,29 @@ Checkpoint export now excludes `.egg-info` and `.dist-info` directories,
 matching their generated nature and the Git ignore rules. The public
 credential-handling source remains included. The checkpoint regression checks
 both requirements before the portable history is rebuilt.
+
+## M22 native SQL component acceptance
+
+All fifteen project model queries and their actual fact-key macro now execute
+directly on native DuckDB hand fixtures. The tests compare returned column
+names and types with the generated model contracts. All seven existing
+singular SQL checks return no violations on those fixtures. Nonempty result
+assertions verify capture-grain facts and corrections, latest scheme metadata,
+measured scorecard counts, exclusion of low-trust rankings and aligned
+Direct/Regular windows. An injected duplicate dimension is detected by the
+existing fanout query. Incident de-duplication, three-pass recovery, reopening
+and accepted exceptions are exercised on SQLite and DuckDB.
+
+The full suite passes 75 tests with no skips. Its native evidence receipt is
+generated from actual subtest outcomes and includes exact SQL source hashes.
+It explicitly records that the dbt runner, snapshot lifecycle, full native
+100-capture fixture and Athena were not executed by these component tests.
+The earlier execution/desktop blockers are not cleared by this result.
+
+An additional read-only diagnostic scan inspected recent Code and Power BI
+trace files without printing their contents or credentials. It found no
+matching endpoint record that established the source of the rejected telemetry.
+The desktop project service returned an application error. No rejected
+operation was retried. A resume document preserves the exact remaining work
+and points to official connection troubleshooting without changing security
+or approval controls.

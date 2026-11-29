@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-29T15:39:57.377067+00:00",
+  "recorded_at": "2026-11-29T17:26:22.283511+00:00",
   "report_kind": "Consolidated observed checks after installed-toolchain fixes; not a completed orchestrator run",
   "inventory": {
     "python": "3.12.12",
@@ -35,7 +35,7 @@
     {
       "check": "unit_and_fault_tests",
       "status": "pass",
-      "detail": "74 tests passed; no skips",
+      "detail": "75 tests passed; no skips",
       "evidence": "docs/m21-verification.json"
     },
     {
@@ -138,6 +138,12 @@
       "check": "github_publication",
       "status": "pending",
       "detail": "Deferred by user; verified portable Git history is prepared"
+    },
+    {
+      "check": "native_model_sql_components",
+      "status": "pass",
+      "detail": "15 model column/type checks, seven singular SQL controls and seven native behavior checks on small synthetic hand fixtures; dbt runner/snapshots/Athena unverified",
+      "evidence": "docs/native-model-verification.json"
     }
   ],
   "implementation_checks_passed": false,

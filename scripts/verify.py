@@ -1,5 +1,6 @@
 """Run tests and publish the actual rule subtest coverage, including failures."""
 
+import hashlib
 import json
 import sys
 import unittest
@@ -13,12 +14,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class EvidenceResult(unittest.TextTestResult):
     covered_rules = {}
+    native_checks = {"native_model": {}, "native_singular": {}, "native_behavior": {}}
 
     def addSubTest(self, test, subtest, err):
         super().addSubTest(test, subtest, err)
         rule = getattr(subtest, "params", {}).get("rule")
         if rule:
             self.covered_rules[rule] = err is None
+        for group in self.native_checks:
+            name = getattr(subtest, "params", {}).get(group)
+            if name:
+                self.native_checks[group][name] = err is None
 
 
 suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"))
@@ -36,9 +42,36 @@ report = {
     "rule_checks": result.covered_rules,
     "rule_count": len(rules()),
     "verified_rule_count": sum(result.covered_rules.values()),
+    "native_sql_checks": result.native_checks,
     "scope": "Local synthetic fixtures. External deployment, Gemini API and elapsed-time gates are not inferred from tests.",
 }
 (ROOT / "docs/validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+model_paths = list((ROOT / "dbt/models").rglob("*.sql"))
+singular_paths = list((ROOT / "dbt/tests").glob("*.sql"))
+native = result.native_checks
+native_complete = (
+    set(native["native_model"]) == {path.stem for path in model_paths}
+    and set(native["native_singular"]) == {path.stem for path in singular_paths}
+    and bool(native["native_behavior"])
+)
+native_report = {
+    "verified_at": report["verified_at"],
+    "scope": "Native DuckDB execution of project SQL using small hand-assembled synthetic fixtures",
+    "model_column_names_and_types": native["native_model"],
+    "singular_sql_checks": native["native_singular"],
+    "native_behavior_checks": native["native_behavior"],
+    "passed": native_complete and result.wasSuccessful()
+              and all(passed for group in native.values() for passed in group.values()),
+    "dbt_runner_executed": False,
+    "dbt_snapshots_executed": False,
+    "athena_executed": False,
+    "full_native_fixture_completed": False,
+    "source_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                      for path in [*model_paths, *singular_paths, ROOT / "dbt/macros/fact_key.sql"]},
+}
+(ROOT / "docs/native-model-verification.json").write_text(
+    json.dumps(native_report, indent=2) + "\n", encoding="utf-8"
+)
 lines = [
     "# Rule coverage matrix",
     "",

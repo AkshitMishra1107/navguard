@@ -54,6 +54,10 @@ a three-minute narrated command walkthrough and a nine-page review PDF.
 - M21 fixes native DuckDB audit-column quoting and deterministic Windows
   metadata generation. All 74 tests pass, including native Parquet restoration.
   YAML lint and CloudFormation lint pass.
+- M22 passes 75 tests with no skips. All 15 model SQL queries execute on
+  native DuckDB hand fixtures with matching column names/types; seven singular
+  SQL controls and seven native behavior checks pass. This does not establish
+  full dbt runner, snapshot or Athena execution.
 
 The synthetic captures are test fixtures, not 100 live operating days.
 The SQLite results do not establish DuckDB/dbt execution or Athena parity.

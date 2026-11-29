@@ -2,6 +2,8 @@
 
 `python scripts/verify.py` writes `docs/validation.json` and the rule coverage
 matrix from actual test and subtest outcomes. Skips remain explicit.
+It also writes `docs/native-model-verification.json` from observed native
+subtests, including exact SQL source hashes and unexecuted lifecycle flags.
 
 | Layer | Checks |
 |---|---|
@@ -16,6 +18,7 @@ matrix from actual test and subtest outcomes. Skips remain explicit.
 | Lambda/IaC | Byte-preserving S3 writes and alert on failure using mocks; YAML syntax; generated Glue schema |
 | DuckDB | Real engine and partitioned Parquet round-trip; skipped when dependency unavailable |
 | dbt / Athena | CI dbt build and docs; model contracts; relationships; join fanout; source/core reconciliation; explicit cloud parity script |
+| Native model SQL components | Execute all fifteen queries without SQL rewrites on DuckDB hand fixtures; verify column names/types, seven singular checks, revisions, rankings, aligned plan windows and injected join duplicates |
 
 No mocked AWS test establishes a clean deployment. No synthetic incident
 establishes a real upstream issue. The local evaluation is a deterministic

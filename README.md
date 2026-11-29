@@ -142,13 +142,20 @@ from the earlier Windows tests and the remaining external acceptance checks.
 [Rule coverage](docs/rule-coverage.md) is generated from test outcomes.
 [Assistant evaluation](docs/eval-report.md) includes failures.
 
-The latest Windows run passed all 74 tests, including native DuckDB checks.
+The latest Windows run passed all 75 tests, including native DuckDB checks.
 The earlier fresh 100-capture SQLite fixture rebuilt all 15 tables with matching content and
 passed all 48 local assistant development cases. The original five wording
 failures were fixed with bounded intent routing; this is a development
 regression result, not unseen-question accuracy. See
 [local assistant routing](docs/local-assistant-routing.md) for supported
 wording, refusal checks and the nonempty test fixtures.
+
+All 15 model queries also execute directly on native DuckDB hand fixtures,
+with matching column names/types. Seven singular SQL controls and seven native
+behavior checks pass, including an injected join duplicate and incident
+verification on both engines. [Native SQL evidence](docs/native-model-verification.json)
+records source hashes and distinguishes these component checks from the
+remaining dbt lifecycle, snapshot and Athena acceptance.
 
 ## Milestones and GitHub
 

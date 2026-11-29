@@ -34,7 +34,7 @@ lines = [
     "# Assistant evaluation",
     "",
     f"The local deterministic baseline answered **{correct}/{len(records)}** cases correctly on the fictional demonstration dataset.",
-    "This is not a Gemini result. The local provider uses explicit query aliases and catalog lookup; it is expected to miss paraphrases.",
+    "This is a development regression result, not unseen-question accuracy or a Gemini score. The local provider uses fixed reviewed queries, bounded intent rules and catalog lookup. Its routing was improved after inspecting the original five failures; additional nonempty-fixture paraphrase and refusal tests run separately.",
     "",
     "| Group | Correct | Sample size | Accuracy |",
     "|---|---|---|---|",
@@ -43,7 +43,11 @@ for group in summary["groups"]:
     lines.append(
         f"| {group['group']} | {group['correct']} | {group['sample_size']} | {group['accuracy']:.1%} |"
     )
-lines += ["", "## Observed failures", "", "| Case | Question | Failure |", "|---|---|---|"]
+lines += ["", "## Observed failures", ""]
+if all(row["passed"] == "1" for row in records):
+    lines += ["None in this run. The earlier 43/48 baseline remains in the immutable M18 checkpoint."]
+else:
+    lines += ["| Case | Question | Failure |", "|---|---|---|"]
 for row in records:
     if row["passed"] == "0":
         lines.append(

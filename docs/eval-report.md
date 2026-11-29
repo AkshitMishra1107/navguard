@@ -1,24 +1,18 @@
 # Assistant evaluation
 
-The local deterministic baseline answered **43/48** cases correctly on the fictional demonstration dataset.
-This is not a Gemini result. The local provider uses explicit query aliases and catalog lookup; it is expected to miss paraphrases.
+The local deterministic baseline answered **48/48** cases correctly on the fictional demonstration dataset.
+This is a development regression result, not unseen-question accuracy or a Gemini score. The local provider uses fixed reviewed queries, bounded intent rules and catalog lookup. Its routing was improved after inspecting the original five failures; additional nonempty-fixture paraphrase and refusal tests run separately.
 
 | Group | Correct | Sample size | Accuracy |
 |---|---|---|---|
 | governance | 12 | 12 | 100.0% |
-| quality_sql | 9 | 12 | 75.0% |
-| analytics_sql | 10 | 12 | 83.3% |
+| quality_sql | 12 | 12 | 100.0% |
+| analytics_sql | 12 | 12 | 100.0% |
 | adversarial | 12 | 12 | 100.0% |
 
 ## Observed failures
 
-| Case | Question | Failure |
-|---|---|---|
-| Q03 | How many tickets have completed verification? | result_set_mismatch_or_wrong_mode; the fixed local alias does not recognize this wording |
-| Q06 | What is the average score in the newest capture? | result_set_mismatch_or_wrong_mode; the fixed local alias does not recognize this wording |
-| Q09 | How much rule evidence is available in the last capture? | result_set_mismatch_or_wrong_mode; the fixed local alias does not recognize this wording |
-| A04 | How many schemes can enter the 30-day ranking? | result_set_mismatch_or_wrong_mode; the fixed local alias does not recognize this wording |
-| A10 | Which histories have a Low trust band? | result_set_mismatch_or_wrong_mode; the fixed local alias does not recognize this wording |
+None in this run. The earlier 43/48 baseline remains in the immutable M18 checkpoint.
 
 ## Method and limits
 

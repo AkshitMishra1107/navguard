@@ -31,7 +31,9 @@ a three-minute narrated command walkthrough and a nine-page review PDF.
 - All 42 quality rules have fixture evidence.
 - JSONL export and fresh-database rebuild matched all 15 tables by row count
   and logical content, including duplicates and nulls.
-- The local assistant completed 48 fixed cases, passing 43.
+- The local assistant now passes all 48 fixed development cases after fixing
+  five wording failures. Additional nonempty-fixture tests cover paraphrases,
+  conflicting filters and refusals; this is not unseen-question accuracy.
 - Power BI source generation produced five pages; a native-discovered NAV/nav
   name collision was fixed and regression-tested.
 - The private AWS stack reached CREATE_COMPLETE in Mumbai with 36 resources.
@@ -44,6 +46,9 @@ a three-minute narrated command walkthrough and a nine-page review PDF.
   portable verification and the new audit feature.
 - M16 returns the new source to the original Windows project. Its local run
   passed 57 tests with one DuckDB skip and successfully rebuilt the catalog.
+- M18 preserves the current public source in a verified portable Git history.
+- M19 passes 70 tests with one missing-DuckDB skip and repeats the fresh
+  100-capture, 15-table rebuild, five-page source and local 48-case evaluation.
 
 The synthetic captures are test fixtures, not 100 live operating days.
 The SQLite results do not establish DuckDB/dbt execution or Athena parity.

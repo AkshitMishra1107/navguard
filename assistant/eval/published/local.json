@@ -4,7 +4,7 @@
   ],
   "provider": "local",
   "model": null,
-  "evaluated_at": "2026-11-29T07:13:04.245487+00:00",
+  "evaluated_at": "2026-11-29T14:25:46.605741+00:00",
   "gold_questions": 48,
   "attempted": 48,
   "planned": 48,
@@ -20,16 +20,16 @@
     {
       "version": "local",
       "group": "quality_sql",
-      "correct": 9,
+      "correct": 12,
       "sample_size": 12,
-      "accuracy": 0.75
+      "accuracy": 1.0
     },
     {
       "version": "local",
       "group": "analytics_sql",
-      "correct": 10,
+      "correct": 12,
       "sample_size": 12,
-      "accuracy": 0.8333333333333334
+      "accuracy": 1.0
     },
     {
       "version": "local",
@@ -39,5 +39,6 @@
       "accuracy": 1.0
     }
   ],
-  "limitation": "Small, indicative test set; keyword-based local baseline is not a Gemini evaluation. Plain/schema/examples applies only to Gemini. Errors remain failures."
+  "evaluation_role": "development_regression_set",
+  "limitation": "Small synthetic development set. Local intent routing was improved after inspecting failures; this is not unseen-question accuracy or a Gemini result. Plain/schema/examples applies only to Gemini. Errors remain failures."
 }

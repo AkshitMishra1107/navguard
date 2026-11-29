@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-11-29T14:27:07.670680+00:00",
+  "local_development_evaluation": {
+    "correct": 48,
+    "cases": 48,
+    "original_baseline_correct": 43,
+    "failures_used_for_development": true,
+    "unseen_accuracy_claimed": false
+  },
+  "tests_run": 71,
+  "tests_passed": 70,
+  "tests_skipped": 1,
+  "rule_checks_passed": 42,
+  "fresh_synthetic_runs": 100,
+  "rebuild_tables": 15,
+  "logical_content_match": true,
+  "powerbi_source_pages": 5,
+  "catalog_build": "passed",
+  "lint": "passed",
+  "python_compilation": "passed",
+  "javascript_syntax": "passed",
+  "desktop_control": "native_pipe_unavailable",
+  "blocked_external_operations_retried": false,
+  "end_to_end_complete": false
+}

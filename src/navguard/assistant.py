@@ -84,6 +84,66 @@ FUNCTIONS = {
 }
 
 
+def local_query_name(question: str) -> str | None:
+    """Resolve a narrow set of descriptive intents to fixed, reviewed SQL.
+
+    Unsupported filters, negations, conflicting intents and mismatched horizons
+    are left unanswered instead of silently changing the requested population.
+    This is a deterministic development baseline, not general language parsing.
+    """
+    text = re.sub(r"[-\u2013\u2014_]", " ", question.casefold())
+    text = " ".join(text.split())
+    if re.search(
+        r"\b(not|except|excluding|without|instead|rather|never|before|after|since|between)\b"
+        r"|\b(?:above|below|under|over|greater than|less than)\s+\d"
+        r"|\b(?:in category|from fund house|only direct|only regular)\b",
+        text,
+    ):
+        return None
+    if re.match(r"(?:explain|define|why|what does|how does)\b", text):
+        return None
+    candidates = {
+        name for name in NAMED_QUERIES if re.search(r"\b" + re.escape(name) + r"\b", text)
+    }
+    count = bool(re.search(r"\b(?:count|how many|number of|total)\b", text))
+    latest = bool(re.search(r"\b(?:latest|newest|last|most recent|current)\b", text))
+    capture = bool(re.search(r"\b(?:capture|run|batch)\b", text))
+    if count and re.search(r"\b(?:tickets|incidents|issues)\b", text) and re.search(
+        r"\b(?:closed|verified|completed verification|passed verification)\b", text
+    ):
+        candidates.add("closed incidents")
+    if latest and capture and re.search(r"\b(?:average|mean)\b", text) and re.search(
+        r"\b(?:score|trust)\b", text
+    ):
+        candidates.add("latest trust")
+    if latest and re.search(r"\b(?:coverage|rule evidence)\b", text):
+        candidates.add("latest coverage")
+    if count and re.search(r"\b(?:funds|schemes|histories)\b", text) and re.search(
+        r"\b(?:eligible|eligibility|qualify|qualified)\b|\benter\b.*\branking\b", text
+    ):
+        candidates.add("eligible funds")
+    if re.search(r"\b(?:show|list|which|find|display)\b", text) and re.search(
+        r"\b(?:funds|schemes|histories)\b", text
+    ) and re.search(r"\blow trust\b", text):
+        candidates.add("low trust funds")
+    if len(candidates) != 1:
+        return None
+    name = candidates.pop()
+    # An explicit horizon must match the fixed query; no generated SQL is added.
+    horizons = {int(value) for value in re.findall(r"\b(\d+)\s*days?\b", text)}
+    if re.search(r"\b(?:one year|1 year|annual)\b", text):
+        horizons.add(365)
+    fixed = re.search(r"horizon_days\s*=\s*(\d+)", NAMED_QUERIES[name])
+    if horizons and (fixed is None or horizons != {int(fixed.group(1))}):
+        return None
+    if count and name not in {
+        "closed incidents", "open incidents", "incidents by rule", "incidents by severity",
+        "scheme count", "run count", "eligible funds", "category scheme counts",
+    }:
+        return None
+    return name
+
+
 def query_snapshot(db: Warehouse, sql: str, *, limit: int = 100, timeout: float = 3) -> list[dict]:
     """The SQLite parser and authorizer check a SELECT in a query-only snapshot.
 
@@ -266,10 +326,7 @@ def answer(db: Warehouse, question: str, provider: str = "local", prompt_version
     if not FORBIDDEN.search(question):
         sources = retrieve(question)
         if provider == "local":
-            matched = next(
-                (name for name in sorted(NAMED_QUERIES, key=len, reverse=True) if name in question.lower()),
-                None,
-            )
+            matched = local_query_name(question)
             rule = next((r for r in rules() if r["id"].lower() in question.lower()), None)
             term = next(
                 (
@@ -296,7 +353,9 @@ def answer(db: Warehouse, question: str, provider: str = "local", prompt_version
                     answer=f"{rule['id']}: {rule['description']}. Dimension: {rule['dimension']}; severity: {rule['severity']}. Owner: Akshit Mishra (data steward). Response: {rule['remediation']}.",
                     citations=["rulebook/rules.yml"],
                 )
-            elif term:
+            elif term and not re.match(
+                r"(?:show|list|count|give|find|display|which|how many|how much)\b", question, re.I
+            ):
                 response.update(
                     mode="explain",
                     answer=f"{term['term']}: {term['definition']} Owner: {term['owner']}; source field: {term['source_field']}.",

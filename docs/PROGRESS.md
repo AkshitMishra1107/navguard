@@ -194,3 +194,31 @@ Power BI's installed Excel ADOMD client also rejected an explicit normal
 Windows-authenticated connection before metadata access. Its model, report
 refresh and native PDF export remain unverified. No blocked external service
 request was repeated during this publication-history work.
+
+## M19 local assistant acceptance
+
+Five observed local failures were caused by missing common wording for closed
+tickets, latest trust, latest evidence coverage, 30-day ranking eligibility
+and low-trust histories. Bounded intent rules now resolve these concepts to
+the existing fixed reviewed queries. Negations, conflicting query intents,
+detected unsupported filters and explicit mismatched horizons are declined.
+The forbidden-operation guard and isolated read-only query boundary remain
+in force. Fifteen additional paraphrases use nonempty discriminating data;
+seven unsupported/conflicting requests, three adversarial requests and a
+grounded definition are also checked.
+
+The 48-case development regression set now passes 48/48, versus the earlier
+43/48. Its failures informed the changes, so this is not an unseen-question
+accuracy claim. Earlier measured evidence remains in M18. A brief Windows
+access error occurred during atomic progress replacement; a bounded same-path
+retry resolved it. Tests cover temporary locks, persistent denials and
+unrelated permission errors without changing permissions.
+
+The full Windows suite ran 71 tests: 70 passed and one DuckDB-dependent test
+was skipped. All 42 rule checks passed. Ruff, Python compilation and
+JavaScript syntax passed. A separate fresh 100-capture SQLite fixture
+rebuilt all 15 tables with matching logical content, generated five-page
+Power BI source, built the catalog and passed all 48 local development cases.
+The native desktop-control connection remains unavailable. Existing external
+review blocks and elapsed-time evidence gates are still open; no rejected
+service operation was retried.

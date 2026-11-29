@@ -127,6 +127,14 @@ from the earlier Windows tests and the remaining external acceptance checks.
 [Rule coverage](docs/rule-coverage.md) is generated from test outcomes.
 [Assistant evaluation](docs/eval-report.md) includes failures.
 
+The latest Windows run passed 70 tests with one missing-DuckDB skip. A fresh
+100-capture SQLite fixture rebuilt all 15 tables with matching content and
+passed all 48 local assistant development cases. The original five wording
+failures were fixed with bounded intent routing; this is a development
+regression result, not unseen-question accuracy. See
+[local assistant routing](docs/local-assistant-routing.md) for supported
+wording, refusal checks and the nonempty test fixtures.
+
 ## Milestones and GitHub
 
 The original Windows foundation is Git commit `164c021`. Later checkpoints

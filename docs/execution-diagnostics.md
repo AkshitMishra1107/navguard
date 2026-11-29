@@ -103,3 +103,15 @@ provider was not registered. An installed Office ADOMD library loaded but
 failed authentication before catalog metadata could be read. No authentication
 bypass, impersonation, permission change or model refresh was attempted.
 The native desktop-control pipe remains unavailable.
+
+## Local evaluation checkpoint locking
+
+A local evaluation reached an atomic progress replacement and received
+Windows error 5 (access denied). The target did not have a read-only file
+attribute. Its originating lock/process was not established. A bounded
+same-path retry subsequently allowed the full 48-case local run to complete.
+This handling retries Windows sharing/access errors at most three times,
+with 350 ms total delay, and never changes permissions or falls back to an
+unprotected path. Persistent and unrelated denials remain failures. Fault
+tests verify both successful replacement and preservation of the previous
+checkpoint when the denial persists.

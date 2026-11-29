@@ -2,6 +2,7 @@
 
 import csv
 import json
+import time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,6 +10,22 @@ from pathlib import Path
 from navguard.assistant import answer, query_snapshot
 from navguard.config import ROOT
 from navguard.warehouse import Warehouse
+
+
+def replace_progress(temporary: Path, destination: Path) -> None:
+    """Allow a short Windows file-sharing lock to clear; persistent denials fail.
+
+    OneDrive/indexing can briefly hold a checkpoint between successive cases.
+    Retries keep the same atomic replacement and never alter access rights.
+    """
+    for attempt in range(4):
+        try:
+            temporary.replace(destination)
+            return
+        except PermissionError as exc:
+            if getattr(exc, "winerror", None) not in {5, 32, 33} or attempt == 3:
+                raise
+            time.sleep(0.05 * 2**attempt)
 
 
 def normalize(rows):
@@ -89,7 +106,7 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=
             }
             temporary = progress_path.with_suffix(".pending.json")
             temporary.write_text(json.dumps(checkpoint, indent=2) + "\n", encoding="utf-8")
-            temporary.replace(progress_path)
+            replace_progress(temporary, progress_path)
             if on_result is not None:
                 on_result(dict(records[-1]))
             if consecutive_errors >= 3:
@@ -121,7 +138,8 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=
             }
             for (version, group), scores in groups.items()
         ],
-        "limitation": "Small, indicative test set; keyword-based local baseline is not a Gemini evaluation. Plain/schema/examples applies only to Gemini. Errors remain failures.",
+        "evaluation_role": "development_regression_set",
+        "limitation": "Small synthetic development set. Local intent routing was improved after inspecting failures; this is not unseen-question accuracy or a Gemini result. Plain/schema/examples applies only to Gemini. Errors remain failures.",
     }
     with (output / f"{provider}.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(records[0]))

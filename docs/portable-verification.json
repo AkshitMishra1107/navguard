@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-29T13:05:03.104711+00:00",
+  "recorded_at": "2026-11-29T14:25:19.479049+00:00",
   "platform": "win32",
   "backend": "sqlite",
   "synthetic_only": true,
@@ -84,11 +84,11 @@
   "table_content": {
     "pipeline_runs": {
       "rows": 100,
-      "sha256": "930fd67ab6dfddfd8c59d76eccbaf5f358d5b604c293600a4fc179ee511abd57"
+      "sha256": "b5c115b099a947e19de975b76ec23d642baae0312a86df6465507a6bee1106e0"
     },
     "observations": {
       "rows": 1201,
-      "sha256": "51272d96c52fd1835a1a1094ce5967ad9d79dc561bbb230ba6521b7933821493"
+      "sha256": "ae36e1b6a52ba174813b446f67c60dedd227710a923027e27e54e87117c0bdc6"
     },
     "rejected_rows": {
       "rows": 0,
@@ -96,15 +96,15 @@
     },
     "dq_results": {
       "rows": 32800,
-      "sha256": "70a67971a150b8f0c8c263c738f0d905fbe5bfb8a81093bc27beec36b0f9ec57"
+      "sha256": "04339be3373dbcc6a9b84c573d06937be18c861588297c19752535bf31da026a"
     },
     "scheme_trust": {
       "rows": 1200,
-      "sha256": "bbbbd8e3541f38265436544b49456e99a45c91654530248cc17feee600fe2e91"
+      "sha256": "cb10a5949c3ced0f5fbe1ef2843c3d92351fcf6444d6fb0b5dde8507d37569d2"
     },
     "reconciliation_results": {
       "rows": 800,
-      "sha256": "40541585cb5772a9d12627e99394392c9f0762cd7baa9da4e43ca9220f0ed65a"
+      "sha256": "5738e77367b935c9412adc04f16f0d8051509c68b7e1a3e14f7b04aef739a194"
     },
     "dq_incidents": {
       "rows": 8,
@@ -112,7 +112,7 @@
     },
     "incident_events": {
       "rows": 33,
-      "sha256": "911e6ab3db6ad20bd156db13dfaf2981dc32ae59ccc8cd4512887514f837d756"
+      "sha256": "417a2b7c4adeff9162451347eb9744f9abcee65036ae4705a8a2032e152bbf06"
     },
     "nav_revisions": {
       "rows": 0,
@@ -120,7 +120,7 @@
     },
     "scheme_history": {
       "rows": 14,
-      "sha256": "2bcd14d813919539f958315364c0e2d78b426eea2e2b136dd597fff6789f583e"
+      "sha256": "4e29668d98ffc7cf7356e4246ca30a6eddc45ca455c9970f9339b66edeeeee5d"
     },
     "historical_reference": {
       "rows": 1200,
@@ -136,15 +136,15 @@
     },
     "assistant_audit": {
       "rows": 51,
-      "sha256": "45a7198ef0119c9100c4351cedc538e87277c7beeea8f20ed4ff85bfcee8392f"
+      "sha256": "9ebddb6d2015ae42f03fe13f35241d2bac3cdf5507365297f855d5f749d48aef"
     },
     "source_changes": {
       "rows": 12,
-      "sha256": "1fb9778d0ed3f08db850bdeb348f277bd4f98bfceb0f3f71c16e75224d031166"
+      "sha256": "d15b1f28127a9d2370a64b580431f0f606f6558b51bf6e05a346fb163076d3b7"
     }
   },
   "powerbi_source_pages": 5,
-  "local_evaluation_correct": 43,
+  "local_evaluation_correct": 48,
   "local_evaluation_cases": 48,
   "catalog_build": "passed",
   "native_powerbi_verified": false,

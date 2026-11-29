@@ -2,6 +2,7 @@ import importlib.util
 import io
 import json
 import os
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,10 +10,40 @@ from unittest.mock import MagicMock, patch
 
 import yaml
 
+from navguard.deployment import prepare_inline_template
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class InfrastructureTests(unittest.TestCase):
+    def test_inline_deployment_preserves_intrinsics_and_canonical_code(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "template.json"
+            metadata = prepare_inline_template(ROOT, output)
+            template = json.loads(output.read_text(encoding="utf-8"))
+            function = template["Resources"]["CaptureFunction"]["Properties"]
+            self.assertEqual(function["InlineCode"], (ROOT / "ingestion/lambda_handler.py").read_text(encoding="utf-8"))
+            self.assertEqual(function["Handler"], "index.handler")
+            self.assertNotIn("CodeUri", function)
+            self.assertEqual(template["Outputs"]["RawBucket"]["Value"], {"Ref": "RawBucket"})
+            self.assertEqual(template["Conditions"]["CaptureEnabled"]["Fn::And"][0]["Fn::Equals"][1], "true")
+            self.assertEqual(template["Resources"]["MainScheduleResource"]["Properties"]["State"]["Fn::If"][2], "DISABLED")
+            self.assertLessEqual(metadata["template_bytes"], 51200)
+
+    def test_healthcheck_never_captures_or_contacts_services(self):
+        spec = importlib.util.spec_from_file_location("capture_lambda", ROOT / "ingestion/lambda_handler.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with (
+            patch.dict(os.environ, RAW_BUCKET="raw", ALERT_TOPIC="topic", SOURCE_PARAMETER="source", DATA_USE_ACKNOWLEDGED="false"),
+            patch.object(module, "_clients") as clients,
+            patch.object(module, "_download") as download,
+        ):
+            result = module.handler({"job": "healthcheck"}, None)
+            self.assertEqual(result, {"status": "ready", "configuration_complete": True, "capture_permitted": False})
+            clients.assert_not_called()
+            download.assert_not_called()
+
     def test_all_yaml_is_syntactically_valid(self):
         for directory in ("contracts", "rulebook", "dbt", "infra", ".github"):
             for path in (ROOT / directory).rglob("*.y*ml"):

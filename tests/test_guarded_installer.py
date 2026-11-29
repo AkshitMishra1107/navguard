@@ -9,6 +9,24 @@ from navguard.config import ROOT
 
 
 class InstallerIsolationTests(unittest.TestCase):
+    def test_service_check_allowlist_does_not_retain_pypi_destinations(self):
+        code = """
+import http.client, json, runpy, socket
+guard = runpy.run_path('scripts/install_runtime_guarded.py')
+guard['restrict_network'](proxies={}, allowed_hosts={'generativelanguage.googleapis.com'})
+connection = http.client.HTTPConnection('generativelanguage.googleapis.com', 443)
+connection.set_tunnel('generativelanguage.googleapis.com', 443)
+blocked = []
+for host in ('pypi.org', 'files.pythonhosted.org', 'dc.services.visualstudio.com'):
+    try:
+        socket.getaddrinfo(host, 443)
+    except PermissionError:
+        blocked.append(host)
+print(json.dumps(blocked))
+"""
+        result = subprocess.run([sys.executable, "-I", "-S", "-c", code], cwd=ROOT,
+                                capture_output=True, text=True, timeout=15, check=True)
+        self.assertEqual(json.loads(result.stdout), ["pypi.org", "files.pythonhosted.org", "dc.services.visualstudio.com"])
     def test_unrelated_dns_and_unapproved_connections_are_denied(self):
         code = """
 import json, runpy, socket

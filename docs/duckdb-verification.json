@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-29T15:34:22.169540+00:00",
+  "completed": false,
+  "passed": false,
+  "backend": "duckdb",
+  "synthetic_only": true,
+  "checks": {},
+  "policy": "Python network and child processes denied before third-party imports",
+  "native_extension_policy": "dbt auto-install and auto-load disabled",
+  "external_services_verified": false,
+  "end_to_end_complete": false,
+  "blocked_python_events": {},
+  "interrupted_by_automatic_review": true,
+  "dbt_started": false,
+  "capture_metadata_files_written": 12,
+  "interruption_reason": "Unsolicited Visual Studio telemetry request with unknown payload; source not established"
+}

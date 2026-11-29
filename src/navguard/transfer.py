@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from navguard.evidence import ledger
-from navguard.warehouse import SCHEMA, Warehouse
+from navguard.warehouse import SCHEMA, Warehouse, identifier
 
 
 def file_hash(path):
@@ -101,8 +101,9 @@ def restore_tables(db: Warehouse, root: Path) -> dict:
                 if db.backend != "duckdb":
                     raise ValueError("Parquet restore requires DuckDB")
                 escaped = str(path.resolve()).replace("'", "''")
+                quoted = ','.join(map(identifier, names))
                 db.execute(
-                    f"insert into {table} ({','.join(names)}) select {','.join(names)} from read_parquet('{escaped}')"
+                    f"insert into {identifier(table)} ({quoted}) select {quoted} from read_parquet('{escaped}')"
                 )
             else:
                 with path.open(encoding="utf-8", newline="") as handle:

@@ -19,9 +19,9 @@ To install all project tools without running APIs or deployment:
 This uses the project's `.venv-release` environment, includes presentation
 dependencies, runs `pip check`, and writes an actual installed-version receipt
 only after installation and consistency checks succeed. Python, Git, Node,
-AWS CLI and Power BI are already present on the original PC. Installation
-through this chat remains blocked by automatic approval review; see
-[execution diagnostics](docs/execution-diagnostics.md).
+AWS CLI and Power BI are already present on the original PC. The user has
+completed this installation successfully; exact versions and the dependency
+check are recorded in [toolchain installation](docs/toolchain-installation.json).
 
 For the remaining access setup, see [access-setup.md](docs/access-setup.md).
 The complete verification workflow is `./scripts/complete.ps1`; it installs an
@@ -67,10 +67,13 @@ On macOS/Linux, use `.venv/bin/python` in place of the Windows path.
 
 ## Available in this workspace
 
-The installed environment could not download dependencies. The local demonstration
-and automated checks have therefore been verified using the **SQLite fallback**,
-with the already available PyYAML dependency. This is explicitly not DuckDB/Athena
-parity. Use these commands with the current environment:
+The release environment now has DuckDB, both dbt adapters, SAM CLI and the
+validation tools. Native DuckDB tests verify capture processing, schema
+migration, partitioned Parquet, and complete CSV/JSONL/Parquet restoration.
+The original 100-capture demonstration remains in the SQLite database; the
+older `.venv` commands below continue to use that environment. The broader
+DuckDB/dbt acceptance run was interrupted by automatic approval review before
+reaching dbt, so model execution and Athena parity remain unverified.
 
 ```powershell
 .\.venv\Scripts\python.exe -m navguard --backend sqlite status
@@ -78,15 +81,14 @@ parity. Use these commands with the current environment:
 .\.venv\Scripts\python.exe -m navguard serve
 ```
 
-After package installation works, choose a fresh directory for the DuckDB build:
+For a fresh DuckDB build in the installed release environment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,dbt]"
-.\.venv\Scripts\python.exe -m navguard --data-dir data/duckdb-demo --backend duckdb demo
+.\.venv-release\Scripts\python.exe -m navguard --data-dir data/duckdb-demo --backend duckdb demo
 $env:NAVGUARD_DB = (Resolve-Path data/duckdb-demo/navguard.duckdb).Path
-.\.venv\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt --target local
-.\.venv\Scripts\dbt.exe docs generate --project-dir dbt --profiles-dir dbt --target local
-.\.venv\Scripts\python.exe -m navguard --data-dir data/duckdb-demo site
+.\.venv-release\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt --target local
+.\.venv-release\Scripts\dbt.exe docs generate --project-dir dbt --profiles-dir dbt --target local
+.\.venv-release\Scripts\python.exe -m navguard --data-dir data/duckdb-demo site
 ```
 
 ## What is implemented
@@ -128,7 +130,7 @@ from the earlier Windows tests and the remaining external acceptance checks.
 ## Test and inspect
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/verify.py
+.\.venv-release\Scripts\python.exe scripts/verify.py
 .\.venv\Scripts\python.exe -m navguard evidence
 .\.venv\Scripts\python.exe -m navguard ask "What does R-ACC-01 check?"
 .\.venv\Scripts\python.exe -m navguard ask "Show open incidents"
@@ -140,8 +142,8 @@ from the earlier Windows tests and the remaining external acceptance checks.
 [Rule coverage](docs/rule-coverage.md) is generated from test outcomes.
 [Assistant evaluation](docs/eval-report.md) includes failures.
 
-The latest Windows run passed 70 tests with one missing-DuckDB skip. A fresh
-100-capture SQLite fixture rebuilt all 15 tables with matching content and
+The latest Windows run passed all 74 tests, including native DuckDB checks.
+The earlier fresh 100-capture SQLite fixture rebuilt all 15 tables with matching content and
 passed all 48 local assistant development cases. The original five wording
 failures were fixed with bounded intent routing; this is a development
 regression result, not unseen-question accuracy. See

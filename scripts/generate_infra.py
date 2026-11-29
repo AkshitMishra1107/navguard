@@ -67,7 +67,7 @@ def generate():
         text,
         flags=re.S,
     )
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

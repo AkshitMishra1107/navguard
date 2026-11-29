@@ -237,3 +237,34 @@ The PowerShell file was syntax-checked with the installed parser, and its
 embedded receipt Python was compiled without execution. The actual package
 installation remains unverified because the prior automatic-review rejection
 still applies. No new installed-package receipt or external success is claimed.
+
+## M21 installed toolchain and native DuckDB fixes
+
+The user completed the install-only command. Its receipt lists the actual
+package versions; a separate `pip check` confirmed no broken requirements.
+The release run then exposed DuckDB treating the `at` audit field as a reserved
+word. Schema creation, migration, insertion and Parquet restoration now quote
+registered identifiers consistently. Native tests exercise both audit tables,
+legacy-column migration, capture processing, partitioned Parquet and complete
+15-table CSV/JSONL/Parquet restoration. The full installed-runtime suite passes
+all 74 tests with no skips. All 42 rule checks pass.
+
+YAML lint found CRLF generated files on Windows. Both metadata generators now
+write explicit LF; a regression starts from a CRLF template and proves all
+four generated artifacts are byte-stable across repeated generation. YAML
+lint and CloudFormation lint pass. No AWS redeployment was performed.
+
+Automatic approval review interrupted the broader release checker and a
+separate local DuckDB acceptance run. The latter denied Python network access
+and child processes before third-party imports; its policy self-test passed.
+It was stopped before completing the fresh pipeline or starting dbt, and has
+no completed stage results. The telemetry's payload and source process remain
+unknown; no blocked service request was repeated or attributed to DuckDB/dbt.
+Native desktop control still reports an unavailable pipe. Model execution,
+SQL lint, external checks and native Power BI acceptance remain pending.
+
+Editable installation also created package build metadata under `src`.
+Checkpoint export now excludes `.egg-info` and `.dist-info` directories,
+matching their generated nature and the Git ignore rules. The public
+credential-handling source remains included. The checkpoint regression checks
+both requirements before the portable history is rebuilt.

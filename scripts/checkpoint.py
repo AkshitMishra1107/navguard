@@ -63,7 +63,10 @@ def files():
             yield path
     for directory in sorted(DIRECTORIES):
         for folder, directories, filenames in os.walk(ROOT / directory):
-            directories[:] = sorted(name for name in directories if name not in EXCLUDED)
+            directories[:] = sorted(
+                name for name in directories
+                if name not in EXCLUDED and not name.endswith((".egg-info", ".dist-info"))
+            )
             for filename in sorted(filenames):
                 path = Path(folder) / filename
                 is_credential_source = path.relative_to(ROOT).as_posix() == "src/navguard/credentials.py"

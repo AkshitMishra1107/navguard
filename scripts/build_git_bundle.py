@@ -93,7 +93,9 @@ def build(tag: str, message: str) -> dict:
         git(repository, "add", "--all")
         staged = set(git(repository, "ls-files", "-z").split("\0")) - {""}
         if staged != set(snapshot):
-            raise ValueError("Git's staged file set differs from the public snapshot")
+            missing = sorted(set(snapshot) - staged)
+            extra = sorted(staged - set(snapshot))
+            raise ValueError(f"Git staged file set differs from snapshot; missing={missing}; extra={extra}")
         git(repository, "commit", "-m", message)
         head = git(repository, "rev-parse", "HEAD")
         git(repository, "tag", "-a", tag, "-m", message)

@@ -118,7 +118,8 @@ def generate():
         )
     target = ROOT / "dbt/models/schema.yml"
     target.write_text(
-        yaml.safe_dump({"version": 2, "models": models}, sort_keys=False, width=110), encoding="utf-8"
+        yaml.safe_dump({"version": 2, "models": models}, sort_keys=False, width=110),
+        encoding="utf-8", newline="\n"
     )
     sources = []
     for table, schema in SCHEMA.items():
@@ -144,7 +145,7 @@ def generate():
         ],
     }
     (ROOT / "dbt/models/sources.yml").write_text(
-        yaml.safe_dump(source, sort_keys=False, width=110), encoding="utf-8"
+        yaml.safe_dump(source, sort_keys=False, width=110), encoding="utf-8", newline="\n"
     )
     lines = [
         "# Source-to-target mapping",
@@ -177,7 +178,7 @@ def generate():
         lines.append(
             f"| `{column}` | {special.get(column, 'Preserved parser or capture field; linked by run_id and line_number')} | {controls} |"
         )
-    (ROOT / "docs/source-to-target.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "docs/source-to-target.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

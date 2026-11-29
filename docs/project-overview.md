@@ -49,14 +49,21 @@ a three-minute narrated command walkthrough and a nine-page review PDF.
 - M18 preserves the current public source in a verified portable Git history.
 - M19 passes 70 tests with one missing-DuckDB skip and repeats the fresh
   100-capture, 15-table rebuild, five-page source and local 48-case evaluation.
+- M20 supplies the complete install-only command. The user completed it;
+  installed distributions and `pip check` are now verified.
+- M21 fixes native DuckDB audit-column quoting and deterministic Windows
+  metadata generation. All 74 tests pass, including native Parquet restoration.
+  YAML lint and CloudFormation lint pass.
 
 The synthetic captures are test fixtures, not 100 live operating days.
 The SQLite results do not establish DuckDB/dbt execution or Athena parity.
+Separate native DuckDB tests now pass; the full dbt run has not completed.
 
 ## Remaining acceptance
 
 Native Power BI refresh/export and browser visual checks remain unverified.
-DuckDB/dbt and the complete dependency/toolchain checks still need execution.
+The toolchain is installed. Full dbt execution, SQL lint and remaining
+release/service checks still need completion.
 Gemini readiness generation passed; its three-prompt evaluation remains incomplete. Polly's
 remaining eight clips and the rest of the AWS service checks remain pending.
 Approved real-source collection, unattended operating history, reviewed real
@@ -64,6 +71,7 @@ incidents and independent reproduction require actual observations.
 
 Windows file and command access is restored. The desktop-control client still
 reports an unavailable native pipe. Official PyPI HTTPS is reachable through
-the configured proxy, but automatic approval review stopped the dependency
-installer over unrelated Visual Studio telemetry with an unknown payload.
+the configured proxy. Package installation was completed by the user, but
+automatic approval review still stops the broader release/local acceptance
+commands over unrelated Visual Studio telemetry with an unknown payload.
 GitHub publishing is deferred as requested; no live production claim is made.

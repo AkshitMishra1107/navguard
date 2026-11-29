@@ -1,14 +1,12 @@
 {
-  "verified_at": "2026-11-29T14:25:39.479888+00:00",
+  "verified_at": "2026-11-29T15:37:47.884139+00:00",
   "platform": "win32",
   "python": "3.12.12",
-  "tests_run": 71,
+  "tests_run": 74,
   "failures": 0,
   "errors": 0,
-  "skipped": 1,
-  "skip_reasons": [
-    "DuckDB not installed; network package installation unavailable"
-  ],
+  "skipped": 0,
+  "skip_reasons": [],
   "success": true,
   "rule_checks": {
     "R-STR-01": true,

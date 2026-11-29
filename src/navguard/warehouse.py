@@ -26,6 +26,11 @@ SCHEMA = {
 }
 
 
+def identifier(name: str) -> str:
+    """Quote a registered SQL identifier consistently across warehouse engines."""
+    return '"' + name.replace('"', '""') + '"'
+
+
 class Warehouse:
     def __init__(self, path: str | Path, backend: str = "auto", read_only: bool = False):
         self.path = Path(path).resolve()
@@ -50,14 +55,22 @@ class Warehouse:
             )
         if not read_only:
             for table, columns in SCHEMA.items():
-                self.connection.execute(f"create table if not exists {table} ({columns})")
+                definitions = []
+                for definition in columns.split(","):
+                    name, datatype = definition.strip().split(maxsplit=1)
+                    definitions.append(f"{identifier(name)} {datatype}")
+                self.connection.execute(
+                    f"create table if not exists {identifier(table)} ({','.join(definitions)})"
+                )
                 existing_columns = {
                     row[1] for row in self.connection.execute(f"pragma table_info('{table}')").fetchall()
                 }
                 for definition in columns.split(","):
                     name, datatype = definition.strip().split()[:2]
                     if name not in existing_columns:
-                        self.connection.execute(f"alter table {table} add column {name} {datatype}")
+                        self.connection.execute(
+                            f"alter table {identifier(table)} add column {identifier(name)} {datatype}"
+                        )
             self.connection.commit()
 
     def execute(self, sql: str, parameters=None):
@@ -82,7 +95,8 @@ class Warehouse:
             for r in records
         ]
         self.connection.executemany(
-            f"insert into {table} ({','.join(columns)}) values ({','.join('?' for _ in columns)})", values
+            f"insert into {identifier(table)} ({','.join(map(identifier, columns))}) "
+            f"values ({','.join('?' for _ in columns)})", values
         )
 
     def commit(self):

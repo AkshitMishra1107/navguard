@@ -37,7 +37,12 @@
   },
   "dependencies": {
     "pypi_reachable": true,
-    "release_toolchain_install": "stopped_by_automatic_approval_review_after_proxy_fix"
+    "release_toolchain_install": "completed_by_user_and_verified",
+    "pip_check": "passed",
+    "duckdb_native_tests": "passed",
+    "yaml_lint": "passed",
+    "cloudformation_lint": "passed",
+    "full_dbt_run": "blocked_by_automatic_review_before_starting"
   },
   "automatic_approval_review": {
     "reported_destination": "dc.services.visualstudio.com (named during the Polly attempt); earlier reports did not name the endpoint",
@@ -68,6 +73,7 @@
     "gemini_encrypted_store_present": true,
     "pypi_dns": "resolved",
     "pypi_https": "200_with_existing_configured_proxy",
-    "dependency_install": "stopped_by_automatic_approval_review"
+    "dependency_install": "completed_by_user_and_verified",
+    "desktop_control": "native_pipe_unavailable"
   }
 }

@@ -115,3 +115,27 @@ with 350 ms total delay, and never changes permissions or falls back to an
 unprotected path. Persistent and unrelated denials remain failures. Fault
 tests verify both successful replacement and preservation of the previous
 checkpoint when the denial persists.
+
+## Installed release toolchain
+
+The user completed the installation command and its installed-version receipt
+was read. A separate `pip check` passed. The installed native DuckDB first
+exposed an unquoted reserved `at` audit column; quoting registered identifiers
+fixed creation, migration, insertion and Parquet restoration. All 74 installed
+runtime tests now pass, with no skips. Windows-generated CRLF YAML files also
+failed lint; explicit LF generation fixed that, and a regression verifies
+repeatable bytes from a CRLF template. YAML and CloudFormation lint pass.
+
+The broader release checker was interrupted by automatic approval review.
+A local-only acceptance script then denied Python network operations and
+child processes before loading third-party packages. Its policy test passed,
+but automatic review still interrupted the fresh DuckDB fixture before dbt
+started. The saved receipt has no completed check results. Twelve capture
+metadata files were present; that count is not proof of twelve completed
+runs or a completed 100-capture fixture. There were no recorded blocked Python
+network events in the last saved checkpoint. This does not identify or clear
+the unknown telemetry request reported by review. Read-only cache/process
+checks did not establish its origin, and no cloud/API request was retried.
+
+The native desktop-control pipe remains unavailable after installation. No
+new model refresh, native report review or PDF export is inferred.

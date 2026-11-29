@@ -39,8 +39,11 @@ a three-minute narrated command walkthrough and a nine-page review PDF.
 - A three-minute Windows-narrated video and a nine-page rendered review PDF
   were generated and checked. They are recorded-command presentation assets.
 - Polly confirmed Kajal's neural voice and generated one of nine audio clips.
+- A Google-only isolated Gemini readiness request passed on gemini-3.8-flash.
 - M1 through M14 preserve the earlier progress; M15 records this recovery,
   portable verification and the new audit feature.
+- M16 returns the new source to the original Windows project. Its local run
+  passed 57 tests with one DuckDB skip and successfully rebuilt the catalog.
 
 The synthetic captures are test fixtures, not 100 live operating days.
 The SQLite results do not establish DuckDB/dbt execution or Athena parity.
@@ -49,12 +52,13 @@ The SQLite results do not establish DuckDB/dbt execution or Athena parity.
 
 Native Power BI refresh/export and browser visual checks remain unverified.
 DuckDB/dbt and the complete dependency/toolchain checks still need execution.
-Gemini generation and its three-prompt evaluation remain incomplete. Polly's
+Gemini readiness generation passed; its three-prompt evaluation remains incomplete. Polly's
 remaining eight clips and the rest of the AWS service checks remain pending.
 Approved real-source collection, unattended operating history, reviewed real
 incidents and independent reproduction require actual observations.
 
-The current chat still exposes a Linux desktop rather than the user's Windows
-computer. This runtime lacks several packages and cannot resolve PyPI.
-Earlier Windows automatic-review rejections also remain recorded. GitHub
-publishing is deferred as requested; no live production claim is made.
+Windows file and command access is restored. The desktop-control client still
+reports an unavailable native pipe. Official PyPI HTTPS is reachable through
+the configured proxy, but automatic approval review stopped the dependency
+installer over unrelated Visual Studio telemetry with an unknown payload.
+GitHub publishing is deferred as requested; no live production claim is made.

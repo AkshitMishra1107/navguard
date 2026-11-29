@@ -23,6 +23,13 @@ gold = {
 for suffix in (".json", ".csv", "-responses.jsonl"):
     shutil.copy2(source / f"local{suffix}", destination / f"local{suffix}")
 correct = sum(int(row["passed"]) for row in records)
+connectivity_path = ROOT / "docs/gemini-guarded-check.json"
+connectivity = json.loads(connectivity_path.read_text(encoding="utf-8")) if connectivity_path.exists() else {}
+generation_status = (
+    f"An isolated Google-only HTTPS generation check passed using {connectivity.get('model', 'the configured model')}. "
+    if connectivity.get("completed") and connectivity.get("endpoint_ok")
+    else "Gemini generation remains unverified. "
+)
 lines = [
     "# Assistant evaluation",
     "",
@@ -50,7 +57,7 @@ lines += [
     "",
     "Results are indicative on a small synthetic set. The textual governance rubric is strict and is not a substitute for independent semantic review. Guardrail refusals happen before an API request, so that group evaluates the whole system rather than the model alone. Empty-result equivalence may make some SQL cases weak; expand fixtures and review failures before making a model-quality claim.",
     "",
-    "Gemini generation and evaluation remain unverified. Private key storage and model discovery are configured; current execution status is recorded in external-status.json. The Gemini evaluation plans 144 question/prompt cases across plain, schema and examples. Guardrail refusals may avoid model calls, and each REST request has a maximum of three attempts. Evaluation stops after three consecutive execution errors. Partial results remain explicit and errors count as failures. No Gemini score is invented here.",
+    generation_status + "The full Gemini evaluation remains incomplete, so no Gemini accuracy score is claimed. Current execution status is recorded in external-status.json. The evaluation plans 144 question/prompt cases across plain, schema and examples. Guardrail refusals may avoid model calls, and each REST request has a maximum of three attempts. Evaluation stops after three consecutive execution errors. Completed cases and raw responses are journaled after each result; a separate progress checkpoint distinguishes incomplete runs. Errors count as failures.",
     "",
     "Evidence: [baseline CSV](../assistant/eval/published/local.csv), [summary JSON](../assistant/eval/published/local.json), [raw responses](../assistant/eval/published/local-responses.jsonl), [gold set](../assistant/eval/gold.jsonl).",
     "",

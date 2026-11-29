@@ -4,8 +4,9 @@
     "key_stored": true,
     "storage": "Windows DPAPI CurrentUser; Git-ignored private data directory",
     "model_discovery": "passed",
-    "generation": "blocked_by_automatic_approval_review",
-    "evaluation": "not_completed"
+    "generation": "passed_google_only_guarded_structured_readiness_check",
+    "evaluation": "interrupted_by_automatic_review_before_completed_case_result",
+    "model": "gemini-3.8-flash"
   },
   "aws": {
     "region": "ap-south-1",
@@ -36,7 +37,7 @@
   },
   "dependencies": {
     "pypi_reachable": true,
-    "release_toolchain_install": "blocked_by_automatic_approval_review"
+    "release_toolchain_install": "stopped_by_automatic_approval_review_after_proxy_fix"
   },
   "automatic_approval_review": {
     "reported_destination": "dc.services.visualstudio.com (named during the Polly attempt); earlier reports did not name the endpoint",
@@ -55,15 +56,18 @@
     "review_pdf_pages": 9,
     "native_powerbi_or_browser_recording": false,
     "power_bi_window_visible": true,
-    "power_bi_control": "monitor_capture_failed_0x80070057; accessibility_unavailable",
-    "power_bi_model_fix": "NAV/nav case-insensitive collision fixed and regression-checked; native acceptance still pending"
+    "power_bi_control": "native_pipe_unavailable",
+    "power_bi_model_fix": "NAV/nav case-insensitive collision fixed and regression-checked; native acceptance still pending",
+    "power_bi_local_api": "installed_client_loaded_but_authentication_failed"
   },
   "notice": "Records observed outcomes only; no credentials or generated acceptance claims.",
   "current_execution": {
-    "platform": "linux",
-    "windows_desktop_connected": false,
-    "aws_credentials_available_here": false,
-    "gemini_credentials_available_here": false,
-    "pypi_dns": "unavailable"
+    "platform": "win32",
+    "windows_file_and_command_access": true,
+    "windows_desktop_control": "native_pipe_unavailable",
+    "gemini_encrypted_store_present": true,
+    "pypi_dns": "resolved",
+    "pypi_https": "200_with_existing_configured_proxy",
+    "dependency_install": "stopped_by_automatic_approval_review"
   }
 }

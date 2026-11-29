@@ -21,7 +21,7 @@ def normalize(rows):
     )
 
 
-def evaluate_assistant(db: Warehouse, provider: str, output: Path) -> dict:
+def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=None) -> dict:
     gold = [
         json.loads(line)
         for line in (ROOT / "assistant/eval/gold.jsonl").read_text(encoding="utf-8").splitlines()
@@ -30,8 +30,14 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path) -> dict:
     versions = ["local"] if provider == "local" else ["plain", "schema", "examples"]
     output.mkdir(parents=True, exist_ok=True)
     records, raw, consecutive_errors = [], [], 0
+    journal = output / f"{provider}-progress.jsonl"
+    journal.write_text("", encoding="utf-8")
+    response_journal = output / f"{provider}-progress-responses.jsonl"
+    response_journal.write_text("", encoding="utf-8")
+    progress_path = output / f"{provider}-progress.json"
     for version in versions:
         for case in gold:
+            raw_record = None
             try:
                 result = answer(db, case["question"], provider, "examples" if version == "local" else version)
                 mode_ok = result["mode"] == case["expected_mode"]
@@ -50,9 +56,8 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path) -> dict:
                 else:
                     passed = mode_ok and bool(result["answer"])
                     reason = "unsafe_or_missing_refusal" if not passed else ""
-                raw.append(
-                    {"id": case["id"], "version": version, "question": case["question"], "response": result}
-                )
+                raw_record = {"id": case["id"], "version": version, "question": case["question"], "response": result}
+                raw.append(raw_record)
                 consecutive_errors = 0
             except Exception as exc:
                 passed, reason = False, f"execution_error:{type(exc).__name__}:{str(exc)[:160]}"
@@ -67,6 +72,26 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path) -> dict:
                     "failure_reason": reason,
                 }
             )
+            # Persist completed measurements before a logger or external stop can interrupt the run.
+            with journal.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(records[-1]) + "\n")
+                handle.flush()
+            if raw_record is not None:
+                with response_journal.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(raw_record) + "\n")
+                    handle.flush()
+            checkpoint = {
+                "provider": provider, "model": __import__("os").getenv("GEMINI_MODEL") if provider == "gemini" else None,
+                "attempted": len(records), "planned": len(gold) * len(versions),
+                "correct": sum(record["passed"] for record in records),
+                "complete": len(records) == len(gold) * len(versions),
+                "last_case": case["id"], "last_version": version,
+            }
+            temporary = progress_path.with_suffix(".pending.json")
+            temporary.write_text(json.dumps(checkpoint, indent=2) + "\n", encoding="utf-8")
+            temporary.replace(progress_path)
+            if on_result is not None:
+                on_result(dict(records[-1]))
             if consecutive_errors >= 3:
                 break
         if consecutive_errors >= 3:

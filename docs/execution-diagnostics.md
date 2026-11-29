@@ -69,3 +69,37 @@ The next native inspection was blocked by the desktop capture API:
 Maximizing the window did not resolve it, and accessibility text was also
 unavailable. The corrected source was generated and tested, but native
 refresh, PBIX saving and PDF export are not inferred from those checks.
+
+## M16 Windows return
+
+File and command access to the original Windows workspace was restored. The
+desktop-control client reports that its native pipe cannot be found; the
+documented native client could not connect either. No further blind UI input
+was attempted. The original data and encrypted credentials remain present.
+
+The constrained installer first blocked a DNS destination that was confirmed
+to be the system's configured proxy, rather than a requested PyPI host. The
+policy was corrected to honor that existing transport and constrain HTTP
+requests and proxy tunnels to approved HTTPS PyPI targets. Two offline policy
+tests passed, and the official PyPI metadata endpoint returned HTTP 200.
+Automatic approval review then interrupted dependency installation, reporting
+an unrelated Visual Studio telemetry connection with an unknown payload. The
+latest rejection did not identify the originating process. No package install
+completion, real DuckDB/dbt execution or new external service success is inferred.
+
+## M17 guarded service checks
+
+A Google-only isolated readiness call returned the requested structured
+response on gemini-3.8-flash. Its full evaluation was started against a
+separate 100-run synthetic snapshot, then automatic review stopped the
+operation over unrelated Visual Studio telemetry with an unknown payload.
+No completed evaluation case was recorded. The review did not identify the
+originating process; a local Office SDK probe overlapped in time, so the
+telemetry is not attributed to Gemini, that SDK or another application.
+The rejected evaluation was not rerun.
+
+A local Power BI endpoint candidate was listening. The standard MSOLAP
+provider was not registered. An installed Office ADOMD library loaded but
+failed authentication before catalog metadata could be read. No authentication
+bypass, impersonation, permission change or model refresh was attempted.
+The native desktop-control pipe remains unavailable.

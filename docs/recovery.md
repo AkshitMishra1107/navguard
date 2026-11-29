@@ -54,3 +54,51 @@ git log --oneline --decorate
 Use the actual extracted bundle path when running the first command. The
 original project's private databases, captures and encrypted key remain on
 the original Windows computer.
+
+## M16 return to the original PC
+
+The M15 archive was brought back to Windows and compared with the M14 base
+before applying changes. Twenty-four files were updated with backups and no
+conflicts. Private data, encrypted credentials and original Git metadata were
+preserved. The Git bundle remains the M15 recovery history; the M16 source
+snapshot contains the subsequent Windows changes.
+
+The Windows run passed 57 tests with one DuckDB skip. The catalog, fresh
+100-capture fixture, 15-table content rebuild and NAV correction demo passed.
+The missing Linux Markdown dependency no longer blocks the local catalog.
+Ruff, compilation and JavaScript syntax checks passed.
+
+The guarded installer was corrected to honor the existing configured proxy
+without changing proxy settings. Only approved PyPI HTTPS targets are allowed
+through it; unrelated tunnels and untunneled proxy requests are rejected.
+Two isolation tests passed, and a guarded PyPI metadata request returned 200.
+Automatic approval review then stopped package installation because of a
+separate Visual Studio telemetry connection with an unknown payload.
+The desktop-control client's native pipe is unavailable. These remaining
+blocks are independent of the successful source synchronization and tests.
+
+## Continue the portable Git history
+
+`scripts/build_git_bundle.py` starts from the saved recovery bundle and copies
+the current public checkpoint files into a separate temporary repository.
+It never edits the original checkout's `.git` directory. The new commit and
+milestone tag use the actual execution date. Before replacing the bundle, it
+clones the candidate, runs `git fsck --full`, checks its complete tracked file
+set and compares every file's content. Generated evidence and Power BI files
+must retain their exact bytes. Git's declared LF conversion is permitted for
+ordinary source text and is listed explicitly in the build receipt.
+
+The latest bundle contains the Windows-return and Gemini-readiness changes.
+Its commit/tag, digest and file hashes are in
+`docs/git-bundle-verification.json`. Earlier M16/M17 archives remain their
+original snapshots; this operation does not invent retrospective commits.
+
+```powershell
+git clone .\output\release\NAVGuard_Git_History.bundle navguard-review
+cd navguard-review
+git log --oneline --decorate
+```
+
+The bundle contains public source and synthetic presentation assets. It does
+not contain the local database, API key, AWS credential cache or a GitHub
+remote. Publication is still reserved for later.

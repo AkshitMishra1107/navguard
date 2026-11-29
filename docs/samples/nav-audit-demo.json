@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-29T12:56:59.459209+00:00",
+  "recorded_at": "2026-11-29T13:05:24.300652+00:00",
   "synthetic_only": true,
   "scenario": "100 original, 101 correction, -10 invalid later update",
   "before_correction": {
@@ -11,7 +11,7 @@
     "capture_rows": 1,
     "history_truncated": false,
     "latest_published_history": {
-      "run_id": "21731d7915854dfc922a4d080c1e566c",
+      "run_id": "cc1a378560e9410283861c6cfe1ead5d",
       "source_line": 5,
       "captured_at": "2026-11-28T18:00:00+00:00",
       "source_kind": "synthetic",
@@ -33,7 +33,7 @@
     },
     "versions": [
       {
-        "run_id": "21731d7915854dfc922a4d080c1e566c",
+        "run_id": "cc1a378560e9410283861c6cfe1ead5d",
         "source_line": 5,
         "captured_at": "2026-11-28T18:00:00+00:00",
         "source_kind": "synthetic",
@@ -56,7 +56,7 @@
     ],
     "revisions": [],
     "latest_file_publication": {
-      "run_id": "21731d7915854dfc922a4d080c1e566c",
+      "run_id": "cc1a378560e9410283861c6cfe1ead5d",
       "fetched_at": "2026-11-28T18:00:00+00:00",
       "finished_at": "2026-11-28T18:00:01+00:00",
       "published": 1,
@@ -75,7 +75,7 @@
     "capture_rows": 3,
     "history_truncated": false,
     "latest_published_history": {
-      "run_id": "b4c6e58db18a4965bf2b7baaf59bd7fd",
+      "run_id": "745c2b6e3e6a47b1bbe7334c758f6038",
       "source_line": 5,
       "captured_at": "2026-11-28T19:00:00+00:00",
       "source_kind": "synthetic",
@@ -107,7 +107,7 @@
     },
     "versions": [
       {
-        "run_id": "21731d7915854dfc922a4d080c1e566c",
+        "run_id": "cc1a378560e9410283861c6cfe1ead5d",
         "source_line": 5,
         "captured_at": "2026-11-28T18:00:00+00:00",
         "source_kind": "synthetic",
@@ -128,7 +128,7 @@
         "delta_from_previous_published": null
       },
       {
-        "run_id": "b4c6e58db18a4965bf2b7baaf59bd7fd",
+        "run_id": "745c2b6e3e6a47b1bbe7334c758f6038",
         "source_line": 5,
         "captured_at": "2026-11-28T19:00:00+00:00",
         "source_kind": "synthetic",
@@ -159,7 +159,7 @@
         "delta_from_previous_published": "1.0000"
       },
       {
-        "run_id": "a1c6cf425fe54411b1efca593118f3f9",
+        "run_id": "4b249aeeebe24f68ab459b3e135666b4",
         "source_line": 5,
         "captured_at": "2026-11-28T20:00:00+00:00",
         "source_kind": "synthetic",
@@ -202,14 +202,14 @@
     ],
     "revisions": [
       {
-        "run_id": "b4c6e58db18a4965bf2b7baaf59bd7fd",
-        "previous_run_id": "21731d7915854dfc922a4d080c1e566c",
+        "run_id": "745c2b6e3e6a47b1bbe7334c758f6038",
+        "previous_run_id": "cc1a378560e9410283861c6cfe1ead5d",
         "previous_nav": "100.0000",
         "revised_nav": "101.0000"
       }
     ],
     "latest_file_publication": {
-      "run_id": "a1c6cf425fe54411b1efca593118f3f9",
+      "run_id": "4b249aeeebe24f68ab459b3e135666b4",
       "fetched_at": "2026-11-28T20:00:00+00:00",
       "finished_at": "2026-11-28T20:00:01+00:00",
       "published": 1,

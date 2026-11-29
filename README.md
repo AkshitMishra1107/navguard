@@ -30,6 +30,8 @@ are recorded separately in [external status](docs/external-status.json).
 These assets show actual local command responses and fictional data. The JSONL
 export rebuild matches all 15 tables by logical content. They are rendered
 presentation assets; browser and native Power BI acceptance remain pending.
+The video and review PDF retain the M12 recorded edition. The later NAV audit
+trail and guarded Gemini readiness result are documented separately.
 
 From this folder:
 

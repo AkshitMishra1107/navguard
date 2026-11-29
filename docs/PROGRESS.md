@@ -21,6 +21,8 @@ Synthetic demonstrations never count as operational evidence.
 | M13 | Resumable AWS Polly narration, clip provenance checks and safe video replacement | Kajal neural voice confirmed; one clip generated; remaining clips blocked by automatic review; Power BI window visible but control approval timed out |
 | M14 | Native-discovered Power BI model naming fix | Reproduced case-insensitive NAV/nav collision; renamed measure and chart binding to Selected NAV; regenerated project and regression check pass; corrected native opening remains pending |
 | M15 | Portable recovery, Git bundle and per-NAV evidence trails | M14 source hash verified; 100 fresh synthetic captures and 15-table rebuild pass; correction/as-of audit feature tested; missing Linux dependencies and native/cloud gates remain explicit |
+| M16 | Returned M15 to Windows and verified the full local path | 24 files synced with backups and no conflicts; 57 tests passed, one DuckDB skip; catalog, pipeline, rebuild and audit demo passed; proxy-aware installer validated but dependency installation stopped by automatic review |
+| M17 | Guarded Gemini readiness and durable evaluation evidence | Real generation check passed on gemini-3.8-flash; 144-case evaluation interrupted by automatic review before a completed case result; per-case result/response checkpoints tested; local Power BI API could not authenticate |
 
 Git writes became restricted after the initial foundation commit. The remaining
 milestones are preserved as source archives under `.milestones/` and file/hash
@@ -29,7 +31,7 @@ checkpoint as an AWS deployment or external acceptance result.
 
 ## Evidence that requires elapsed time or external access
 
-Last Windows verification (29 November 2026 IST): 51 tests executed, 50 passed and one
+Latest Windows verification (29 November 2026 IST): 61 tests executed, 60 passed and one
 DuckDB integration test explicitly skipped. All 42 rule subtests passed; eight
 source-file fault cases were also exercised. Ruff, JavaScript syntax, Python
 compilation and PowerShell parsing passed. Interrupted implementation work has
@@ -114,7 +116,7 @@ opening, refresh, PBIX saving and native PDF export remain unverified.
 - DuckDB/Athena data parity: not verified.
 - Sixty consecutive unattended days: not collected.
 - Three independently reviewed real incidents: not collected.
-- Gemini evaluation for three prompt versions: not run against the API.
+- Gemini structured readiness request: passed; full three-prompt evaluation interrupted before any completed case result.
 - Power BI source project generated; native open/refresh/PDF validation pending.
 - Rendered narrated CLI video and review PDF: generated and verified.
 - Browser visual verification, native screen recording and independent stranger test: pending.
@@ -135,5 +137,60 @@ The Linux suite records 57 tests: 53 passed, three skipped and one missing
 Markdown dependency error. All 42 rule subtests passed. PyPI DNS is unavailable;
 the constrained installer did not install packages. Windows DPAPI, DuckDB and
 Jinja2-dependent tests stay explicit. The earlier Windows receipt is retained.
-The available desktop still shows Linux, so the user's Power BI window and
-AWS login on the PC cannot be accessed from this workspace.
+During that recovery the available desktop showed Linux, so the user's Power
+BI window and AWS login on the PC were unavailable in that workspace.
+
+## Windows return
+
+M15 was downloaded with its exact archive digest verified, then compared with
+M14 and the current local files. Twenty-four changed files were applied with
+backups; no conflicts or private-data replacements occurred. Linux validation
+was retained separately. The new Windows run passed 57 of 58 tests, with only
+DuckDB skipped. Ruff, Python compilation and JavaScript syntax passed.
+The fresh 100-capture SQLite run, all 15 rebuilt table contents, five-page
+Power BI source generation, catalog build and NAV correction demo passed.
+
+The constrained installer initially rejected the configured proxy. Its policy
+now retains that proxy and permits only HTTPS requests/tunnels to the two
+PyPI hosts. Two offline tests cover transport acceptance and unrelated
+destination rejection. A guarded official PyPI HTTPS request returned 200.
+Automatic approval review then stopped installation over a separate Visual
+Studio telemetry connection with an unknown payload. Installation remains
+incomplete and was not retried after that rejection. The computer-control
+client reports an unavailable native pipe, so Power BI refresh/export remains
+unverified despite restored file and command access. No new AWS/Gemini/Polly
+request was attempted through another route after the existing review blocks.
+
+## Guarded Gemini verification
+
+A new isolated Google-only check passed the structured readiness request with
+gemini-3.8-flash. The network policy was tested to exclude both PyPI and
+unrelated hosts when configured for Google. The subsequent full evaluation
+was interrupted by automatic approval review over unrelated Visual Studio
+telemetry with an unknown payload. It has no completed case results and no
+accuracy score. The evaluator now journals each completed case and raw
+response, plus an atomic progress summary. Interruption and completion tests
+passed. The one successful readiness call is not a full assistant evaluation.
+
+A local Power BI API check found a listening endpoint candidate. The
+registered query provider was missing; an installed Office ADOMD client could
+load but failed authentication before reading model metadata. No model
+refresh or permission change was performed. Native desktop control still
+reports an unavailable pipe, and visual/native PDF acceptance remains open.
+
+## Portable publication history
+
+The release exporter continues the existing M15 recovery history in a separate
+temporary repository. It stages only the public checkpoint allowlist, rejects
+recognizable credential patterns, creates an actual current-date commit/tag,
+then verifies a fresh clone, Git object integrity and every public file's
+content before replacing the bundle. Generated evidence/model bytes must be
+identical; ordinary text may receive Git's declared LF normalization.
+The original checkout's Git metadata and private credentials are untouched.
+The build receipt records the resulting commit, tag, source hashes and bundle
+digest. GitHub publication remains deferred.
+
+Power BI's installed Excel ADOMD client also rejected an explicit normal
+Windows-authenticated connection before metadata access. Its model, report
+refresh and native PDF export remain unverified. No blocked external service
+request was repeated during this publication-history work.

@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-11-29T12:56:59.703864+00:00",
-  "platform": "linux",
+  "recorded_at": "2026-11-29T13:05:03.104711+00:00",
+  "platform": "win32",
   "backend": "sqlite",
   "synthetic_only": true,
   "demo": {
@@ -72,6 +72,10 @@
     {
       "check": "powerbi_source_generation",
       "passed": true
+    },
+    {
+      "check": "catalog_build",
+      "passed": true
     }
   ],
   "latest_rows_loaded": 12,
@@ -80,11 +84,11 @@
   "table_content": {
     "pipeline_runs": {
       "rows": 100,
-      "sha256": "93c2afdeca473193f0bb0d95d0f8eb0189fa1e623543ecee98cd3fa0331ff1d5"
+      "sha256": "930fd67ab6dfddfd8c59d76eccbaf5f358d5b604c293600a4fc179ee511abd57"
     },
     "observations": {
       "rows": 1201,
-      "sha256": "e3a8e659aeeb47af00fd4b2e333774b669c6683cc11440dc55aaff9a8063b52f"
+      "sha256": "51272d96c52fd1835a1a1094ce5967ad9d79dc561bbb230ba6521b7933821493"
     },
     "rejected_rows": {
       "rows": 0,
@@ -92,15 +96,15 @@
     },
     "dq_results": {
       "rows": 32800,
-      "sha256": "14ae845f99e826a4f786db4b14bdc5d7307fd90caefbe9876e4e015c42d6f6bf"
+      "sha256": "70a67971a150b8f0c8c263c738f0d905fbe5bfb8a81093bc27beec36b0f9ec57"
     },
     "scheme_trust": {
       "rows": 1200,
-      "sha256": "f603b337c14f0f49da31f64171c50413063917be9390ff6d9dc6be8bec990c83"
+      "sha256": "bbbbd8e3541f38265436544b49456e99a45c91654530248cc17feee600fe2e91"
     },
     "reconciliation_results": {
       "rows": 800,
-      "sha256": "a1c098eb6743ddb69bc9ba9e16156a6d701ae23596122a2b3164830885e46499"
+      "sha256": "40541585cb5772a9d12627e99394392c9f0762cd7baa9da4e43ca9220f0ed65a"
     },
     "dq_incidents": {
       "rows": 8,
@@ -108,7 +112,7 @@
     },
     "incident_events": {
       "rows": 33,
-      "sha256": "01294377fbafa698aa988e98cae81e5ba19b05c6d8ae026f16a86354ead8baa8"
+      "sha256": "911e6ab3db6ad20bd156db13dfaf2981dc32ae59ccc8cd4512887514f837d756"
     },
     "nav_revisions": {
       "rows": 0,
@@ -116,7 +120,7 @@
     },
     "scheme_history": {
       "rows": 14,
-      "sha256": "880cc75e75aaa48b549b3a61fb2bb61156971cbcb89e3e670d60c96097920fa5"
+      "sha256": "2bcd14d813919539f958315364c0e2d78b426eea2e2b136dd597fff6789f583e"
     },
     "historical_reference": {
       "rows": 1200,
@@ -132,17 +136,17 @@
     },
     "assistant_audit": {
       "rows": 51,
-      "sha256": "4b300eef4adcd42df26469cd3471a010269ad0d1baa20341d459f812011cf2f3"
+      "sha256": "45a7198ef0119c9100c4351cedc538e87277c7beeea8f20ed4ff85bfcee8392f"
     },
     "source_changes": {
       "rows": 12,
-      "sha256": "15652ed57d349c5e718f7ae86cb12481295485b268c14171bf915ad7a0858bef"
+      "sha256": "1fb9778d0ed3f08db850bdeb348f277bd4f98bfceb0f3f71c16e75224d031166"
     }
   },
   "powerbi_source_pages": 5,
   "local_evaluation_correct": 43,
   "local_evaluation_cases": 48,
-  "catalog_build": "blocked_missing_markdown_it_py",
+  "catalog_build": "passed",
   "native_powerbi_verified": false,
   "external_services_verified": false,
   "end_to_end_complete": false

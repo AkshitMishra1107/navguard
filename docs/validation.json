@@ -1,17 +1,15 @@
 {
-  "verified_at": "2026-11-29T12:57:01.461228+00:00",
-  "platform": "linux",
-  "python": "3.12.14",
-  "tests_run": 57,
+  "verified_at": "2026-11-29T13:47:35.275253+00:00",
+  "platform": "win32",
+  "python": "3.12.12",
+  "tests_run": 61,
   "failures": 0,
-  "errors": 1,
-  "skipped": 3,
+  "errors": 0,
+  "skipped": 1,
   "skip_reasons": [
-    "Jinja2 unavailable for structural SQL validation",
-    "DuckDB not installed; network package installation unavailable",
-    "Requires Windows DPAPI"
+    "DuckDB not installed; network package installation unavailable"
   ],
-  "success": false,
+  "success": true,
   "rule_checks": {
     "R-STR-01": true,
     "R-STR-02": true,

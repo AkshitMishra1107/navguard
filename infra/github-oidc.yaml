@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Repository-scoped GitHub OIDC role; attach reviewed runtime policy after deploying the application
+Parameters:
+  Repository:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+'
+  ProviderArn:
+    Type: String
+    Description: Existing GitHub OIDC provider ARN with audience sts.amazonaws.com
+  EnvironmentName:
+    Type: String
+    Default: ''
+    AllowedPattern: '[A-Za-z0-9_.-]*'
+    Description: Leave empty for main runtime jobs; use production for the separately scoped deployment role
+Conditions:
+  UsesEnvironment: !Not [!Equals [!Ref EnvironmentName, '']]
+Resources:
+  RuntimeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Federated: !Ref ProviderArn}
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !If
+                  - UsesEnvironment
+                  - !Sub 'repo:${Repository}:environment:${EnvironmentName}'
+                  - !Sub 'repo:${Repository}:ref:refs/heads/main'
+Outputs:
+  RuntimeRoleArn: {Value: !GetAtt RuntimeRole.Arn}

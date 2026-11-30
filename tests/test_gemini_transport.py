@@ -5,13 +5,21 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from navguard.credentials import load_windows_gemini, save_windows_gemini
 from navguard.gemini import NoRedirect, request_json, resolve_model
 
 
 class GeminiTransportTests(unittest.TestCase):
+    def test_network_failures_report_sanitized_cause(self):
+        opener = MagicMock()
+        opener.open.side_effect = URLError(TimeoutError("private connection detail"))
+        with patch("navguard.gemini.build_opener", return_value=opener), patch("navguard.gemini.time.sleep"):
+            with self.assertRaisesRegex(ValueError, "TimeoutError") as raised:
+                request_json("/models", "test-credential")
+        self.assertNotIn("private connection detail", str(raised.exception))
+
     def test_transient_errors_retry_without_discarding_key(self):
         response = io.BytesIO(b'{"ok":true}')
         opener = MagicMock()

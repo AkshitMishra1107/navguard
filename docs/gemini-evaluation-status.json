@@ -9,5 +9,16 @@
   "planned_cases": 144,
   "accuracy": null,
   "interrupted_at": "2026-11-29T13:44:22.132824+00:00",
-  "interruption_reason": "Automatic review reported unrelated Visual Studio telemetry with an unknown payload"
+  "interruption_reason": "Automatic review reported unrelated Visual Studio telemetry with an unknown payload",
+  "follow_up": {
+    "recorded_date_ist": "2026-11-30",
+    "authenticated_model_list": "pass",
+    "observations": [
+      {"model": "gemini-3.8-flash", "check": "readiness", "http_status": 503, "attempts": 3},
+      {"model": "gemini-3.8-flash", "check": "assistant_probe", "http_status": 503, "attempts": 3},
+      {"model": "gemini-3.7-flash", "check": "assistant_probe", "http_status": 503, "attempts": 3},
+      {"model": "gemini-2.5-flash", "check": "assistant_probe", "http_status": 404, "attempts": 1}
+    ],
+    "new_scored_cases": 0
+  }
 }

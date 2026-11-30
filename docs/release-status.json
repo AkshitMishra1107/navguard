@@ -131,8 +131,8 @@
     },
     {
       "check": "athena_parity",
-      "status": "pending",
-      "detail": "Requires a dedicated validation namespace and both dbt targets; no synthetic writes to shared cloud state"
+      "status": "partial",
+      "detail": "The separate fixture stack passed CloudFormation lint, the local runner rebuilt the marts and dbt parsed the Athena target with independent schemas. Remote adapter execution and parity await AWS sign-in."
     },
     {
       "check": "browser_visual_review",
@@ -147,7 +147,7 @@
     {
       "check": "gemini_evaluation",
       "status": "partial",
-      "detail": "Guarded readiness check passed. Automatic approval review interrupted the hosted benchmark before a completed evaluation case."
+      "detail": "Authenticated model discovery passed. Follow-up generation probes were unavailable; see gemini-evaluation-status.json for actual responses. No scored provider cases."
     },
     {
       "check": "live_evidence",

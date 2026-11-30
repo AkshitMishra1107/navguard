@@ -15,10 +15,9 @@ unidentified Visual Studio telemetry with an unknown payload. Remaining service
 checks have not passed. `docs/aws-verification.json` preserves the three actual
 completed checks and explicitly marks the overall verification incomplete.
 
-This execution session cannot write the user's AWS credential cache. Refreshing
-it in the user's terminal restored authentication; another login is not needed
-to resolve the separate automatic-review block.
-The account or credit expiry date has not been supplied.
+The `navguard` AWS CLI profile has since expired. Refresh it with
+`aws login --profile navguard --region ap-south-1` before running the service
+checks. The account and credit expiry dates remain unknown.
 
 ## Deployment without installing SAM CLI
 
@@ -110,6 +109,27 @@ measured source update times. GitHub scheduled jobs may be delayed; the
 independent AWS heartbeat is the missing-run control.
 
 ## Cloud acceptance
+
+Use the validation stack to check the adapter against fictional data. It provisions a
+private bucket with seven-day object expiry, an encrypted Athena workgroup with a
+100 MB per-query cutoff, and three Glue databases in a unique namespace. The source
+table definitions come from the same template as the deployment. The validation
+template contains no capture jobs.
+
+```powershell
+# From a PowerShell session using the project environment with dbt and AWS extras.
+./scripts/validate-athena.ps1
+./scripts/validate-athena.ps1 -Apply -AwsProfile navguard -Region ap-south-1
+```
+
+The first command builds and exports the fixture and runs DuckDB without contacting
+AWS. The second command creates a new validation namespace, runs both adapters, and
+writes `parity.json` alongside the dbt results under `.work/athena-validation/`.
+Keep those results private. Record the verified aggregate outcome and scan volume.
+CloudFormation identifies the validation bucket in the run's `CuratedBucket` output.
+Empty only that bucket and delete that validation stack when the run is finished.
+
+To verify a separately authorized live setup, follow the steps below.
 
 Observe a real capture, exact bytes/hash, operational state persistence,
 Parquet partitions, DuckDB build, Athena build and `scripts/check_parity.py`.

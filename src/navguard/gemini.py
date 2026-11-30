@@ -48,9 +48,14 @@ def request_json(path: str, key: str, body: dict | None = None) -> dict:
                 raise ValueError(f"Gemini API returned HTTP {code} after {count} {noun}") from None
             if retry_after.isdigit():
                 delay = min(max(delay, int(retry_after)), 20)
-        except (URLError, TimeoutError, OSError):
-            if attempt == 2:
-                raise ValueError("Gemini could not be reached after 3 attempts; check network access") from None
+        except OSError as exc:
+            cause = exc.reason if isinstance(exc, URLError) else exc
+            if attempt == 2 or isinstance(cause, PermissionError):
+                kind = type(cause).__name__ if isinstance(cause, OSError) else "transport error"
+                code = getattr(cause, "winerror", None) or getattr(cause, "errno", None)
+                if isinstance(code, int):
+                    kind += f" {code}"
+                raise ValueError(f"Gemini connection failed ({kind})") from None
         time.sleep(delay)
     raise AssertionError("Unreachable retry state")
 

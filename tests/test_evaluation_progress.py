@@ -9,6 +9,25 @@ from navguard.warehouse import Warehouse
 
 
 class EvaluationProgressTests(unittest.TestCase):
+    def test_guarded_probe_rejects_missing_fixture_before_google_access(self):
+        import subprocess
+        import sys
+
+        from navguard.config import ROOT
+
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", str(ROOT / "scripts/check_gemini_guarded.py"), "--probe",
+                 "--database", str(directory / "missing.sqlite"), "--output-dir", str(directory / "results")],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+            self.assertEqual(result.returncode, 1, result.stderr)
+            report = json.loads((directory / "results/status.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["mode"], "probe")
+            self.assertFalse(report["provider_attempted"])
+            self.assertIn("fixture", report["error"])
+
     def exercise(self, interrupt):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

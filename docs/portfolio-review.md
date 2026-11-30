@@ -25,4 +25,4 @@ Natural source keys identify schemes; fact grain includes scheme, valuation date
 
 ## Remaining evidence
 
-Real unattended operating history, independent incident review, Athena parity, measured cloud cost, full Gemini evaluation, native Power BI refresh/export and an independent reproduction remain separate acceptance. Code cannot manufacture those observations. The public demonstration is synthetic by design under the source's data-use restrictions.
+Production acceptance still requires real unattended operating history, independent incident review, Athena parity, measured cloud cost, the full Gemini evaluation and an independent reproduction. The public demonstration uses fictional data under the source's data-use restrictions. Native Power BI refresh and export are recorded in [UI verification](ui-verification.json).

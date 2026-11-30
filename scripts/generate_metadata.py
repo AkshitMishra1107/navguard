@@ -139,7 +139,7 @@ def generate():
         "sources": [
             {
                 "name": "operations",
-                "schema": "{{ 'navguard_raw' if target.type == 'athena' else 'main' }}",
+                "schema": "{{ env_var('NAVGUARD_ATHENA_RAW_SCHEMA', 'navguard_raw') if target.type == 'athena' else 'main' }}",
                 "tables": sources,
             }
         ],

@@ -15,8 +15,11 @@ remain disabled for the check.
 The full evaluation was then started against a separate snapshot of the
 synthetic SQLite fixture. Automatic approval review interrupted the operation
 over an unrelated Visual Studio telemetry request with an unknown payload.
-No completed case result was recorded. No Gemini accuracy score is claimed,
-and that evaluation has not been retried after rejection.
+No completed case result was recorded. A follow-up authenticated model-list
+request succeeded. The minimal readiness prompt and a guarded assistant probe
+returned HTTP 503 on Gemini 3.8 Flash. The probe returned 503 on 3.7 Flash and
+404 on 2.5 Flash. The benchmark is still unscored. See
+[`gemini-evaluation-status.json`](gemini-evaluation-status.json) for results.
 
 The evaluator now persists each completed result and raw response in private
 progress journals before invoking its progress callback. An atomic progress
@@ -29,3 +32,17 @@ Readiness, a full 144-case evaluation and model accuracy are separate claims.
 Adversarial refusals may be handled by local guards without contacting Gemini,
 so the eventual score evaluates the combined assistant rather than the model
 alone. The public browser helper remains a catalog lookup.
+
+## Run the guarded check
+
+```powershell
+python -I -S scripts/check_gemini_guarded.py --probe
+python -I -S scripts/check_gemini_guarded.py --evaluate
+```
+
+`--probe` sends one fixed rule question through the assistant and checks its
+citation. The full run scores all three prompt versions. Each invocation stores
+its report and any evaluation journals in a fresh private `data/verification/`
+directory. The runner takes a consistent copy of the fictional fixture before
+loading credentials. Use `--database` for a synthetic SQLite fixture at another
+location. Publish the scored summary only after inspecting the completed run.

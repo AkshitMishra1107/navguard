@@ -23,8 +23,9 @@ warehouse. Always identify whether the dataset is live or synthetic.
 | Native recovery | local-acceptance.json | All 15 operational tables match by logical content after CSV, JSONL and Parquet restoration; partitioned export row counts reconcile |
 | Catalog | ui-verification.json | Offline desktop interactions; published mobile navigation and layout at 320 and 390 pixels; grounded rule response |
 | Power BI Desktop | ui-verification.json | Five populated pages, successful model refresh, working fund slicer, native PBIX and five-page PDF |
-| Reproduction time | independent stranger run | Not observed |
-| Monthly cost | cost-report.md and athena-parity.json | Validation recorded 541,761 scanned bytes across 158 queries; monthly billing is unmeasured |
+| Power BI and Athena | ui-verification.json | One-row SQL probe imported into the Source health table via the official Windows Athena ODBC driver |
+| Reproduction | clean-reproduction.json | Fresh public v0.2.0 checkout and Python environment passed all 15 acceptance checks; independent human run pending |
+| Monthly cost | cost-report.md and athena-parity.json | Validation recorded 541,761 scanned bytes across 158 queries; the AWS billing tag was inactive when checked |
 
 Current resume-safe wording: “Implemented a reproducible NAV governance
 platform with 42 documented quality controls, replayable capture, incident

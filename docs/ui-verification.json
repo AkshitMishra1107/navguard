@@ -26,5 +26,17 @@
     "slicer_check": "Selecting the fictional Cedar Direct scheme filtered the NAV chart and horizon table.",
     "artifacts": {"report": "NAVGuard.pbix", "pdf": "NAVGuard_PowerBI_Report.pdf", "pdf_pages": 5}
   },
-  "scope": "Manual checks of the catalog and native report with the demonstration fixture."
+  "powerbi_athena_connectivity": {
+    "recorded_date_ist": "2026-11-30",
+    "powerbi_desktop_version": "2.160.1151.0",
+    "athena_odbc_driver_version": "2.5.0.0",
+    "region": "ap-south-1",
+    "driver_readiness_value": 1,
+    "report_page": "Source health",
+    "table": "source_counts",
+    "imported_rows": 1,
+    "observed_row": {"category": "ODBC connectivity", "fund_house": "Athena query", "rows": 1},
+    "scope": "Power BI Desktop imported a constant SELECT from the real Athena workgroup in a disposable project. Capture stayed disabled."
+  },
+  "scope": "Manual catalog and native report checks with the fictional demonstration fixture and a separate Athena connection check."
 }

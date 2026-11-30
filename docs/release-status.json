@@ -110,11 +110,6 @@
       "detail": "Exit code 0; private log retained"
     },
     {
-      "check": "gemini_evaluation",
-      "status": "pending",
-      "detail": "Requires a private API key and an explicit --gemini run"
-    },
-    {
       "check": "local_acceptance",
       "status": "pass",
       "detail": "Exit code 0; private log retained"
@@ -143,6 +138,16 @@
       "check": "powerbi_native_review",
       "status": "pass",
       "detail": "Power BI Desktop loaded all five pages, refreshed model and data, and filtered two visuals with a single fund selection. Native PBIX and five-page PDF exported."
+    },
+    {
+      "check": "powerbi_athena_connectivity",
+      "status": "pass",
+      "detail": "Power BI Desktop refreshed a one-row Athena query through the official Windows ODBC driver and displayed it in Source health."
+    },
+    {
+      "check": "clean_checkout_reproduction",
+      "status": "pass",
+      "detail": "Fresh v0.2.0 Windows clone and virtual environment passed all 15 acceptance checks. Independent human review remains pending."
     },
     {
       "check": "gemini_evaluation",

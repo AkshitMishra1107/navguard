@@ -56,6 +56,7 @@ The acceptance runner uses a fresh, isolated synthetic fixture. It executes dbt 
 | [Gemini benchmark](docs/eval-report.md) | 79/144 across three prompts on the fixed fictional development set |
 | [DuckDB–Athena parity](docs/athena-parity.json) | Both adapters built 15 models and passed 35 tests with matching model counts and summed NAV |
 | [Catalog and Power BI verification](docs/ui-verification.json) | Published catalog checked at 320 and 390 pixels; all five report pages refreshed in Power BI Desktop |
+| [Clean-checkout reproduction](docs/clean-reproduction.json) | Fresh Windows clone and Python environment passed all 15 local acceptance checks |
 
 The real-source check reads one official response in memory and retains a hash and compatibility counts. It does **not** archive or redistribute real NAVs. The larger benchmark is explicitly synthetic. See [data use](DATA_NOTICE.md).
 

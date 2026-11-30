@@ -16,6 +16,7 @@ This section supersedes older pending statements below. Historical entries are r
 
 - The refreshed AWS session verified all 19 infrastructure checks. Both adapters completed the same isolated dbt fixture with matching model counts and NAV totals. The validation stack was deleted.
 - Gemini 3.5 Flash-Lite completed the 144-case evaluation across all three prompt variants. Results include failed cases and separate counts by variant.
+- A fresh Windows clone of the public v0.2.0 tag passed all 15 acceptance checks. Power BI Desktop refreshed one table through the Athena ODBC driver in a separate disposable report.
 
 Independent reproduction and authorized live operating history remain open. The default local release keeps fixture processing local and capture disabled.
 

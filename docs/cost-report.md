@@ -13,7 +13,20 @@ notification threshold, not a cost estimate or a spending cap.
 | EventBridge Scheduler | Three small schedules | Disabled until explicitly enabled | Not measured |
 | CloudWatch/SNS/SQS | Short logs, failure/heartbeat notifications, DLQ | 14-day log retention; small metadata alerts | Not measured |
 | GitHub Actions/Pages | CI and processing | Timeout/concurrency limits; no raw artifacts | Check account limits |
-| Gemini | Private CLI or 144-question evaluation | Encrypted local key; at most three attempts per HTTP request; no hosted endpoint | Key configured; execution blocked by automatic review |
+| Gemini | Private CLI or 144-case evaluation | Encrypted local key, request pacing and at most three attempts per HTTP request | Completed all 144 cases with 3.5 Flash-Lite |
+
+## Isolated validation estimate
+
+The local rehearsal exported 114 Parquet files totaling 784,740 bytes across
+15 tables. The validation workgroup uses a 100 MB per-query cutoff. If 100
+queries each scan 100 MB at the USD 5 per TB example rate, scans total about
+USD 0.05. This planning scenario excludes S3 requests, storage, Glue and taxes.
+Use the regional calculator and actual Athena statistics for the billed amount.
+
+The recorded validation workgroup processed 158 successful queries across both
+attempts and reported 541,761 scanned bytes. The parity query alone scanned
+3,433 bytes. These figures measure scans. AWS billing rounds scans and also
+accounts for storage and requests. [Query statistics](athena-parity.json)
 
 Before enabling the stack, price these assumptions in the AWS Pricing
 Calculator for ap-south-1 and record the estimate and account credit expiry.

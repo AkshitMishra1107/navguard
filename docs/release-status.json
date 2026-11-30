@@ -126,13 +126,13 @@
     },
     {
       "check": "aws_deployment",
-      "status": "partial",
-      "detail": "CloudFormation CREATE_COMPLETE and capture disabled were previously verified. Current AWS session expired before the remaining service checks."
+      "status": "pass",
+      "detail": "All 19 disabled-capture stack checks passed on 30 November 2026, including bucket protections, schedule state, Lambda health and an Athena connectivity query."
     },
     {
       "check": "athena_parity",
-      "status": "pending",
-      "detail": "Requires a dedicated validation namespace and both dbt targets; no synthetic writes to shared cloud state"
+      "status": "pass",
+      "detail": "DuckDB and Athena each built 15 models and one snapshot and passed 35 data tests. Row counts and aggregate NAV matched on the same fictional fixture. The validation stack was deleted after receipt collection."
     },
     {
       "check": "browser_visual_review",
@@ -146,8 +146,8 @@
     },
     {
       "check": "gemini_evaluation",
-      "status": "partial",
-      "detail": "Guarded readiness check passed. Automatic approval review interrupted the hosted benchmark before a completed evaluation case."
+      "status": "pass",
+      "detail": "Gemini 3.5 Flash-Lite completed all 144 development cases and scored 79. The examples prompt scored 32 of 48. See eval-report.md for the published results and failures."
     },
     {
       "check": "live_evidence",
@@ -158,5 +158,5 @@
   "implementation_checks_passed": true,
   "end_to_end_complete": false,
   "local_release_passed": true,
-  "scope": "Portfolio release acceptance with remaining cloud, hosted provider and elapsed-time gates recorded explicitly."
+  "scope": "Verified portfolio release with live operating history and independent review requirements still open."
 }

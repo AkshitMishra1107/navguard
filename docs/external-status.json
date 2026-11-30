@@ -1,5 +1,7 @@
 {
   "recorded_date_ist": "2026-11-29",
+  "historical_snapshot": true,
+  "current_evidence": "release-status.json",
   "gemini": {
     "key_stored": true,
     "storage": "Windows DPAPI CurrentUser; Git-ignored private data directory",

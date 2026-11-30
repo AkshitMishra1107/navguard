@@ -22,10 +22,12 @@ Regenerate from the demo after analytics changes:
 python scripts/build_powerbi.py --db data/demo/navguard.sqlite
 ```
 
-For private live analysis, replace embedded partitions with CSV/Parquet queries
-from a private `navguard export`, or connect to Athena through its ODBC driver.
-Keep natural-key dimensions and fact relationships; never create ambiguous
-many-to-many joins. Avoid embedding live NAV history in the public project.
+For private Athena analysis, create a DSN using the 64-bit Amazon Athena ODBC
+driver and select **Get Data → Amazon Athena** in Power BI Desktop. Use a
+workgroup and credentials that can read the approved marts. For a local rebuild,
+restore private exports into DuckDB, run `dbt build`, and import the needed marts
+from CSV or Parquet. Keep the model's natural-key relationships. The public
+report uses the embedded fictional fixture. [Power Query Athena connector](https://learn.microsoft.com/en-us/power-query/connectors/amazon-athena)
 
 References: [Microsoft PBIP](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview),
 [report structure](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report),

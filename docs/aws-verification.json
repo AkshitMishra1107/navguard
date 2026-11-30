@@ -1,16 +1,31 @@
 {
-  "checked_at": "2026-11-29T07:42:05.8305599Z",
+  "checked_at": "2026-11-30T07:48:34.091619+00:00",
   "region": "ap-south-1",
   "checks": {
     "stack_complete": true,
     "live_capture_disabled": true,
-    "RawBucket_private": true
+    "RawBucket_private": true,
+    "RawBucket_encrypted": true,
+    "RawBucket_versioned": true,
+    "RawBucket_tls_only": true,
+    "CuratedBucket_private": true,
+    "CuratedBucket_encrypted": true,
+    "CuratedBucket_versioned": true,
+    "CuratedBucket_tls_only": true,
+    "lambda_active": true,
+    "lambda_capture_disabled": true,
+    "three_schedules_disabled": true,
+    "athena_scan_limit_enforced": true,
+    "athena_results_encrypted": true,
+    "glue_tables_registered": true,
+    "monthly_budget_5_usd": true,
+    "lambda_healthcheck": true,
+    "athena_connectivity_query": true
   },
-  "passed": false,
-  "completed": false,
-  "scope": "Disabled-capture infrastructure and connectivity only; no live ingestion, dbt execution or data parity is inferred.",
   "stack_status": "CREATE_COMPLETE",
   "stack_resource_count": 36,
-  "execution_blocked_by_automatic_review": true,
-  "interruption_reason": "Automatic review reported unidentified Visual Studio telemetry with an unknown payload"
+  "glue_table_count": 15,
+  "athena_probe_bytes_scanned": 0,
+  "passed": true,
+  "scope": "Disabled-capture infrastructure and connectivity only; no live source ingestion, dbt execution or data parity is inferred."
 }

@@ -93,6 +93,9 @@ jobs:
         with: {python-version: '3.12'}
       - uses: aws-actions/setup-sam@f84ec7d548307efafe33230528756de3c5841a17  # v2
       - run: sam validate --template-file infra/template.yaml --lint
+      - run: python -m pip install -c requirements/constraints.txt -e '.[deploy]'
+      - run: python scripts/prepare_athena_validation.py --output "$RUNNER_TEMP/athena-validation.json"
+      - run: cfn-lint -r ap-south-1 -t "$RUNNER_TEMP/athena-validation.json"
   ci:
     if: always()
     needs: [quality, tests, acceptance, infrastructure]

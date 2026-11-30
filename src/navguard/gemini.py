@@ -16,6 +16,10 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 TRANSIENT = {408, 429, 500, 502, 503, 504}
 
 
+class GeminiTransportError(ValueError):
+    """The service returned an HTTP error or the connection could not be made."""
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         # Never forward the credential header to another location.
@@ -45,12 +49,17 @@ def request_json(path: str, key: str, body: dict | None = None) -> dict:
             if code not in TRANSIENT or attempt == 2:
                 count = attempt + 1
                 noun = "attempt" if count == 1 else "attempts"
-                raise ValueError(f"Gemini API returned HTTP {code} after {count} {noun}") from None
+                raise GeminiTransportError(f"Gemini API returned HTTP {code} after {count} {noun}") from None
             if retry_after.isdigit():
                 delay = min(max(delay, int(retry_after)), 20)
-        except (URLError, TimeoutError, OSError):
-            if attempt == 2:
-                raise ValueError("Gemini could not be reached after 3 attempts; check network access") from None
+        except OSError as exc:
+            cause = exc.reason if isinstance(exc, URLError) else exc
+            if attempt == 2 or isinstance(cause, PermissionError):
+                kind = type(cause).__name__ if isinstance(cause, OSError) else "transport error"
+                code = getattr(cause, "winerror", None) or getattr(cause, "errno", None)
+                if isinstance(code, int):
+                    kind += f" {code}"
+                raise GeminiTransportError(f"Gemini connection failed ({kind})") from None
         time.sleep(delay)
     raise AssertionError("Unreachable retry state")
 

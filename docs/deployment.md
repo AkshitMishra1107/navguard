@@ -7,18 +7,14 @@ after a reviewed change set containing 36 additions. Live capture and all three
 schedules are configured disabled. The budget notification threshold is USD 5
 per month; it is not a spending cap. No email subscriber was supplied.
 
-Post-deployment service checks remain distinct from stack creation. After the
-user refreshed the cache, the native verifier confirmed the complete stack,
-both disabled-capture parameters and all four public-access blocks on the raw
-bucket. Automatic approval review then interrupted the verifier after reporting
-unidentified Visual Studio telemetry with an unknown payload. Remaining service
-checks have not passed. `docs/aws-verification.json` preserves the three actual
-completed checks and explicitly marks the overall verification incomplete.
+All 19 post-deployment checks passed on 30 November 2026. They covered the
+private, encrypted, versioned S3 buckets and their TLS policies, disabled
+schedules, Lambda health, the Athena workgroup and connectivity, 15 Glue
+tables, and the USD 5 budget notification. The run is recorded in
+[`aws-verification.json`](aws-verification.json).
 
-This execution session cannot write the user's AWS credential cache. Refreshing
-it in the user's terminal restored authentication; another login is not needed
-to resolve the separate automatic-review block.
-The account or credit expiry date has not been supplied.
+Use `aws login --profile navguard --region ap-south-1` to refresh the profile
+before repeating the checks. The account and credit expiry dates remain unknown.
 
 ## Deployment without installing SAM CLI
 
@@ -110,6 +106,34 @@ measured source update times. GitHub scheduled jobs may be delayed; the
 independent AWS heartbeat is the missing-run control.
 
 ## Cloud acceptance
+
+Use the validation stack to check the adapter against fictional data. It provisions a
+private bucket with seven-day object expiry, an encrypted Athena workgroup with a
+100 MB per-query cutoff, and three Glue databases in a unique namespace. The source
+table definitions come from the same template as the deployment. The validation
+template contains no capture jobs.
+
+```powershell
+# From a PowerShell session using the project environment with dbt and AWS extras.
+./scripts/validate-athena.ps1
+./scripts/validate-athena.ps1 -Apply -AwsProfile navguard -Region ap-south-1
+```
+
+The first command builds and exports the fixture and runs DuckDB without contacting
+AWS. The second command creates a new validation namespace, runs both adapters, and
+writes `parity.json` alongside the dbt results under `.work/athena-validation/`.
+If the SDK's login refresh fails, configure an AWS profile using the CLI as its
+`credential_process` and pass it as `-SdkProfile`. The `-AwsProfile` argument
+continues to identify the profile used for the AWS CLI commands. [AWS CLI credential process](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
+
+The recorded run built 15 models and one snapshot with 35 passing tests per
+adapter. All model counts and the exact summed NAV matched on the same fixture.
+Keep private run results and publish aggregate evidence. CloudFormation
+identifies the validation bucket in its `CuratedBucket` output. Empty only
+that bucket before deleting the validation stack. The disposable workgroup
+can be removed with its query history. [Verified parity receipt](athena-parity.json)
+
+To verify a separately authorized live setup, follow the steps below.
 
 Observe a real capture, exact bytes/hash, operational state persistence,
 Parquet partitions, DuckDB build, Athena build and `scripts/check_parity.py`.

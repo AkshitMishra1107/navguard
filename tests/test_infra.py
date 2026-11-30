@@ -10,12 +10,38 @@ from unittest.mock import MagicMock, patch
 
 import yaml
 
-from navguard.deployment import prepare_inline_template
+from navguard.deployment import prepare_athena_validation, prepare_inline_template
+from navguard.warehouse import SCHEMA
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class InfrastructureTests(unittest.TestCase):
+    def test_athena_validation_template_is_isolated_and_reuses_source_contracts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "validation.json"
+            prepare_athena_validation(ROOT, output)
+            template = json.loads(output.read_text(encoding="utf-8"))
+        resources = template["Resources"]
+        self.assertEqual(template["Parameters"]["Namespace"]["AllowedPattern"], "^navguard_validation_[a-z0-9]{6,16}$")
+        databases = [item["Properties"]["DatabaseInput"]["Name"]["Fn::Sub"] for item in resources.values()
+                     if item["Type"] == "AWS::Glue::Database"]
+        self.assertEqual(set(databases), {"${Namespace}_raw", "${Namespace}_analytics", "${Namespace}_snapshots"})
+        tables = [item["Properties"] for item in resources.values() if item["Type"] == "AWS::Glue::Table"]
+        self.assertEqual({item["TableInput"]["Name"] for item in tables}, set(SCHEMA))
+        for item in tables:
+            name = item["TableInput"]["Name"]
+            self.assertEqual(item["DatabaseName"], {"Ref": "RawDatabase"})
+            self.assertEqual(item["TableInput"]["StorageDescriptor"]["Location"],
+                             {"Fn::Sub": f"s3://${{CuratedBucket}}/input/{name}/"})
+        group = resources["AthenaWorkgroup"]["Properties"]
+        self.assertEqual(group["Name"], {"Ref": "Namespace"})
+        self.assertTrue(group["RecursiveDeleteOption"])
+        self.assertTrue(group["WorkGroupConfiguration"]["EnforceWorkGroupConfiguration"])
+        self.assertEqual(group["WorkGroupConfiguration"]["BytesScannedCutoffPerQuery"], 100_000_000)
+        self.assertTrue(all(resources["CuratedBucket"]["Properties"]["PublicAccessBlockConfiguration"].values()))
+        self.assertFalse(any("Scheduler" in item["Type"] or "Lambda" in item["Type"] for item in resources.values()))
+
     def test_inline_deployment_preserves_intrinsics_and_canonical_code(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "template.json"

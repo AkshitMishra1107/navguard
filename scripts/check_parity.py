@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import re
 import time
 from decimal import Decimal
 from pathlib import Path
@@ -33,7 +35,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--output", type=Path, default=Path("data/live/parity.json"))
+    p.add_argument("--athena-schema", default=os.getenv("NAVGUARD_ATHENA_SCHEMA", "navguard_analytics"))
+    p.add_argument("--workgroup", default=os.getenv("NAVGUARD_ATHENA_WORKGROUP", "navguard"))
     args = p.parse_args()
+    if not re.fullmatch(r"[a-z][a-z0-9_]{0,127}", args.athena_schema):
+        p.error("--athena-schema must be a lowercase Glue identifier")
     db = Warehouse(args.db, backend="duckdb", read_only=True)
     try:
         expected = {
@@ -43,12 +49,12 @@ def main():
     finally:
         db.close()
     sql = " union all ".join(
-        f"select '{model}' as model,cast(count(*) as varchar) as n from navguard_analytics.{model}"
+        f"select '{model}' as model,cast(count(*) as varchar) as n from {args.athena_schema}.{model}"
         for model in MODELS
     )
-    sql += " union all select 'nav_sum',cast(coalesce(sum(nav),0) as varchar) from navguard_analytics.fct_nav_snapshot"
+    sql += f" union all select 'nav_sum',cast(coalesce(sum(nav),0) as varchar) from {args.athena_schema}.fct_nav_snapshot"
     client = boto3.client("athena")
-    query_id = client.start_query_execution(QueryString=sql, WorkGroup="navguard")["QueryExecutionId"]
+    query_id = client.start_query_execution(QueryString=sql, WorkGroup=args.workgroup)["QueryExecutionId"]
     started = time.monotonic()
     while time.monotonic() - started < 120:
         execution = client.get_query_execution(QueryExecutionId=query_id)["QueryExecution"]
@@ -76,6 +82,8 @@ def main():
     success = all(c["match"] for c in checks) and total_match
     report = {
         "success": success,
+        "athena_schema": args.athena_schema,
+        "workgroup": args.workgroup,
         "checks": checks,
         "nav_total_match": total_match,
         "query_id": query_id,

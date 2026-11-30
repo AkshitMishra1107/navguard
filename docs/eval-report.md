@@ -20,8 +20,29 @@ The fixed gold set contains 48 questions: twelve governance, twelve quality SQL,
 
 Results are indicative on a small synthetic set. The textual governance rubric is strict and is not a substitute for independent semantic review. Guardrail refusals happen before an API request, so that group evaluates the whole system rather than the model alone. Empty-result equivalence may make some SQL cases weak; expand fixtures and review failures before making a model-quality claim.
 
-An isolated Google-only HTTPS generation check passed using gemini-3.8-flash. The full Gemini evaluation remains incomplete, so no Gemini accuracy score is claimed. Current execution status is recorded in external-status.json. The evaluation plans 144 question/prompt cases across plain, schema and examples. Guardrail refusals may avoid model calls, and each REST request has a maximum of three attempts. Evaluation stops after three consecutive execution errors. Completed cases and raw responses are journaled after each result; a separate progress checkpoint distinguishes incomplete runs. Errors count as failures.
+Guardrail refusals may happen before an API call. Each REST request has at most three attempts. Rejected SQL is graded as a failure. Three successive transport or unexpected execution errors pause the run, which can resume from its private journal.
 
 Evidence: [baseline CSV](../assistant/eval/published/local.csv), [summary JSON](../assistant/eval/published/local.json), [raw responses](../assistant/eval/published/local-responses.jsonl), [gold set](../assistant/eval/gold.jsonl).
 
 The public browser helper uses catalog lookup only; the private CLI query path uses isolated approved mart snapshots. Every answer is informational, not investment advice.
+
+## Gemini benchmark
+
+**gemini-3.5-flash-lite** scored **79/144** across plain, schema and examples prompts on the same 48-question fixture. The score measures the combined assistant on this fixed development set.
+
+| Prompt | Correct | Cases | Accuracy |
+|---|---:|---:|---:|
+| plain | 22 | 48 | 45.8% |
+| schema | 25 | 48 | 52.1% |
+| examples | 32 | 48 | 66.7% |
+
+| Failure category | Cases |
+|---|---:|
+| citation validation error | 7 |
+| missing fact citation or wrong mode | 6 |
+| rejected sql | 6 |
+| result set mismatch or wrong mode | 46 |
+
+The published files include a score for each case and summarize failure categories. Raw provider responses stay in the private run directory.
+
+[Case scores](../assistant/eval/published/gemini.csv) · [Grouped results](../assistant/eval/published/gemini.json) · [Execution notes](gemini-execution.md)

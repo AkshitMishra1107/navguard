@@ -9,11 +9,11 @@ navguard:
     athena:
       type: athena
       database: awsdatacatalog
-      schema: navguard_analytics
+      schema: "{{ env_var('NAVGUARD_ATHENA_SCHEMA', 'navguard_analytics') }}"
       region_name: "{{ env_var('AWS_DEFAULT_REGION', 'ap-south-1') }}"
       s3_staging_dir: "{{ env_var('NAVGUARD_ATHENA_RESULTS', 's3://configure-athena-results/') }}"
       s3_data_dir: "{{ env_var('NAVGUARD_DBT_DATA', 's3://configure-curated/dbt/') }}"
       s3_data_naming: schema_table_unique
-      work_group: navguard
+      work_group: "{{ env_var('NAVGUARD_ATHENA_WORKGROUP', 'navguard') }}"
       threads: 2
       num_retries: 2

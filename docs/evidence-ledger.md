@@ -25,7 +25,7 @@ warehouse. Always identify whether the dataset is live or synthetic.
 | Power BI Desktop | ui-verification.json | Five populated pages, successful model refresh, working fund slicer, native PBIX and five-page PDF |
 | Power BI and Athena | ui-verification.json | One-row SQL probe imported into the Source health table via the official Windows Athena ODBC driver |
 | Reproduction | clean-reproduction.json | Fresh public v0.2.0 checkout and Python environment passed all 15 acceptance checks; independent human run pending |
-| Monthly cost | cost-report.md and athena-parity.json | Validation recorded 541,761 scanned bytes across 158 queries; the AWS billing tag was inactive when checked |
+| Monthly cost | cost-report.md and athena-parity.json | Validation recorded 541,761 scanned bytes across 158 queries. AWS confirmed that the billing tag was active on 30 November 2026. Project spend remains unmeasured. |
 
 Current resume-safe wording: “Implemented a reproducible NAV governance
 platform with 42 documented quality controls, replayable capture, incident

@@ -7,17 +7,14 @@ after a reviewed change set containing 36 additions. Live capture and all three
 schedules are configured disabled. The budget notification threshold is USD 5
 per month; it is not a spending cap. No email subscriber was supplied.
 
-Post-deployment service checks remain distinct from stack creation. After the
-user refreshed the cache, the native verifier confirmed the complete stack,
-both disabled-capture parameters and all four public-access blocks on the raw
-bucket. Automatic approval review then interrupted the verifier after reporting
-unidentified Visual Studio telemetry with an unknown payload. Remaining service
-checks have not passed. `docs/aws-verification.json` preserves the three actual
-completed checks and explicitly marks the overall verification incomplete.
+All 19 post-deployment checks passed on 30 November 2026. They covered the
+private, encrypted, versioned S3 buckets and their TLS policies, disabled
+schedules, Lambda health, the Athena workgroup and connectivity, 15 Glue
+tables, and the USD 5 budget notification. The run is recorded in
+[`aws-verification.json`](aws-verification.json).
 
-The `navguard` AWS CLI profile has since expired. Refresh it with
-`aws login --profile navguard --region ap-south-1` before running the service
-checks. The account and credit expiry dates remain unknown.
+Use `aws login --profile navguard --region ap-south-1` to refresh the profile
+before repeating the checks. The account and credit expiry dates remain unknown.
 
 ## Deployment without installing SAM CLI
 

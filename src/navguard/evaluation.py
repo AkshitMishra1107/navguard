@@ -9,6 +9,7 @@ from pathlib import Path
 
 from navguard.assistant import answer, query_snapshot
 from navguard.config import ROOT
+from navguard.gemini import GeminiTransportError
 from navguard.warehouse import Warehouse
 
 
@@ -38,7 +39,7 @@ def normalize(rows):
     )
 
 
-def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=None) -> dict:
+def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=None, resume=False) -> dict:
     gold = [
         json.loads(line)
         for line in (ROOT / "assistant/eval/gold.jsonl").read_text(encoding="utf-8").splitlines()
@@ -48,12 +49,28 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=
     output.mkdir(parents=True, exist_ok=True)
     records, raw, consecutive_errors = [], [], 0
     journal = output / f"{provider}-progress.jsonl"
-    journal.write_text("", encoding="utf-8")
     response_journal = output / f"{provider}-progress-responses.jsonl"
-    response_journal.write_text("", encoding="utf-8")
+    if resume and journal.exists():
+        records = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
+        expected = [(version, case["id"], provider) for version in versions for case in gold]
+        if [(row["version"], row["id"], row["provider"]) for row in records] != expected[:len(records)]:
+            raise ValueError("Evaluation journal does not match the case order")
+        while records and records[-1]["failure_reason"].startswith("execution_error:GeminiTransportError:"):
+            records.pop()
+        retained = {(row["version"], row["id"]) for row in records}
+        raw = [row for row in map(json.loads, response_journal.read_text(encoding="utf-8").splitlines())
+               if (row["version"], row["id"]) in retained]
+    else:
+        retained = set()
+    for path, rows in ((journal, records), (response_journal, raw)):
+        temporary = path.with_suffix(".pending.jsonl")
+        temporary.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        replace_progress(temporary, path)
     progress_path = output / f"{provider}-progress.json"
     for version in versions:
         for case in gold:
+            if (version, case["id"]) in retained:
+                continue
             raw_record = None
             try:
                 result = answer(db, case["question"], provider, "examples" if version == "local" else version)
@@ -78,7 +95,11 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=
                 consecutive_errors = 0
             except Exception as exc:
                 passed, reason = False, f"execution_error:{type(exc).__name__}:{str(exc)[:160]}"
-                consecutive_errors += 1
+                if provider == "gemini" and isinstance(exc, ValueError) and not isinstance(exc, GeminiTransportError):
+                    # Invalid model output is a scored failure and does not signal a provider outage.
+                    consecutive_errors = 0
+                else:
+                    consecutive_errors += 1
             records.append(
                 {
                     "id": case["id"],
@@ -139,7 +160,11 @@ def evaluate_assistant(db: Warehouse, provider: str, output: Path, *, on_result=
             for (version, group), scores in groups.items()
         ],
         "evaluation_role": "development_regression_set",
-        "limitation": "Small synthetic development set. Local intent routing was improved after inspecting failures; this is not unseen-question accuracy or a Gemini result. Plain/schema/examples applies only to Gemini. Errors remain failures.",
+        "limitation": (
+            "Small synthetic development set. Measures the combined assistant, including local refusals and SQL validation. Errors remain failures."
+            if provider == "gemini" else
+            "Small synthetic development set. Local intent routing was improved after inspecting failures; this is not unseen-question accuracy or a Gemini result. Plain/schema/examples applies only to Gemini. Errors remain failures."
+        ),
     }
     with (output / f"{provider}.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(records[0]))

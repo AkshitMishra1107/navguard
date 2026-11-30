@@ -303,9 +303,11 @@ def gemini_generate(prompt: str) -> dict:
     except (KeyError, IndexError, json.JSONDecodeError) as exc:
         raise ValueError("Gemini did not return a valid structured answer") from exc
     if (
-        parsed.get("mode") not in ("explain", "query", "summarize", "refuse")
+        not isinstance(parsed, dict)
+        or parsed.get("mode") not in ("explain", "query", "summarize", "refuse")
         or not isinstance(parsed.get("answer"), str)
         or not isinstance(parsed.get("citations", []), list)
+        or not all(isinstance(citation, str) for citation in parsed.get("citations", []))
     ):
         raise ValueError("Gemini answer failed the response contract")
     return parsed

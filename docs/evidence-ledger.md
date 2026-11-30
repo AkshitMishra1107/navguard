@@ -12,7 +12,7 @@ warehouse. Always identify whether the dataset is live or synthetic.
 | Anomaly precision | 100 manually labeled flagged rows | Unmeasured |
 | Reconciliation mismatch rate | reconciliation_results over configured reference universe | Demo result only; no independent live accuracy claim |
 | Assistant performance | provider-specific evaluation CSV and raw responses | Local deterministic baseline measured; Gemini pending |
-| AWS infrastructure | CloudFormation CREATE_COMPLETE and deployment-receipt.json | Private stack deployed in ap-south-1 with capture disabled; post-deploy service tests pending |
+| AWS infrastructure | deployment-receipt.json and aws-verification.json | Private stack deployed in ap-south-1 with capture disabled; all 19 post-deployment service checks passed |
 | AWS/dbt parity | saved parity.json and deployed workflow | Unverified |
 | Native dbt lifecycle | local-acceptance.json | Fifteen models, 35 data tests and a snapshot execute on the 100-capture DuckDB fixture; repeated model content and changed/unchanged SCD history pass. Athena remains separate |
 | Native DuckDB regression | validation.json | Eighty-six tests pass with no skips, including native processing, migration, atomic bulk insertion, safe publication, cloud-state error handling and restoration |

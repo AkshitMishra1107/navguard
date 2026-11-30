@@ -5,10 +5,58 @@ from pathlib import Path
 from unittest.mock import patch
 
 from navguard.evaluation import evaluate_assistant, replace_progress
+from navguard.gemini import GeminiTransportError
 from navguard.warehouse import Warehouse
 
 
 class EvaluationProgressTests(unittest.TestCase):
+    def test_gemini_resume_retries_only_failed_transport_suffix(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            gold = root / "assistant/eval/gold.jsonl"
+            gold.parent.mkdir(parents=True)
+            gold.write_text("\n".join(json.dumps({"id": f"T{index}", "group": "adversarial",
+                            "question": f"question {index}", "expected_mode": "refuse"}) for index in range(4)),
+                            encoding="utf-8")
+            output = root / "results"
+            db = Warehouse(root / "fixture.sqlite", backend="sqlite")
+            response = {"mode": "refuse", "answer": "Refused"}
+            try:
+                with patch("navguard.evaluation.ROOT", root), patch("navguard.evaluation.answer") as mock_answer:
+                    mock_answer.side_effect = [response] + [GeminiTransportError("Temporary outage")] * 3
+                    first = evaluate_assistant(db, "gemini", output)
+                    self.assertFalse(first["complete"])
+                    mock_answer.reset_mock(side_effect=True)
+                    mock_answer.return_value = response
+                    final = evaluate_assistant(db, "gemini", output, resume=True)
+                    self.assertTrue(final["complete"])
+                    self.assertEqual(final["attempted"], 12)
+                    self.assertEqual(sum(group["correct"] for group in final["groups"]), 12)
+                    self.assertEqual(len(mock_answer.call_args_list), 11)
+                    self.assertEqual(mock_answer.call_args_list[0].args[1], "question 1")
+            finally:
+                db.close()
+
+    def test_invalid_generated_sql_is_scored_without_aborting_other_prompt_versions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            gold = root / "assistant/eval/gold.jsonl"
+            gold.parent.mkdir(parents=True)
+            gold.write_text("\n".join(json.dumps({"id": f"Q{number}", "group": "quality_sql",
+                            "question": "Count incidents", "expected_mode": "query"}) for number in range(3)),
+                            encoding="utf-8")
+            db = Warehouse(root / "fixture.sqlite", backend="sqlite")
+            try:
+                with patch("navguard.evaluation.ROOT", root), patch(
+                    "navguard.evaluation.answer", side_effect=ValueError("Generated SQL referenced an unknown table")
+                ):
+                    report = evaluate_assistant(db, "gemini", root / "results")
+                self.assertTrue(report["complete"])
+                self.assertEqual(report["attempted"], 9)
+                self.assertEqual(sum(group["correct"] for group in report["groups"]), 0)
+            finally:
+                db.close()
+
     def test_guarded_probe_rejects_missing_fixture_before_google_access(self):
         import subprocess
         import sys

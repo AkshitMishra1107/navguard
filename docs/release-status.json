@@ -126,8 +126,8 @@
     },
     {
       "check": "aws_deployment",
-      "status": "partial",
-      "detail": "CloudFormation CREATE_COMPLETE and capture disabled were previously verified. Current AWS session expired before the remaining service checks."
+      "status": "pass",
+      "detail": "All 19 disabled-capture stack checks passed on 30 November 2026, including bucket protections, schedule state, Lambda health and an Athena connectivity query."
     },
     {
       "check": "athena_parity",

@@ -10,7 +10,7 @@ click==8.5.1
 pytest==9.2.0
 pytest-cov==7.1.0
 ruff==0.17.6
-yamllint==1.37.1
+yamllint==1.38.0
 sqlfluff==4.5.0
 sqlfluff-templater-dbt==4.5.0
 cfn-lint==1.58.0

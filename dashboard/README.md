@@ -29,6 +29,12 @@ restore private exports into DuckDB, run `dbt build`, and import the needed mart
 from CSV or Parquet. Keep the model's natural-key relationships. The public
 report uses the embedded fictional fixture. [Power Query Athena connector](https://learn.microsoft.com/en-us/power-query/connectors/amazon-athena)
 
+On 30 November 2026, Power BI Desktop refreshed a disposable report through
+the signed Windows Athena ODBC 2.5.0.0 driver. The **Source health** table
+displayed one row returned by a constant query against the deployed workgroup.
+The probe kept capture disabled and used temporary credentials supplied in the
+local process environment. [Verification record](../docs/ui-verification.json)
+
 References: [Microsoft PBIP](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview),
 [report structure](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report),
 [semantic model](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset).

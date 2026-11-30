@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-11-30T18:49:15.657311+05:30",
+  "release": "v0.2.0",
+  "commit": "b890a3bfece8ed28bc3451622c6a77f870be89de",
+  "platform": "Windows",
+  "runtime": "Python 3.12.12",
+  "clean_public_clone": true,
+  "new_virtual_environment": true,
+  "pip_check_passed": true,
+  "mode": "Automated acceptance from a fresh release checkout",
+  "synthetic_data": true,
+  "provider_calls_required": false,
+  "checks_passed": 15,
+  "checks": [
+    {
+      "name": "native_fixture",
+      "passed": true
+    },
+    {
+      "name": "dbt_build",
+      "passed": true
+    },
+    {
+      "name": "source_core_reconciliation",
+      "passed": true
+    },
+    {
+      "name": "dbt_repeat_build",
+      "passed": true
+    },
+    {
+      "name": "repeat_build_content",
+      "passed": true
+    },
+    {
+      "name": "snapshot_unchanged",
+      "passed": true
+    },
+    {
+      "name": "dbt_docs",
+      "passed": true
+    },
+    {
+      "name": "snapshot_change_build",
+      "passed": true
+    },
+    {
+      "name": "snapshot_change_history",
+      "passed": true
+    },
+    {
+      "name": "csv_restore",
+      "passed": true
+    },
+    {
+      "name": "jsonl_restore",
+      "passed": true
+    },
+    {
+      "name": "parquet_restore",
+      "passed": true
+    },
+    {
+      "name": "partitioned_parquet",
+      "passed": true
+    },
+    {
+      "name": "assistant_development_regression",
+      "passed": true
+    },
+    {
+      "name": "catalog_build",
+      "passed": true
+    }
+  ]
+}

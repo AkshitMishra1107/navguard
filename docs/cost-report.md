@@ -28,6 +28,11 @@ attempts and reported 541,761 scanned bytes. The parity query alone scanned
 3,433 bytes. These figures measure scans. AWS billing rounds scans and also
 accounts for storage and requests. [Query statistics](athena-parity.json)
 
+On 30 November 2026 the stack carried the `Project=NAVGuard` tag and AWS
+reported the billing key `Project` as inactive. A project-only billing total
+requires activation of that account-wide tag key and subsequent billing data.
+The disabled-capture stack has only a partial month of history. [AWS cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html)
+
 Before enabling the stack, price these assumptions in the AWS Pricing
 Calculator for ap-south-1 and record the estimate and account credit expiry.
 After one week, replace assumptions with billed storage, request counts,

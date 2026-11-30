@@ -122,9 +122,16 @@ template contains no capture jobs.
 The first command builds and exports the fixture and runs DuckDB without contacting
 AWS. The second command creates a new validation namespace, runs both adapters, and
 writes `parity.json` alongside the dbt results under `.work/athena-validation/`.
-Keep those results private. Record the verified aggregate outcome and scan volume.
-CloudFormation identifies the validation bucket in the run's `CuratedBucket` output.
-Empty only that bucket and delete that validation stack when the run is finished.
+If the SDK's login refresh fails, configure an AWS profile using the CLI as its
+`credential_process` and pass it as `-SdkProfile`. The `-AwsProfile` argument
+continues to identify the profile used for the AWS CLI commands. [AWS CLI credential process](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
+
+The recorded run built 15 models and one snapshot with 35 passing tests per
+adapter. All model counts and the exact summed NAV matched on the same fixture.
+Keep private run results and publish aggregate evidence. CloudFormation
+identifies the validation bucket in its `CuratedBucket` output. Empty only
+that bucket before deleting the validation stack. The disposable workgroup
+can be removed with its query history. [Verified parity receipt](athena-parity.json)
 
 To verify a separately authorized live setup, follow the steps below.
 

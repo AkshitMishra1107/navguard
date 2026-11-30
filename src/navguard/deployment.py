@@ -70,6 +70,7 @@ def prepare_athena_validation(root: Path, output: Path) -> None:
     ]}
     workgroup = resources["AthenaWorkgroup"]["Properties"]
     workgroup["Name"] = {"Ref": "Namespace"}
+    workgroup["RecursiveDeleteOption"] = True
     workgroup["WorkGroupConfiguration"]["BytesScannedCutoffPerQuery"] = 100_000_000
     resources["SnapshotDatabase"] = {
         "Type": "AWS::Glue::Database",

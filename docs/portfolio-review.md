@@ -25,4 +25,4 @@ Natural source keys identify schemes; fact grain includes scheme, valuation date
 
 ## Remaining evidence
 
-Production acceptance still requires real unattended operating history, independent incident review, Athena parity, measured cloud cost, the full Gemini evaluation and an independent reproduction. The public demonstration uses fictional data under the source's data-use restrictions. Native Power BI refresh and export are recorded in [UI verification](ui-verification.json).
+Production acceptance still requires real unattended operating history, independent incident review, measured monthly costs and an independent reproduction. The public demonstration uses fictional data under the source's data-use restrictions. [Athena parity](athena-parity.json) · [Gemini evaluation](eval-report.md) · [Native Power BI verification](ui-verification.json)

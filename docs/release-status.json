@@ -131,8 +131,8 @@
     },
     {
       "check": "athena_parity",
-      "status": "partial",
-      "detail": "The separate fixture stack passed CloudFormation lint, the local runner rebuilt the marts and dbt parsed the Athena target with independent schemas. Remote adapter execution and parity await AWS sign-in."
+      "status": "pass",
+      "detail": "DuckDB and Athena each built 15 models and one snapshot and passed 35 data tests. Row counts and aggregate NAV matched on the same fictional fixture. The validation stack was deleted after receipt collection."
     },
     {
       "check": "browser_visual_review",
@@ -146,8 +146,8 @@
     },
     {
       "check": "gemini_evaluation",
-      "status": "partial",
-      "detail": "Authenticated model discovery passed. Follow-up generation probes were unavailable; see gemini-evaluation-status.json for actual responses. No scored provider cases."
+      "status": "pass",
+      "detail": "Gemini 3.5 Flash-Lite completed all 144 development cases and scored 79. The examples prompt scored 32 of 48. See eval-report.md for the published results and failures."
     },
     {
       "check": "live_evidence",
@@ -158,5 +158,5 @@
   "implementation_checks_passed": true,
   "end_to_end_complete": false,
   "local_release_passed": true,
-  "scope": "Portfolio release acceptance with remaining cloud, hosted provider and elapsed-time gates recorded explicitly."
+  "scope": "Verified portfolio release with live operating history and independent review requirements still open."
 }

@@ -1,0 +1,125 @@
+{
+  "recorded_at": "2026-11-30T12:30:49.826209Z",
+  "region": "ap-south-1",
+  "data_provenance": "synthetic",
+  "capture_runs": 100,
+  "model_count": 15,
+  "tests_per_adapter": 35,
+  "snapshot_per_adapter": 1,
+  "dbt_status_counts": {
+    "duckdb": {
+      "success": 16,
+      "pass": 35,
+      "no-op": 2
+    },
+    "athena": {
+      "success": 16,
+      "pass": 35,
+      "no-op": 2
+    }
+  },
+  "all_model_row_counts_match": true,
+  "aggregate_nav_total_match": true,
+  "parity_query_bytes_scanned": 3433,
+  "validation_workgroup_statistics": {
+    "queries": 158,
+    "states": {
+      "SUCCEEDED": 158
+    },
+    "bytes_scanned": 541761
+  },
+  "checks": [
+    {
+      "model": "mart_direct_regular_gap",
+      "local_rows": 11,
+      "athena_rows": 11,
+      "match": true
+    },
+    {
+      "model": "stg_amfi_nav",
+      "local_rows": 1201,
+      "athena_rows": 1201,
+      "match": true
+    },
+    {
+      "model": "dim_scheme",
+      "local_rows": 12,
+      "athena_rows": 12,
+      "match": true
+    },
+    {
+      "model": "dim_category",
+      "local_rows": 2,
+      "athena_rows": 2,
+      "match": true
+    },
+    {
+      "model": "dim_fund_house",
+      "local_rows": 3,
+      "athena_rows": 3,
+      "match": true
+    },
+    {
+      "model": "dim_date",
+      "local_rows": 100,
+      "athena_rows": 100,
+      "match": true
+    },
+    {
+      "model": "fct_nav_snapshot",
+      "local_rows": 1199,
+      "athena_rows": 1199,
+      "match": true
+    },
+    {
+      "model": "fct_nav_revision",
+      "local_rows": 0,
+      "athena_rows": 0,
+      "match": true
+    },
+    {
+      "model": "mart_dq_scheme_trust",
+      "local_rows": 1200,
+      "athena_rows": 1200,
+      "match": true
+    },
+    {
+      "model": "mart_dq_scorecard_daily",
+      "local_rows": 100,
+      "athena_rows": 100,
+      "match": true
+    },
+    {
+      "model": "mart_source_change_log",
+      "local_rows": 12,
+      "athena_rows": 12,
+      "match": true
+    },
+    {
+      "model": "mart_fund_returns",
+      "local_rows": 48,
+      "athena_rows": 48,
+      "match": true
+    },
+    {
+      "model": "mart_fund_risk",
+      "local_rows": 48,
+      "athena_rows": 48,
+      "match": true
+    },
+    {
+      "model": "mart_category_leaderboard",
+      "local_rows": 24,
+      "athena_rows": 24,
+      "match": true
+    },
+    {
+      "model": "mart_incidents",
+      "local_rows": 8,
+      "athena_rows": 8,
+      "match": true
+    }
+  ],
+  "scope": "Equal model row counts and summed NAV on one shared fixture. Query statistics include both attempts. Validation used its own stack resources.",
+  "validation_stack_deleted": true
+}

@@ -11,9 +11,9 @@ warehouse. Always identify whether the dataset is live or synthetic.
 | Real source incidents | closed reviewed source-change/source-error tickets | Zero established; injected drills are separate |
 | Anomaly precision | 100 manually labeled flagged rows | Unmeasured |
 | Reconciliation mismatch rate | reconciliation_results over configured reference universe | Demo result only; no independent live accuracy claim |
-| Assistant performance | provider-specific evaluation CSV and raw responses | Local deterministic baseline measured; Gemini pending |
+| Assistant performance | eval-report.md and published case scores | Local baseline 48/48 on the fixed set; Gemini 3.5 Flash-Lite scored 79/144 across three prompts |
 | AWS infrastructure | deployment-receipt.json and aws-verification.json | Private stack deployed in ap-south-1 with capture disabled; all 19 post-deployment service checks passed |
-| AWS/dbt parity | saved parity.json and deployed workflow | Unverified |
+| AWS/dbt parity | athena-parity.json | DuckDB and Athena each built 15 models and one snapshot with 35 tests passing; all model counts and exact summed NAV matched |
 | Native dbt lifecycle | local-acceptance.json | Fifteen models, 35 data tests and a snapshot execute on the 100-capture DuckDB fixture; repeated model content and changed/unchanged SCD history pass. Athena remains separate |
 | Native DuckDB regression | validation.json | Eighty-six tests pass with no skips, including native processing, migration, atomic bulk insertion, safe publication, cloud-state error handling and restoration |
 | Local export/rebuild | docs/media/demo-evidence.json | All 15 SQLite tables match by row count and logical row-content digest on the recorded fictional fixture |
@@ -24,14 +24,14 @@ warehouse. Always identify whether the dataset is live or synthetic.
 | Catalog | ui-verification.json | Offline desktop interactions; published mobile navigation and layout at 320 and 390 pixels; grounded rule response |
 | Power BI Desktop | ui-verification.json | Five populated pages, successful model refresh, working fund slicer, native PBIX and five-page PDF |
 | Reproduction time | independent stranger run | Not observed |
-| Monthly cost | billing and Athena scan records | Not measured |
+| Monthly cost | cost-report.md and athena-parity.json | Validation recorded 541,761 scanned bytes across 158 queries; monthly billing is unmeasured |
 
 Current resume-safe wording: “Implemented a reproducible NAV governance
 platform with 42 documented quality controls, replayable capture, incident
 verification, trust-aware analytics and a static data catalog; tested against
 clearly labeled synthetic fault fixtures.”
 
-Cloud deployment may be described only with the disabled-capture scope recorded
-in deployment-receipt.json. Production uptime, live source incidents, adapter
-parity and Gemini accuracy still lack external acceptance evidence. Link the
-repository, catalog and video only after they are actually published.
+Describe cloud deployment within the disabled-capture scope in
+`aws-verification.json`. Production uptime and live source incidents remain
+unmeasured. The parity and assistant receipts document the fictional fixtures and
+the exact checks performed.

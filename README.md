@@ -53,6 +53,8 @@ The acceptance runner uses a fresh, isolated synthetic fixture. It executes dbt 
 | [Real-source compatibility](docs/real-source-verification.json) | Official AMFI response: 14,464 parsed rows, 22 quarantined lines, complete accounting |
 | [Rule/test evidence](docs/validation.json) | Actual test outcomes and all 42 rule checks |
 | [Assistant evaluation](assistant/eval/published/local.json) | 48/48 development regression cases; these cases informed fixes |
+| [Gemini benchmark](docs/eval-report.md) | 79/144 across three prompts on the fixed fictional development set |
+| [DuckDB–Athena parity](docs/athena-parity.json) | Both adapters built 15 models and passed 35 tests with matching model counts and summed NAV |
 | [Catalog and Power BI verification](docs/ui-verification.json) | Published catalog checked at 320 and 390 pixels; all five report pages refreshed in Power BI Desktop |
 
 The real-source check reads one official response in memory and retains a hash and compatibility counts. It does **not** archive or redistribute real NAVs. The larger benchmark is explicitly synthetic. See [data use](DATA_NOTICE.md).
@@ -68,7 +70,7 @@ SAM lives in a separate environment because its Click pin conflicts with stable 
 .\scripts\complete.ps1 -VerifyOnly
 ```
 
-The AWS stack reached `CREATE_COMPLETE` with live capture disabled. Athena parity, the hosted Gemini evaluation and live operating history are still open. [Release status](docs/release-status.json) records the scope of each check.
+The private AWS stack passed 19 service checks with live capture disabled. A separate stack verified Athena parity and was deleted after collecting results. [Release status](docs/release-status.json) records the observed results and remaining live requirements.
 
 ## Explore the work
 

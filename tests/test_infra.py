@@ -36,6 +36,7 @@ class InfrastructureTests(unittest.TestCase):
                              {"Fn::Sub": f"s3://${{CuratedBucket}}/input/{name}/"})
         group = resources["AthenaWorkgroup"]["Properties"]
         self.assertEqual(group["Name"], {"Ref": "Namespace"})
+        self.assertTrue(group["RecursiveDeleteOption"])
         self.assertTrue(group["WorkGroupConfiguration"]["EnforceWorkGroupConfiguration"])
         self.assertEqual(group["WorkGroupConfiguration"]["BytesScannedCutoffPerQuery"], 100_000_000)
         self.assertTrue(all(resources["CuratedBucket"]["Properties"]["PublicAccessBlockConfiguration"].values()))

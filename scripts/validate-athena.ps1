@@ -1,6 +1,7 @@
 param(
     [string]$Python = 'python',
     [string]$AwsProfile = 'navguard',
+    [string]$SdkProfile = $AwsProfile,
     [string]$Region = 'ap-south-1',
     [ValidatePattern('^navguard_validation_[a-z0-9]{6,16}$')]
     [string]$Namespace = ('navguard_validation_' + [DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),
@@ -65,7 +66,7 @@ try {
 
     $bucket = $outputs.CuratedBucket
     Set-RunEnvironment @{
-        AWS_PROFILE = $AwsProfile
+        AWS_PROFILE = $SdkProfile
         AWS_DEFAULT_REGION = $Region
         NAVGUARD_ATHENA_WORKGROUP = $outputs.AthenaWorkgroup
         NAVGUARD_ATHENA_SCHEMA = $outputs.AnalyticsDatabase

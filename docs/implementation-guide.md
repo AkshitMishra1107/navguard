@@ -119,7 +119,7 @@ Keep the other measurements separate:
 |---|---|
 | [Real-source check](real-source-verification.json) | One official AMFI response: 14,464 parsed rows, 22 quarantined lines, complete accounting; response retained only in memory, no real NAV publication |
 | [Benchmark](benchmark.json) | 50,000 fictional schemes, 1,300,016 control results, 104.935 seconds on the recorded Windows machine; idempotent replay verified |
-| [Historical validation](validation.json) | 86 tests, no failures/errors/skips, all 42 rules exercised on 29 November 2026; a dated receipt, not the current revision's freshly executed count |
+| [Historical validation](validation.json) | 86 tests, no failures/errors/skips, all 42 rules exercised; recorded on 30 November 2026 IST, rather than a freshly executed count for the current revision |
 
 The benchmark is a single-machine persistence workload, not distributed throughput. Compatibility with one real response does not establish source accuracy, permission, or historical coverage. Current test totals and coverage must come from the actual revision's CI output; this guide makes no new pass-count claim.
 

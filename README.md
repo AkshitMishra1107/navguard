@@ -9,6 +9,8 @@ Built with **Python · DuckDB · dbt · SQL · AWS SAM · GitHub Actions · Powe
 
 [Live catalog](https://akshitmishra1107.github.io/navguard/) · [Power BI downloads](https://github.com/AkshitMishra1107/navguard/releases/tag/v0.1.1) · [Saved milestones](https://github.com/AkshitMishra1107/navguard/releases/tag/v0.1.0)
 
+New to the projects? Start with [the two-project reading guide](docs/projects-reading-guide.md), then follow [NAVGuard's implementation guide](docs/implementation-guide.md) for the data flow, source files, verified work, run commands, and interview walkthrough.
+
 ## Why this project
 
 A plausible NAV is not necessarily trustworthy. Source layouts change, observations are corrected, history is incomplete, and missing evidence must not count as a passing control. NAVGuard makes those decisions inspectable.

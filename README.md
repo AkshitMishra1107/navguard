@@ -11,6 +11,25 @@ Built with **Python · DuckDB · dbt · SQL · AWS SAM · GitHub Actions · Powe
 
 Read [NAVGuard's implementation guide](docs/implementation-guide.md) for the data flow, source files, verified work, run commands, and interview walkthrough.
 
+## Application preview
+
+![NAVGuard overview showing the trust score, 42 quality controls, and measured control history](docs/images/navguard-overview.jpg)
+
+The published catalog uses **fictional demonstration data**. The overview connects the trust score to control coverage and capture history. A score of 100 applies to the measured controls in the displayed fixture; skipped evidence remains visible. [Open the catalog](https://akshitmishra1107.github.io/navguard/) · [Frontend review and capture notes](docs/frontend-review.md)
+
+<details>
+<summary>Fund explorer and phone layout</summary>
+
+![NAVGuard fund explorer showing a fictional scheme, selected horizon, trust eligibility, and NAV history](docs/images/navguard-explorer.jpg)
+
+Scheme and horizon controls update the analytics. Unavailable long horizons remain unmeasured rather than being extrapolated from the 100-capture fixture.
+
+<img src="docs/images/navguard-mobile.jpg" alt="NAVGuard overview at a 390-pixel phone viewport with navigation, a fictional-data notice, and quality indicators" width="320">
+
+Captured from the live catalog on 2 December 2026. The fixture's displayed valuation date is 28 November 2026. These images show application behavior; the [evidence ledger](docs/evidence-ledger.md) links the pipeline, cloud, and recovery verification separately.
+
+</details>
+
 ## Why this project
 
 A plausible NAV is not necessarily trustworthy. Source layouts change, observations are corrected, history is incomplete, and missing evidence must not count as a passing control. NAVGuard makes those decisions inspectable.

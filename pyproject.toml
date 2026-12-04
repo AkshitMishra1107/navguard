@@ -9,7 +9,7 @@ description = "A governed, replayable NAV data platform with quality evidence"
 requires-python = ">=3.12,<3.14"
 license = "MIT"
 dependencies = [
-  "duckdb>=1.3,<2", "PyYAML>=6,<7", "markdown-it-py>=3,<5",
+  "duckdb>=1.3,<3", "PyYAML>=6,<7", "markdown-it-py>=3,<5",
 ]
 
 [project.optional-dependencies]

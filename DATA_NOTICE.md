@@ -3,6 +3,14 @@
 The MIT licence applies to this project's code, documentation and deliberately
 synthetic fixtures. It does not grant rights to AMFI content.
 
+The separately labelled Treasury operations feed uses the official U.S.
+Treasury Fiscal Data SLGS demand-deposit-rate dataset. Treasury's
+[reuse terms](https://fiscaldata.treasury.gov/about-us/) permit copying,
+adaptation and redistribution for commercial and non-commercial use. It is
+interest-rate data, not AMFI NAV data. Its raw API responses may be retained in
+time-limited public workflow artifacts; exact rates and sanitized receipts are
+published on its operations page. See [daily operations](docs/treasury-operations.md).
+
 AMFI's [Terms of Use](https://www.amfiindia.com/terms-of-use), reviewed on
 28 November 2026, limit use to personal, non-commercial use and restrict storage,
 publication and derivative works. Public availability is not a redistribution

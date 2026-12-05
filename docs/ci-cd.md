@@ -22,6 +22,14 @@ Repository administration must configure main protection: require `ci`, require 
 
 CI uploads test, coverage, control, dbt and local acceptance artifacts for 14 days. Local receipt JSONs record a specific observed run; current green status must come from the commit's Actions run.
 
+The Pages workflow also runs daily at 22:17 UTC to capture the official Treasury
+rate source, verify it, and publish the separate operations page. Scheduled and
+manual builds query Quality gates for their exact main commit before building.
+The independent 08:47 UTC Treasury watchdog checks the published receipt and
+opens an assigned operational issue for stale captures. Treasury capture
+artifacts have a 30-day retention period. These jobs use no AWS credentials and
+do not enable AMFI collection. See [daily source operations](treasury-operations.md).
+
 SAM and dbt are deliberately isolated: SAM 1.174.1 pins Click 8.1.8, while dbt-core 1.11.17 requires Click 8.3 or newer. `complete.ps1` uses `.venv-release` for the project and `.venv-deploy` for SAM.
 
 Sources: [GitHub secure use](https://docs.github.com/en/actions/reference/security/secure-use), [dbt CI guide](https://docs.getdbt.com/guides/set-up-ci).

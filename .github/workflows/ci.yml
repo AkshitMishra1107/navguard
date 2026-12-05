@@ -25,6 +25,7 @@ jobs:
       - run: ruff check src tests scripts ingestion
       - run: yamllint .
       - run: node --check site/assets/app.js
+      - run: node --check site/assets/operations.js && node --test tests/operations.test.cjs
       - run: python scripts/generate_metadata.py && python scripts/generate_infra.py
       - run: git diff --exit-code -- dbt/models/schema.yml dbt/models/sources.yml infra/template.yaml docs/source-to-target.md
       - run: python scripts/verify.py --output-dir artifacts/controls

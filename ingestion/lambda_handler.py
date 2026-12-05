@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
@@ -14,6 +15,27 @@ def _clients():
     import boto3
 
     return boto3.client("s3"), boto3.client("sns"), boto3.client("ssm")
+
+
+def capture_permitted(now=None):
+    """Return whether current private evidence authorizes a live capture."""
+    if os.environ.get("DATA_USE_ACKNOWLEDGED") != "true":
+        return False
+    if re.fullmatch(r"[0-9a-f]{64}", os.environ.get("DATA_USE_EVIDENCE_SHA256", "")) is None:
+        return False
+
+    valid_until = os.environ.get("DATA_USE_VALID_UNTIL", "")
+    try:
+        expiry = datetime.fromisoformat(valid_until.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return False
+    if expiry.tzinfo is None or expiry.utcoffset() is None:
+        return False
+
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None or current.utcoffset() is None:
+        return False
+    return expiry.astimezone(timezone.utc) > current.astimezone(timezone.utc)
 
 
 def _download(url):
@@ -39,9 +61,13 @@ def handler(event, context):
     if event.get("job") == "healthcheck":
         return {
             "status": "ready",
-            "configuration_complete": all(os.getenv(key) for key in ("RAW_BUCKET", "ALERT_TOPIC", "SOURCE_PARAMETER")),
-            "capture_permitted": os.environ.get("DATA_USE_ACKNOWLEDGED") == "true",
+            "configuration_complete": all(
+                os.getenv(key) for key in ("RAW_BUCKET", "ALERT_TOPIC", "SOURCE_PARAMETER")
+            ),
+            "capture_permitted": capture_permitted(),
         }
+    if event.get("job") != "heartbeat" and not capture_permitted():
+        raise ValueError("Live capture requires valid data-use permission evidence")
     s3, sns, ssm = _clients()
     bucket, topic = os.environ["RAW_BUCKET"], os.environ["ALERT_TOPIC"]
     if event.get("job") == "heartbeat":
@@ -60,8 +86,6 @@ def handler(event, context):
                 Message=json.dumps({"age_hours": age, "sla_hours": 26}),
             )
         return {"healthy": healthy, "age_hours": age}
-    if os.environ.get("DATA_USE_ACKNOWLEDGED") != "true":
-        raise ValueError("Live capture is disabled pending data-use review")
     try:
         url = ssm.get_parameter(Name=os.environ["SOURCE_PARAMETER"])["Parameter"]["Value"]
         if not url.startswith("https://portal.amfiindia.com/"):

@@ -22,7 +22,7 @@ PUBLIC_DOCS = {
     'demo-script.md', 'eval-report.md', 'evidence-ledger.md', 'insight-memo.md',
     'local-assistant-routing.md', 'nav-audit-trail.md', 'project-overview.md',
     'rule-coverage.md', 'runbook.md', 'source-to-target.md', 'test-plan.md',
-    'ci-cd.md', 'resume.md', 'milestones.md',
+    'ci-cd.md', 'resume.md', 'milestones.md', 'treasury-operations.md',
     'incidents/drill-01.md', 'incidents/drill-02.md', 'incidents/drill-03.md',
     'decisions/0001-platform.md', 'decisions/0002-trust.md', 'decisions/0003-publication.md',
 }

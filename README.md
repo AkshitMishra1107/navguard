@@ -11,6 +11,12 @@ Built with **Python · DuckDB · dbt · SQL · AWS SAM · GitHub Actions · Powe
 
 Read [NAVGuard's implementation guide](docs/implementation-guide.md) for the data flow, source files, verified work, run commands, and interview walkthrough.
 
+## Real daily source operations
+
+The separate **[Treasury operations page](https://akshitmishra1107.github.io/navguard/operations/)** runs a daily capture and validation pipeline against the official U.S. Treasury SLGS demand-deposit rate API. It shows source freshness, exact rate history, response checksums, and correction tracking. GitHub Actions performs capture, checks and Pages deployment at 22:17 UTC daily; a separate freshness monitor raises an issue if a run is missed. [Operation and source documentation](docs/treasury-operations.md)
+
+Treasury rates have their own schema and source attribution. The mutual-fund demo below remains fictional; AMFI archival capture awaits written source permission. The first successful deployment verifies a real run; unattended operating history accumulates only as future scheduled jobs actually execute.
+
 ## Application preview
 
 ![NAVGuard overview showing the trust score, 42 quality controls, and measured control history](docs/images/navguard-overview.jpg)

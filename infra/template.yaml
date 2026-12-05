@@ -10,6 +10,15 @@ Parameters:
     Type: String
     Default: 'false'
     AllowedValues: ['true', 'false']
+  DataUseEvidenceSha256:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^[0-9a-f]{64}$'
+    Description: SHA256 of the private data-use permission evidence; the evidence itself is not deployed.
+  DataUseValidUntil:
+    Type: String
+    Default: ''
+    Description: ISO 8601 timezone-aware permission expiry; Lambda rejects expired or invalid values.
   ReserveCaptureConcurrency:
     Type: String
     Default: 'true'
@@ -27,7 +36,7 @@ Parameters:
     Type: String
     Default: cron(30 2 * * ? *)
 Conditions:
-  CaptureEnabled: !And [!Equals [!Ref EnableCapture, 'true'], !Equals [!Ref DataUseAcknowledged, 'true']]
+  CaptureEnabled: !And [!Equals [!Ref EnableCapture, 'true'], !Equals [!Ref DataUseAcknowledged, 'true'], !Not [!Equals [!Ref DataUseEvidenceSha256, '']], !Not [!Equals [!Ref DataUseValidUntil, '']]]
   HasEmail: !Not [!Equals [!Ref AlertEmail, '']]
   ReserveConcurrency: !Equals [!Ref ReserveCaptureConcurrency, 'true']
 Globals:
@@ -140,6 +149,8 @@ Resources:
           ALERT_TOPIC: !Ref Alerts
           SOURCE_PARAMETER: !Ref SourceParameter
           DATA_USE_ACKNOWLEDGED: !Ref DataUseAcknowledged
+          DATA_USE_EVIDENCE_SHA256: !Ref DataUseEvidenceSha256
+          DATA_USE_VALID_UNTIL: !Ref DataUseValidUntil
       Policies:
         - Version: '2012-10-17'
           Statement:
